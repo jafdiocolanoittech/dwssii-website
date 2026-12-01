@@ -55,32 +55,32 @@ export default function Hymn() {
       </section>
 
       {/* ===== HYMN SECTION (Constrained 50/50 Layout) ===== */}
-      <section className="als-section" aria-labelledby="hymn-heading">
+      <section className="hymn-section" aria-labelledby="hymn-heading">
         {/* Added maxWidth: 1100px to keep the half-half split elegant and not too wide */}
-        <div className="als-container" style={{ maxWidth: '1100px' }}>
+        <div className="hymn-container" style={{ maxWidth: '1100px' }}>
           
           {/* LEFT: Image */}
           <motion.div
-            className="als-image-col"
+            className="hymn-image-col"
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="als-image-frame">
+            <div className="hymn-image-frame">
               <img
                 src={hymnImage}
                 alt="DWSSII School Hymn"
-                className="als-image"
+                className="hymn-image"
                 decoding="async"
               />
             </div>
-            <p className="als-image-caption">"The anthem that unites our hearts in faith, learning, and service."</p>
+            <p className="hymn-image-caption">"The anthem that unites our hearts in faith, learning, and service."</p>
           </motion.div>
 
           {/* RIGHT: Hymn Lyrics */}
           <motion.div
-            className="als-content-col"
+            className="hymn-content-col"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -89,7 +89,7 @@ export default function Hymn() {
             <div style={{ textAlign: 'center', padding: '20px 0' }}>
               
               <div className="hymn-stanza" style={{ marginBottom: '28px' }}>
-                <p className="als-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
+                <p className="hymn-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
                   Hail! Divine Word School hail!<br />
                   Semirara's pride and mine,<br />
                   Molder of young hearts and mind,<br />
@@ -98,7 +98,7 @@ export default function Hymn() {
               </div>
 
               <div className="hymn-stanza" style={{ marginBottom: '28px' }}>
-                <p className="als-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
+                <p className="hymn-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
                   Hail! Divine Word School hail!<br />
                   Semirara's beacon light,<br />
                   Of ideals of godliness and love<br />
@@ -107,7 +107,7 @@ export default function Hymn() {
               </div>
 
               <div className="hymn-stanza" style={{ marginBottom: '28px' }}>
-                <p className="als-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
+                <p className="hymn-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
                   We, your faithful sons and daughters<br />
                   Will keep your colors flying high,<br />
                   To lead young people of the land<br />
@@ -117,7 +117,7 @@ export default function Hymn() {
 
               {/* Chorus with distinct styling */}
               <div className="hymn-stanza hymn-chorus" style={{ marginTop: '36px', paddingTop: '28px', borderTop: '2px solid var(--gold)' }}>
-                <p className="als-text" style={{ fontStyle: 'normal', fontWeight: '600', color: 'var(--primary-green-dark)', lineHeight: '1.8' }}>
+                <p className="hymn-text" style={{ fontStyle: 'normal', fontWeight: '600', color: 'var(--primary-green-dark)', lineHeight: '1.8' }}>
                   We, your faithful sons and daughters<br />
                   Pledge ourselves to be true,<br />
                   As witnesses to your Word,<br />

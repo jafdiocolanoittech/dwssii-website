@@ -94,40 +94,37 @@ export default function Goals() {
       </section>
 
       {/* ===== MODERN GOALS SECTION ===== */}
-      <section className="als-section" aria-labelledby="goals-heading">
+      <section className="goals-section" aria-labelledby="goals-heading">
         {/* Constrained max-width for a balanced, modern, non-stretched look */}
-        <div className="als-container" style={{ maxWidth: '1150px' }}>
+        <div className="goals-container" style={{ maxWidth: '1150px' }}>
           
           {/* LEFT: Image */}
           <motion.div
-            className="als-image-col"
+            className="goals-image-col"
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="als-image-frame">
+            <div className="goals-image-frame">
               <img
                 src={goalsImage}
                 alt="DWSSII Institutional Goals"
-                className="als-image"
+                className="goals-image"
                 decoding="async"
               />
             </div>
-            <p className="als-image-caption"></p>
           </motion.div>
 
           {/* RIGHT: Modern Goals List */}
           <motion.div
-            className="als-content-col"
+            className="goals-content-col"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="als-label"></span>
-            <h2 className="als-title" style={{ marginBottom: '16px' }}></h2>
-            <p className="als-text" style={{ marginBottom: '32px' }}>
+            <p className="goals-text" style={{ marginBottom: '28px' }}>
               To attain its Vision and Mission, DWSSII is committed to the following strategic objectives that shape the future of our learners and community.
             </p>
 
@@ -185,7 +182,7 @@ export default function Goals() {
                   </span>
                   
                   {/* Goal Text (inherits global 0.85rem sizing) */}
-                  <p className="als-text" style={{ margin: 0, lineHeight: '1.7', paddingTop: '6px' }}>
+                  <p className="goals-text" style={{ margin: 0, lineHeight: '1.7', paddingTop: '6px' }}>
                     {goal.text}
                   </p>
                 </motion.div>

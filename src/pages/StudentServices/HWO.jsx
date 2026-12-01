@@ -4,6 +4,13 @@ import { motion } from 'framer-motion';
 // Officer Image
 import hwoOfficerImage from '../../assets/images/shema.jpg';
 
+// HWO Clinic Activity Images
+import hwoPic1 from '../../assets/hwoclinic/1.png';
+import hwoPic2 from '../../assets/hwoclinic/2.png';
+import hwoPic3 from '../../assets/hwoclinic/3.png';
+import hwoPic4 from '../../assets/hwoclinic/4.png';
+import hwoPic5 from '../../assets/hwoclinic/5.png';
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
@@ -38,9 +45,9 @@ export default function HWO() {
     };
   }, []);
 
-  // Placeholder: using officer photo for services and gallery (replace later with actual activity photos)
-  const sidePics = [hwoOfficerImage, hwoOfficerImage, hwoOfficerImage];
-  const galleryPics = [hwoOfficerImage, hwoOfficerImage];
+  // Updated with actual HWO clinic photos
+  const sidePics = [hwoPic1, hwoPic2, hwoPic3];
+  const galleryPics = [hwoPic4, hwoPic5];
 
   return (
     <main className="subpage">
@@ -85,17 +92,17 @@ export default function HWO() {
             variants={fadeInUp}
           >
             <p className="hwo-office-text">
-              The <strong>Health and Wellness Office (HWO) of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> is committed to promoting and safeguarding the physical, mental, and emotional well-being of every member of the school community. Guided by the Wordian values of compassion and service, the office ensures that students, faculty, and staff receive timely, quality healthcare within a safe and supportive environment.
+              The Health and Wellness Office at <strong>Divine Word School of Semirara Island, Inc.</strong> is the place students, faculty, and staff go when they need care. Whether it is a scraped knee, a sudden fever, or just a quiet moment to decompress, the clinic is designed to be a safe and welcoming space. The focus here is simple: making sure everyone in the school community feels supported, both physically and emotionally, so they can focus on what matters most.
             </p>
             <p className="hwo-office-text">
-              Under the dedicated leadership of <strong>Ms. Shema B. Alimonsurin, RM</strong>, our Health & Wellness Officer, the office provides essential medical services, health education, and preventive care programs. With her professional nursing expertise and genuine care for the community, she ensures that every student receives the attention and medical support they need to thrive academically and personally.
+              Led by <strong>Ms. Shema B. Alimonsurin, RM</strong>, the clinic is run with a blend of professional nursing expertise and genuine, everyday care. It is not just about handing out ice packs or checking temperatures. It is about listening to a student who is feeling overwhelmed, noticing when someone needs a little extra help, and making sure every child gets the right medical attention to stay healthy and keep up with their classes.
             </p>
             <p className="hwo-office-text">
-              The HWO works hand-in-hand with parents, teachers, and external health partners to create a holistic wellness program that addresses not just physical health, but also mental wellness, nutrition, and healthy lifestyle habits. We believe that a healthy learner is a ready learner — and we are here to support every Wordian in their journey toward overall well-being.
+              Keeping a school healthy takes teamwork. The office works closely with teachers, parents, and local health partners to look after the bigger picture. This means keeping an eye on nutrition, managing health records, and making sure students understand the basics of taking care of themselves. The belief here is straightforward: a healthy learner is a ready learner.
             </p>
             <div className="hwo-office-highlight">
               <p className="hwo-office-highlight-text">
-                To our students: your health is our priority. Whether it's a minor concern or a wellness check-up, our doors are always open. To our parents and partners: thank you for trusting us with the care of your children. Together, we nurture a community where health, safety, and compassion go hand in hand.
+                To our students: if you are not feeling well, do not hesitate to come by. The clinic doors are always open, whether you need a bandage, a rest, or just someone to talk to. To our parents and partners: thank you for trusting us with your children. Together, we make sure the school remains a place where health, safety, and compassion are part of everyday life.
               </p>
             </div>
           </motion.div>

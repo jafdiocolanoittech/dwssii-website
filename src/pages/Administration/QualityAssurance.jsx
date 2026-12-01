@@ -1,23 +1,69 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import qaImage from '../../assets/director\'s council/3.png';
+
+/* ---------- OFFICER PHOTO ----------
+   When the photo is ready, uncomment the import (use your real filename)
+   and delete the "const officerPhoto = null;" line.
+*/
+import officerPhoto from '../../assets/director\'s council/profile/jo.jpg';
+
+
+/* ---------- EDIT YOUR QA CONTENT HERE ---------- */
+
+const FUNCTIONS = [
+  { title: 'Quality Standards', desc: 'Helping offices and departments understand the standards, policies, and targets that guide their work.' },
+  { title: 'Monitoring and Review', desc: 'Following up on the implementation of plans and programs to see what is working and what needs attention.' },
+  { title: 'Self-Assessment', desc: 'Coordinating internal reviews so that each area can identify its strengths and gaps using evidence.' },
+  { title: 'Accreditation Readiness', desc: 'Organizing documents and coordinating preparations for accreditation and other external evaluations.' },
+  { title: 'Documentation and Records', desc: 'Keeping reports, evidence, and action plans organized, updated, and ready for reference.' },
+  { title: 'Feedback and Improvement', desc: 'Gathering feedback from the school community and turning findings into concrete actions.' }
+];
+
+const CYCLE = [
+  { title: 'Plan', desc: 'Goals, standards, and measures of success are set in line with the school’s vision and mission.' },
+  { title: 'Implement', desc: 'Offices and departments carry out their programs and keep records of what has been done.' },
+  { title: 'Monitor', desc: 'Progress is checked through reports, observations, and follow-ups.' },
+  { title: 'Evaluate', desc: 'Results are compared with the standards to identify strengths and areas for improvement.' },
+  { title: 'Improve', desc: 'Recommendations become action plans, which are followed up in the next cycle.' }
+];
+
+const AREAS = [
+  'Vision, mission, and goals',
+  'Teaching and learning',
+  'Faculty and staff development',
+  'Student services',
+  'Community involvement',
+  'Facilities and learning resources',
+  'Leadership and management'
+];
+
+const ACTIVITIES = [
+  { title: 'Orientation on Standards', desc: 'Sessions that explain quality standards, requirements, and timelines to personnel.' },
+  { title: 'Internal Assessment', desc: 'Review of documents and practices in the different areas of the school.' },
+  { title: 'Document Preparation', desc: 'Gathering and organizing evidence needed for reviews and accreditation.' },
+  { title: 'Action Planning', desc: 'Discussion of findings and agreement on steps for improvement.' }
+];
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
 };
 
+const reveal = {
+  initial: 'hidden',
+  whileInView: 'visible',
+  viewport: { once: true },
+  variants: fadeInUp
+};
+
 export default function QualityAssurance() {
   const heroRef = useRef(null);
 
-  // Scroll-linked shrink: writes a 0 -> 1 progress value (--p) straight to the
-  // hero's CSS. No React state, no re-renders, no class toggling, so no flicker.
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
 
     let ticking = false;
-
     const update = () => {
       const shrink = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-shrink')) || 180;
       const p = Math.min(Math.max(window.scrollY / shrink, 0), 1);
@@ -26,10 +72,7 @@ export default function QualityAssurance() {
     };
 
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
     };
 
     update();
@@ -44,145 +87,109 @@ export default function QualityAssurance() {
 
   return (
     <main className="subpage">
-      {/* Hero: shrinks as you scroll; the title stays pinned under the navbar */}
+      {/* Hero Subpage */}
       <section ref={heroRef} className="hero-subpage">
         <div className="container">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
-            <h1>Administration</h1>
-            <p className="tagline">Office of Quality Assurance</p>
+            <h1>Quality Assurance Office</h1>
+            <p className="tagline">Continuous Improvement in Service of Quality Education</p>
           </motion.div>
         </div>
       </section>
 
-      {/* ===== QA OFFICER PROFILE SECTION ===== */}
-      <section className="director-section" aria-labelledby="qa-heading">
-        <div className="container">
-          <motion.header
-            className="director-head"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-          >
-            <span className="section-label-badge"></span>
-            <h2 id="qa-heading" className="founder-title" style={{ textAlign: 'center', marginTop: '16px' }}>
-              Director's Council Member
-            </h2>
-            <p className="founder-subtitle" style={{ textAlign: 'center' }}>
-              Quality Assurance Officer
-            </p>
-          </motion.header>
-
-          <div className="director-layout">
-            {/* LEFT: Portrait Image */}
-            <motion.div
-              className="director-image-col"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="director-image-frame">
-                <img
-                  src={qaImage}
-                  alt="Josephine P. Romero - Quality Assurance Officer of DWSSII"
-                  className="director-image"
-                  decoding="async"
-                />
-              </div>
-            </motion.div>
-
-            {/* RIGHT: Profile Details */}
-            <motion.div
-              className="director-text-col"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-            >
-              <div className="profile-section">
-                <h3 className="profile-title">Affiliations</h3>
-                <ul className="profile-list">
-                  <li>
-                    <strong>Philippine Accreditation Association of Schools, Colleges and Universities (PAASCU)</strong> — Member since 1988
-                  </li>
-                  <li>
-                    <strong>Ateneo Center for English Language Teaching (ACELT)</strong> — Member since 1990
-                  </li>
-                  <li>
-                    <strong>Our Lady of Guadalupe Parish Lectors and Commentators Ministry</strong> — Member since 2012
-                  </li>
-                </ul>
-              </div>
-
-              <div className="profile-section">
-                <h3 className="profile-title">Educational Attainment</h3>
-                <ul className="profile-list">
-                  <li>
-                    <strong>Ateneo de Manila University (ADMU)</strong> (1994)
-                    <br />Master of Arts in Educational Administration
-                    <br />Earned M.A. Units in English and Communication Arts
-                  </li>
-                  <li>
-                    <strong>St. Louis University</strong> (1970)
-                    <br />Bachelor of Arts in Secondary Education Major in English, Minor in History
-                  </li>
-                </ul>
-              </div>
-
-              <div className="profile-section">
-                <h3 className="profile-title">Published Works / Awards</h3>
-                <ul className="profile-list">
-                  <li>
-                    <strong>Philippine Accrediting Association of Schools, Colleges and Universities (PAASCU)</strong> (2025)
-                    <br />For 25 successful accreditation survey visits/consultation
-                  </li>
-                  <li>
-                    <strong>The ICM Congregation / STCQC</strong>
-                    <br />For 10, 15, 25, and 30 years of service
-                  </li>
-                  <li>
-                    <strong>St. Louis University Filipino</strong>
-                    <br />Club Scholarship
-                  </li>
-                </ul>
-              </div>
-
-              <div className="profile-section">
-                <h3 className="profile-title">Years of Service at DWSSII</h3>
-                <p className="profile-text">
-                  17 years (November 2009 – Present)
-                </p>
-              </div>
-
-              <div className="profile-section">
-                <h3 className="profile-title">Work Experiences</h3>
-                <ul className="profile-list work-list">
-                  <li>Quality Assurance Officer at DWSSII</li>
-                  <li>Basic Education Principal at DWSSII</li>
-                  <li>Academic Consultant at DWSSII</li>
-                  <li>High School Academic Coordinator at St. Theresa's College, Quezon City</li>
-                  <li>English Communication Arts Coordinator at STCQC</li>
-                  <li>Filipino and Araling Panlipunan Coordinator at STCQC</li>
-                  <li>English Teacher and Class Adviser at STCQC</li>
-                  <li>Creative Writing and Journalism Elective Teacher for 4th Year at STCQC</li>
-                  <li>High School Students' Enrichment Group Coordinator at STCQC</li>
-                  <li>Community Involvement (PALIHAN) Coordinator at STCQC</li>
-                  <li>Assistant Guidance Counselor for 4th Year at STCQC</li>
-                  <li>Moderator of The Theresian Magazine of STCQC</li>
-                  <li>Debate Coach for Interschool/National events of STCQC</li>
-                  <li>English Teacher and Class Adviser at the Ateneo de Davao, Davao City</li>
-                  <li>Moderator of the school paper Animo and consultant of the school organ The Blue Knight of ADDU</li>
-                  <li>Moderator of the Photography Club of ADDU</li>
-                  <li>English Teacher and Class Adviser at Holy Family Academy, Baguio City</li>
-                  <li>History, PE and Music Teacher at HFA, Baguio City</li>
-                  <li>Author of Phoenix textbook in CA-English 3rd year, with teacher's guide: Exploring Life through English and American Literature</li>
-                  <li>Co-author of CLNE Workbook for Grade 2, part of a series for SVD Schools of the Central Province</li>
-                </ul>
-              </div>
-            </motion.div>
-          </div>
+   {/* ===== QA OFFICER ===== */}
+<section className="hr-office-section">
+  <div className="hr-office-grid">
+    <motion.div className="hr-office-images-col" {...reveal}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <div className="hr-office-img-wrapper" style={{ background: 'var(--bg-neutral)' }}>
+          {officerPhoto && (
+            <img src={officerPhoto} alt="Josephine P. Romero, Quality Assurance Officer" className="hr-office-img" />
+          )}
         </div>
+        <div className="hr-person-info" style={{ marginTop: '16px', alignItems: 'center' }}>
+          <h4 className="hr-person-name">Josephine P. Romero</h4>
+          <span className="hr-person-title">Quality Assurance Officer</span>
+        </div>
+      </div>
+    </motion.div>
+
+          <motion.div className="hr-office-content-col" {...reveal}>
+            <p className="hr-office-text">
+              The <strong>Quality Assurance (QA) Office of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> helps the school keep its promise of quality Divine Word education. Its work looks at how programs and services are planned, carried out, and improved across the institution.
+            </p>
+            <p className="hr-office-text">
+              Quality assurance is a continuing process. The office coordinates with academic and non-academic units to review practices against school policies and applicable educational standards, using documents, reports, observations, and feedback as evidence.
+            </p>
+            <p className="hr-office-text">
+              Findings from these reviews show what the school is doing well and where it can do better. They are shared with the offices concerned and used to prepare action plans, which are then monitored so that recommendations lead to real improvement.
+            </p>
+            <p className="hr-office-text">
+              The office also helps the school prepare for accreditation and other evaluations. Through this work, it encourages a culture of excellence and shared responsibility among everyone in the DWSSII community.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ===== QA FUNCTIONS ===== */}
+      <section className="hr-section hr-tinted">
+        <motion.div className="hr-wrap" {...reveal}>
+          <header className="hr-header">
+            <h2 className="hr-title">What the QA Office Does</h2>
+            <p>Core work that supports quality across the school.</p>
+          </header>
+          <dl className="hr-functions">
+            {FUNCTIONS.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
+      </section>
+
+      {/* ===== QA CYCLE AND AREAS ===== */}
+      <section className="hr-section">
+        <motion.div className="hr-wrap hr-careers" {...reveal}>
+          <div>
+            <h2 className="hr-title">The Quality Assurance Cycle</h2>
+            <p className="hr-lead">Improvement follows a repeating process.</p>
+            <ol className="hr-steps">
+              {CYCLE.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <aside className="hr-requirements">
+            <h2 className="hr-title">Areas of Review</h2>
+            <p className="hr-lead">Quality reviews commonly look into the following:</p>
+            <ul>
+              {AREAS.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </aside>
+        </motion.div>
+      </section>
+
+      {/* ===== QA ACTIVITIES (text only until photos are available) ===== */}
+      <section className="hr-section hr-tinted">
+        <motion.div className="hr-wrap" {...reveal}>
+          <header className="hr-header">
+            <h2 className="hr-title">Quality Assurance Activities</h2>
+            <p>Working together to review, document, and improve.</p>
+          </header>
+          <div className="hr-commitments">
+            {ACTIVITIES.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
     </main>
   );

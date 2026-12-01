@@ -80,7 +80,13 @@ export default function Finance() {
       <section className="fin-office-section">
         {/* Finance Officer */}
         <div className="fin-office-grid">
-          <div className="fin-office-images-col">
+          <motion.div
+            className="fin-office-images-col"
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="fin-person-row fin-pic-stacked">
               <div className="fin-office-img-wrapper fin-head-img-wrapper">
                 <img src={financeHeadImage} alt="Paoline S. Salinas, Finance Officer" className="fin-office-img" />
@@ -90,35 +96,39 @@ export default function Finance() {
                 <span className="fin-person-title">School Accounting Officer</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="fin-office-content-col">
+          <motion.div
+            className="fin-office-content-col"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
             <p className="fin-office-text">
-              The <strong>Finance Office of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> manages the financial transactions of the school with honesty, accuracy, and accountability. It supports the school's mission by ensuring that resources are properly recorded, safeguarded, and used.
+              The <strong>Finance Office of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> manages the school’s financial resources with honesty, accuracy, and accountability. Its work supports daily school operations and helps sustain the delivery of quality Divine Word education to the learners of Semirara Island.
             </p>
             <p className="fin-office-text">
-              Under the leadership of our <strong>School Accounting Officer, Paoline S. Salinas</strong>, the office assists students, parents, and employees with fee assessments, payments, account records, and other finance-related concerns.
+              Day to day, the office handles collections and disbursements. Payments received are acknowledged with official receipts and recorded in the proper accounts, while school expenses are checked against supporting documents and approvals before they are released. This careful documentation ensures that every amount received and spent can be accounted for.
             </p>
             <p className="fin-office-text">
-              The Finance Officer oversees the daily financial operations of the school, including the monitoring of collections and disbursements, the proper documentation of transactions, and the safekeeping of financial records. Careful review of these records helps ensure that every amount received and spent is accounted for.
+              The office also takes part in preparing and monitoring the school budget. By keeping track of income and spending, it helps direct resources to instruction, student services, facilities, and other institutional priorities.
             </p>
             <p className="fin-office-text">
-              The role also includes assisting in budget preparation and monitoring, so that school resources are directed to instruction, student services, facilities, and other institutional priorities. Financial reports are prepared to guide the school administration in planning and sound decision-making.
+              Financial records are regularly reviewed and organized into reports that guide the school administration in planning and decision-making. Through approved financial policies, internal controls, and support for audit requirements, the office safeguards school funds and promotes transparency in their use.
             </p>
-            <p className="fin-office-text">
-              In coordination with the other offices of the school, the Finance Officer upholds approved financial policies and internal controls, supports audit requirements, and promotes transparency in the management of funds.
-            </p>
-            <div className="fin-office-highlight">
-              <p className="fin-office-highlight-text">
-                To our students and families: thank you for your trust and cooperation. Your timely settlement of accounts helps us sustain quality Divine Word education.
-              </p>
-            </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Finance Office Team */}
         <div className="fin-office-grid fin-team-row">
-          <div className="fin-office-images-col">
+          <motion.div
+            className="fin-office-images-col"
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="fin-person-row fin-pic-stacked">
               <div className="fin-office-img-wrapper fin-combined-img-wrapper">
                 <img src={financeGroupImage} alt="DWSSII Finance Office Team" className="fin-office-img" />
@@ -130,28 +140,37 @@ export default function Finance() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="fin-office-content-col">
+          <motion.div
+            className="fin-office-content-col"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
             <p className="fin-office-text">
-              The <strong>Finance Office Team</strong> works together to provide orderly, accurate, and courteous service to the DWSSII community. Each transaction is handled with care, from the assessment of fees to the recording of payments.
+              The Finance Office is also the point of service for students, parents, and employees on matters involving fees, payments, and accounts. Its work begins at enrollment with the assessment of tuition and other school fees, which gives families a clear picture of what is due.
             </p>
             <p className="fin-office-text">
-              The team helps maintain updated student accounts, prepares statements of account, issues official receipts, and responds to billing inquiries from students and parents.
+              Throughout the school year, the office receives payments, updates student accounts, and prepares statements of account showing the payments made, remaining balances, and upcoming dues. It also processes approved scholarships, discounts, and assistance programs so that these are properly reflected in each account.
             </p>
             <p className="fin-office-text">
-              Guided by the values of integrity and stewardship, the team protects the confidentiality of financial records and communicates account concerns clearly and respectfully.
+              For examinations, school records, and year-end requirements, the office verifies accounts and processes financial clearance. It likewise attends to billing questions and account concerns while protecting the confidentiality of financial information.
             </p>
-            <p className="fin-office-text">
-              Through responsible financial service, the team helps the school carry out its mission of forming learners in the Divine Word tradition.
-            </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ===== SERVICES ===== */}
       <section className="fin-section fin-tinted">
-        <div className="fin-wrap fin-block">
+        <motion.div
+          className="fin-wrap fin-block"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+        >
           <h2 className="fin-title">Finance Services</h2>
           <dl className="fin-services">
             {SERVICES.map((service) => (
@@ -161,24 +180,36 @@ export default function Finance() {
               </div>
             ))}
           </dl>
-        </div>
+        </motion.div>
       </section>
 
       {/* ===== PAYMENT GUIDELINES AND REMINDERS ===== */}
       <section className="fin-section">
         <div className="fin-wrap">
-          <div className="fin-block">
+          <motion.div
+            className="fin-block"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
             <h2 className="fin-title">Payment Guidelines</h2>
             <ol className="fin-list">
               {PAYMENT_GUIDELINES.map((item) => <li key={item}>{item}</li>)}
             </ol>
-          </div>
-          <div className="fin-block">
+          </motion.div>
+          <motion.div
+            className="fin-block"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
             <h2 className="fin-title">Important Reminders</h2>
             <ul className="fin-list">
               {REMINDERS.map((item) => <li key={item}>{item}</li>)}
             </ul>
-          </div>
+          </motion.div>
         </div>
       </section>
     </main>

@@ -1,8 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+
+// Personnel Images
 import it1Image from '../../assets/images/it1.jpg';
 import it2Image from '../../assets/images/it2.png';
+
+// IT Infrastructure & Activities Images
+import itActivity1 from '../../assets/it/1.jpg';
+import itActivity2 from '../../assets/it/69a7ffab-2da2-495f-8a73-460049bb3fec.jpeg';
+import itActivity3 from '../../assets/it/206ed44f-8464-4934-bd77-8367a6c7d6ee.jpeg';
+import itActivity4 from '../../assets/it/563694218_1285360846700874_7826766043392558310_n.jpg';
+import itActivity5 from '../../assets/it/669672781_816769778163164_8939583596678891814_n.jpg';
+import itActivity6 from '../../assets/it/db464c7f-a4bf-4e16-b865-2e0922983f8b.jpeg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -10,18 +20,17 @@ const fadeInUp = {
 };
 
 const IT_SERVICES = [
-  { num: '01', title: 'Learning Management System', desc: 'Access to digital classrooms, assignments, and grades through our integrated LMS platform.' },
-  { num: '02', title: 'Student Information Portal', desc: 'Secure online access for enrollment, academic records, and financial statements.' },
-  { num: '03', title: 'ICT Laboratories', desc: 'Modern, air-conditioned computer labs equipped with high-speed internet and updated software.' },
-  { num: '04', title: 'IT Helpdesk Support', desc: 'Dedicated technical assistance for students, faculty, and staff for hardware or software issues.' },
+  { num: '01', title: 'Learning Management System', desc: 'Students and teachers use this to check assignments, submit work, and see grades. It is where most of the digital learning happens.' },
+  { num: '02', title: 'Student Portal', desc: 'Parents and students log in here to check enrollment status, view academic records, and see financial statements.' },
+  { num: '03', title: 'Computer Labs', desc: 'We maintain the school computer labs, making sure they are clean, the internet works, and the software is up to date.' },
+  { num: '04', title: 'Technical Support', desc: 'When a teacher cannot connect to the projector or a student cannot access the LMS, we are the ones they call.' },
 ];
 
 const IT_POLICIES = [
-  { title: 'Acceptable Use Policy (AUP)', desc: 'Guidelines ensuring responsible, ethical, and productive use of school network and devices.' },
-  { title: 'Data Privacy & Security', desc: 'Our commitment to protecting personal information in compliance with the Data Privacy Act of 2012.' },
+  { title: 'Acceptable Use Policy', desc: 'Rules about how to use the school network and devices responsibly. This covers what is allowed and what is not.' },
+  { title: 'Data Privacy', desc: 'We follow the Data Privacy Act of 2012. Student and staff information is kept secure and confidential.' },
 ];
 
-// One icon per service, in the same order as IT_SERVICES
 const IT_ICONS = [
   <path key="lms" d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2zM22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z" />,
   <path key="portal" d="M3 5h18v14H3zM9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 16c.5-2 5.5-2 6 0M15 10h3M15 14h3" />,
@@ -65,16 +74,14 @@ export default function ITServices() {
         <div className="container">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
             <h1>Information Technology</h1>
-            <p className="tagline">Empowering Education Through Innovation</p>
+            <p className="tagline">Keeping the School Connected and Running</p>
           </motion.div>
         </div>
       </section>
 
-      {/* ===== IT OFFICE & PERSONNEL (COMPACT ZIGZAG) ===== */}
+      {/* ===== IT OFFICE & PERSONNEL ===== */}
       <section className="it-office-section">
         <div className="it-office-grid">
-          
-                   {/* LEFT SIDE: Zigzag Images with Names Beside Them */}
           <motion.div
             className="it-office-images-col"
             initial={{ opacity: 0, x: -24 }}
@@ -82,7 +89,6 @@ export default function ITServices() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {/* Person 1: IT Specialist (Far Left) */}
             <div className="it-person-row it-pic-left">
               <div className="it-office-img-wrapper">
                 <img src={it1Image} alt="Joko Ali F. Diocolano - IT Specialist" className="it-office-img" />
@@ -93,7 +99,6 @@ export default function ITServices() {
               </div>
             </div>
 
-            {/* Person 2: IT Technician (Pushed Right for Zigzag) */}
             <div className="it-person-row it-pic-right">
               <div className="it-office-img-wrapper">
                 <img src={it2Image} alt="Rod Anthony W. Fugoso - IT Technician" className="it-office-img" />
@@ -105,7 +110,6 @@ export default function ITServices() {
             </div>
           </motion.div>
 
-          {/* RIGHT SIDE: IT Office Content */}
           <motion.div
             className="it-office-content-col"
             initial="hidden"
@@ -113,37 +117,31 @@ export default function ITServices() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            
-
             <p className="it-office-text">
-              The <strong>Information Technology (IT) Office of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> serves as the backbone of the institution's digital infrastructure. Guided by the SVD mission, we are dedicated to integrating modern technology into the educational experience, ensuring that both faculty and students have access to reliable, secure, and innovative digital tools.
+              The IT Office at <strong>Divine Word School of Semirara Island, Inc.</strong> handles the school's computer systems, internet connection, and digital tools. When the internet goes down, when a teacher needs help with the projector, or when a student cannot log in to the LMS, we are the ones who fix it. We work behind the scenes to make sure the technology side of the school runs smoothly so teachers can teach and students can learn without technical problems getting in the way.
             </p>
-
             <p className="it-office-text">
-              Our office manages the school's Learning Management System (LMS), Student Information Portal, and ICT laboratories. We strive to create a seamless digital environment that supports academic excellence, administrative efficiency, and continuous learning beyond the four walls of the classroom.
+              We manage the Learning Management System where students submit assignments and check grades. We maintain the computer labs, making sure they are clean and the software works. We also handle the Student Portal where parents can check enrollment and academic records. Most of what we do is invisible when it works well, but when something breaks, we are the first call.
             </p>
-
             <p className="it-office-text">
-              Beyond technical support, the IT Office is committed to fostering digital literacy and responsible technology use. We work closely with all departments to implement data privacy measures and ensure that our technological advancements align with the core values of the Divinian community.
+              We also help students and staff use technology safely. This means making sure personal data is protected, teaching people how to avoid phishing emails, and keeping the school network secure. We work with different departments to make sure everyone follows the data privacy rules.
             </p>
-
             <div className="it-office-highlight">
               <p className="it-office-highlight-text">
-                To the DWSSII community: The IT Office is here to serve you. Whether you are navigating the LMS, troubleshooting a device, or exploring new digital tools, our team is dedicated to ensuring your technological experience is smooth, secure, and productive.
+                If you are having trouble with a computer, cannot access the LMS, or just have a question about school technology, come by the office. We are here to help.
               </p>
             </div>
 
             <div className="it-office-objectives">
-              <h3 className="it-office-objectives-title">Office Objectives</h3>
+              <h3 className="it-office-objectives-title">What We Focus On</h3>
               <ul className="it-office-objectives-list">
-                <li>Maintain and upgrade the school's IT infrastructure to ensure optimal performance and security.</li>
-                <li>Provide prompt and efficient technical support to students, faculty, and staff.</li>
-                <li>Integrate innovative digital tools into the curriculum to enhance the teaching and learning process.</li>
-                <li>Promote digital literacy and responsible use of technology in accordance with data privacy laws.</li>
+                <li>Keep the school's internet and computer systems working reliably.</li>
+                <li>Help teachers, students, and staff when they have technical problems.</li>
+                <li>Make sure the digital tools we use actually make things easier, not harder.</li>
+                <li>Keep student and staff data safe and follow privacy rules.</li>
               </ul>
             </div>
           </motion.div>
-
         </div>
       </section>
 
@@ -157,9 +155,9 @@ export default function ITServices() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="it-chip">Administrative Module</span>
-            <h2 className="it-section-title">Digital Services & Facilities</h2>
-            <p className="it-section-subtitle">Supporting the DWSSII community with reliable, modern technology.</p>
+            <span className="it-chip">What We Manage</span>
+            <h2 className="it-section-title">Systems and Tools</h2>
+            <p className="it-section-subtitle"></p>
           </motion.header>
 
           <div className="it-services-grid">
@@ -200,9 +198,9 @@ export default function ITServices() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="it-chip">Governance</span>
-            <h2 className="it-section-title">IT Policies & Guidelines</h2>
-            <p className="it-section-subtitle">Ensuring a safe, secure, and productive digital environment for all Divinians.</p>
+            
+            <h2 className="it-section-title">IT Policies</h2>
+            <p className="it-section-subtitle"></p>
           </motion.header>
 
           <div className="it-policy-grid">
@@ -219,8 +217,40 @@ export default function ITServices() {
                 <h3 className="it-policy-title">{policy.title}</h3>
                 <p className="it-policy-desc">{policy.desc}</p>
                 <Link to="#" className="it-policy-link">
-                  Read Full Policy <span aria-hidden="true">→</span>
+                  Read More <span aria-hidden="true">→</span>
                 </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== IT INFRASTRUCTURE GALLERY ===== */}
+      <section className="it-gallery-section">
+        <div className="container">
+          <motion.header
+            className="it-section-header"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
+           
+            <h2 className="it-section-title">What We Do</h2>
+            <p className="it-section-subtitle"></p>
+          </motion.header>
+
+          <div className="it-gallery-grid">
+            {[itActivity1, itActivity2, itActivity3, itActivity4, itActivity5, itActivity6].map((img, index) => (
+              <motion.div
+                key={index}
+                className="it-gallery-item"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+              >
+                <img src={img} alt={`IT Work ${index + 1}`} />
               </motion.div>
             ))}
           </div>

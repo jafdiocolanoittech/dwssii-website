@@ -120,7 +120,7 @@ export default function DirectorsCouncil() {
                 name="Josephine P. Romero, MAEdAd" 
                 title="Quality Assurance Officer" 
                 photo={qaImg} 
-                link="/administration/quality-assurance" 
+                link="/administration/qa" 
               />
               <CouncilMember 
                 name="Doreen E. Morgado, MAEd" 

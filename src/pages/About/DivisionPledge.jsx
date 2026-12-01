@@ -104,7 +104,7 @@ export default function DivinianPledge() {
               <div className="prayer-block">
                 <h3 className="block-title">DWSSII Prayer</h3>
                 <p>
-                  Holy Triune God, we thank and praise you for the gifts of Sts. Arnold Janssen and Joseph Freinademetz. You have chosen St. Arnold to establish three missionary congregations and have inspired St. Joseph Freinademetz to transform the people of China through the proclamation of the good news. We thank you for the inspiring lives and examples set before us by Blessed Maria Helena, Blessed Josepha, and our SVD Martyrs.
+                  Holy Triune God, we thank and praise you for the gifts of Sts. Arnold Janssen and Joseph Freinademetz. You have chosen St. Arnold to establish three missionary congregations and have inspired St. Joseph Freinademetz to transform the people of China through the proclamation of the Good news. We thank you for the inspiring lives and examples set before us by Blessed Maria Helena, Blessed Josepha, and our SVD Martyrs.
                 </p>
                 <p>
                   We humbly beg you to pour out your blessings to the Divine Word School of Semirara Island, Inc., especially the faculty, staff, and students, that we may be a lively center for sound learning, new discovery, and the pursuit of wisdom. Grant that those who teach and learn may find you to be the source of all truth as we work together to witness the Word to the world.

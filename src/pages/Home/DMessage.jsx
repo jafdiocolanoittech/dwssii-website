@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import directorPhoto from '../../assets/images/school-director2.jpg';
+import gratitudePhoto from '../../assets/images/855073801_1630952711767333_1106752617571146096_n.jpeg';
+import roboticsPhoto from '../../assets/images/851323762_1837310190594452_125867304900222355_n.jpeg';
 
 const SNOW = 'https://fonts.gstatic.com/s/e/notoemoji/latest/2744_fe0f/512.png';
 
@@ -8,6 +10,41 @@ const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
 };
+
+/* ---------- EDIT THE DIRECTOR'S MESSAGES HERE ---------- */
+const MESSAGES = [
+  {
+    id: 'gratitude',
+    photo: gratitudePhoto,
+    alt: 'DWSSII message of gratitude to teachers and personnel',
+    title: 'DWSSII Message of Gratitude: Honoring Our Teachers and Celebrating Our DWSSII Community',
+    greeting: 'To All DWSSII Personnel',
+    paragraphs: [
+      'The celebration of the 23rd Foundation Day of our school was indeed a fruitful and memorable occasion. It was a joyous event worth reminiscing about, especially during these times of uncertainty. The success of this milestone reminds us of the strength and resilience that define our school community.',
+      'With this, we extend our heartfelt gratitude to the members of the different committees who worked tirelessly to make the celebration festive and meaningful. Your dedication, creativity, and hard work played a significant role in its success. Beyond the decorations and the program, you gave our community a moment of joy and unity. May we continue to work together with the same enthusiasm as we look forward to our next milestone.',
+      'Furthermore, as we celebrate World Teachers’ Day this month, we express our profound appreciation to all our teachers. Words are not enough to convey our gratitude for your noble and invaluable contributions to the school, especially to our students. You are the heart of this institution.',
+      'Every day is Teachers’ Day, for without your commitment, patience, and love for teaching, there would be no school to speak of. You shape the future with every lesson you impart.',
+      'To the entire DWSSII personnel, thank you for being the backbone of our institution. Your collective efforts help turn our shared vision into reality.',
+      'Happy Teachers’ Day and Happy Foundation Month to everyone!'
+    ],
+    
+  },
+  {
+    id: 'robotics',
+    photo: roboticsPhoto,
+    alt: 'Congratulatory message to Gwen and Jacob',
+    title: 'School Director’s Congratulatory Message to Gwen and Jacob',
+    greeting: 'Dear Gwen and Jacob,',
+    paragraphs: [
+      'Congratulations on representing the Philippines at the 2026 MakeX Robotics Competition–Asia International Tournament held in Bangkok, Thailand, on October 2–4, 2026!',
+      'Your hard work, determination, and passion for robotics have brought honor not only to yourselves but also to our school and country. Competing on an international stage is a remarkable achievement, and you have proven that Filipino students can stand tall among the best in the world.',
+      'Your dedication and perseverance have been truly inspiring. You have shown our community what can be achieved through commitment, teamwork, and a genuine love for learning. Your journey is a shining example for every Divinian who dreams of making a difference.',
+      'May you continue to be role models and inspire your fellow Divinians. As you move forward, may you keep reaching for greater heights and never stop believing in your ability to achieve the extraordinary.',
+      'We are immensely proud of you, and we celebrate this achievement with you and your families. Thank you for bringing pride and honor to our school.',
+      'Keep shining, and congratulations once again!'
+    ]
+  }
+];
 
 /* ---- Inline SVG decorations (no external images = never breaks) ---- */
 const PineSprig = () => (
@@ -139,46 +176,31 @@ export default function DMessage() {
         </div>
       </section>
 
-      <section className="director-section" style={{ paddingBottom: '80px' }}>
+      {/* ===== CHRISTMAS MESSAGE (same layout as the other messages) ===== */}
+      <section className="dm-section">
         <div className="container">
-          <div className="director-layout">
-
-            <motion.div 
-              className="director-image-col" 
-              initial="hidden" 
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }} 
-              variants={fadeInUp}
-            >
-              {/* NOTE: Added style to zoom out the picture */}
-              <div className="director-image-frame" style={{ maxWidth: '75%', margin: '0 auto' }}>
-                <img src={directorPhoto} alt="School Director" className="director-image" />
-              </div>
-            </motion.div>
-
-            <motion.div 
-              className="director-text-col" 
-              initial="hidden" 
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }} 
-              variants={fadeInUp} 
-              transition={{ delay: 0.2 }}
-            >
-              <div className="profile-section">
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 600, marginBottom: '8px', color: 'var(--text-dark)' }}>
-                  {/* Name can go here if needed */}
-                </h3>
-                <span className="director-title"></span>
-                <p className="profile-text large-message">
-                  On behalf of the entire DWSSII Community, I wish you all a very merry Christmas filled with Love, Joy, and peace.
-                </p>
-                <p className="profile-text large-message">
-                  May this Festive season bring you closer to your loved ones and ignite the Flame of hope and happiness in your hearts.
-                </p>
-              </div>
+          <motion.article
+            className="dm-message"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
+            <div className="dm-photo-col">
+              <img src={directorPhoto} alt="School Director" className="dm-photo" />
+            </div>
+            <div className="dm-text-col">
+              <h2 className="dm-title">School Director’s Christmas Message</h2>
+              <p className="dm-text">
+                On behalf of the entire DWSSII Community, I wish you all a very merry Christmas filled with Love, Joy, and peace.
+              </p>
+              <p className="dm-text">
+                May this Festive season bring you closer to your loved ones and ignite the Flame of hope and happiness in your hearts.
+              </p>
 
               <motion.div 
                 className="festive-wrapper" 
+                style={{ marginTop: '32px' }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }} 
@@ -198,11 +220,42 @@ export default function DMessage() {
                   </div>
                 </div>
               </motion.div>
-
-            </motion.div>
-          </div>
+            </div>
+          </motion.article>
         </div>
       </section>
+
+      {/* ===== MORE MESSAGES FROM THE DIRECTOR ===== */}
+      {MESSAGES.map((message, i) => (
+        <section key={message.id} className={`dm-section ${i % 2 ? '' : 'dm-reverse dm-tinted'}`}>
+          <div className="container">
+            <motion.article
+              className="dm-message"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+            >
+              <div className="dm-photo-col">
+                <img src={message.photo} alt={message.alt} className="dm-photo" loading="lazy" />
+              </div>
+              <div className="dm-text-col">
+                <h2 className="dm-title">{message.title}</h2>
+                <p className="dm-greeting">{message.greeting}</p>
+                {message.paragraphs.map((text) => (
+                  <p key={text} className="dm-text">{text}</p>
+                ))}
+                {message.signature && (
+                  <div className="dm-signature">
+                    <strong>{message.signature.name}</strong>
+                    <span>{message.signature.role}</span>
+                  </div>
+                )}
+              </div>
+            </motion.article>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

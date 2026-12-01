@@ -28,6 +28,7 @@ import SVDsaints from './pages/About/SVDsaints';
 import SchoolDirector from './pages/Administration/SchoolDirector';
 import DirectorsCouncil from './pages/Administration/DirectorsCouncil';
 import QualityAssurance from './pages/Administration/QualityAssurance';
+import QA from './pages/Administration/QA';
 import RPDO from './pages/Administration/RPDO';                 // NEW: Director's Council
 import Minister from './pages/Administration/Minister';         // NEW: Director's Council
 import Principal from './pages/Administration/Principal';       // NEW: Director's Council
@@ -123,6 +124,7 @@ function App() {
         
         {/* Director's Council Member Profiles (Not in main navbar, accessed via chart) */}
         <Route path="/administration/quality-assurance" element={<QualityAssurance />} />
+        <Route path="/administration/qa" element={<QA />} />
         <Route path="/administration/rpdo" element={<RPDO />} />
         <Route path="/administration/minister" element={<Minister />} />
         <Route path="/administration/principal" element={<Principal />} />

@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Personnel Images
-import headImage from "../../assets/director's council/profile/john2.png";
-import combinedImage from '../../assets/images/radio.png';
+// Group photo
+import groupImage from '../../assets/images/rp-group.png';
 
 // Front Page Images
 import img0 from '../../assets/radiopublication/1.png';
@@ -39,9 +38,9 @@ const coverStory = {
 
 // Front Page: 1.png to 3.png
 const sideStories = [
-  { image: img1, category: 'Category', headline: 'CLUSTER 5 DELEGATES SHINE AT APAAM: 39 DIVINANS WVRAA QUALIFIERS', excerpt: 'The Cluster 5 delegation from the Municipality of Caluya competed in the Antique Provincial Athletic Association Meet (APAAM) held from December 1 to 7, 2025 in San Jose de Buenavista, Antique. This provincial meet, one of the most anticipated sporting events in the province, brought together top student-athletes from five clusters who had qualified through their respective municipal competitions.' },
-  { image: img2, category: 'Category', headline: 'DWSSII  BSP AND GSP CAMPOREE 2026: RESPOND  AND AID ', excerpt: 'January 30, 2026 – The fun and learning continued at the DWSSII Joint BSP and GSP Camporee 2026, bringing together young scouts for an unforgettable experience of adventure and skill-building.' },
-  { image: img3, category: 'Category', headline: 'DWSSII PARTICIPATES BIOSCIENCES CONVENTION', excerpt: 'November 22, 2025- Students from Divine Word School of Semirara Island, Inc. proudly participated in the prestigious Biosciences Convention held at the University of the Philippines Diliman. The event gathered young science enthusiasts from various schools across the country to celebrate innovation, knowledge, and curiosity in the field of life sciences. Representing the school, the participating students joined fellow delegates in a day filled with engaging activities, including academic discussions, scientific lectures, and the highly anticipated Biosciences Quiz Bee. The convention provided an excellent opportunity for students to test their knowledge, exchange ideas, and experience a broader scientific community beyond their local environment. ' }
+  { image: img1, category: '', headline: 'CLUSTER 5 DELEGATES SHINE AT APAAM: 39 DIVINANS WVRAA QUALIFIERS', excerpt: 'The Cluster 5 delegation from the Municipality of Caluya competed in the Antique Provincial Athletic Association Meet (APAAM) held from December 1 to 7, 2025 in San Jose de Buenavista, Antique. This provincial meet, one of the most anticipated sporting events in the province, brought together top student-athletes from five clusters who had qualified through their respective municipal competitions.' },
+  { image: img2, category: '', headline: 'DWSSII  BSP AND GSP CAMPOREE 2026: RESPOND  AND AID ', excerpt: 'January 30, 2026 – The fun and learning continued at the DWSSII Joint BSP and GSP Camporee 2026, bringing together young scouts for an unforgettable experience of adventure and skill-building.' },
+  { image: img3, category: '', headline: 'DWSSII PARTICIPATES BIOSCIENCES CONVENTION', excerpt: 'November 22, 2025- Students from Divine Word School of Semirara Island, Inc. proudly participated in the prestigious Biosciences Convention held at the University of the Philippines Diliman. The event gathered young science enthusiasts from various schools across the country to celebrate innovation, knowledge, and curiosity in the field of life sciences. Representing the school, the participating students joined fellow delegates in a day filled with engaging activities, including academic discussions, scientific lectures, and the highly anticipated Biosciences Quiz Bee. The convention provided an excellent opportunity for students to test their knowledge, exchange ideas, and experience a broader scientific community beyond their local environment. ' }
 ];
 
 // Radio in Pictures: the four .jpg photos (no text)
@@ -92,7 +91,6 @@ export default function RadioPublication() {
   const heroRef = useRef(null);
   const closeRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(null);
-  const [combinedRatio, setCombinedRatio] = useState(undefined);
   const isOpen = activeIndex !== null;
 
   useEffect(() => {
@@ -163,7 +161,7 @@ export default function RadioPublication() {
         </div>
       </section>
 
-      {/* ===== PERSONNEL (Head Stacked, Combined Staff Photo Below) ===== */}
+      {/* ===== OFFICE (Group Photo Left, Description Right) ===== */}
       <section className="rp-office-section">
         <div className="rp-office-grid">
           <motion.div
@@ -173,44 +171,8 @@ export default function RadioPublication() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="rp-person-row rp-pic-stacked">
-              <div className="rp-office-img-wrapper rp-head-img-wrapper">
-                <img src={headImage} alt="Johnie L. Taday, External Relations Officer" className="rp-office-img" />
-              </div>
-              <div className="rp-person-info">
-                <h4 className="rp-person-name">Johnie L. Taday, LPT</h4>
-                <span className="rp-person-title">External Relations Officer</span>
-              </div>
-            </div>
-
-            <div className="rp-person-row rp-pic-stacked">
-              <div
-                className="rp-office-img-wrapper rp-combined-img-wrapper"
-                style={{ aspectRatio: combinedRatio }}
-              >
-                <img
-                  src={combinedImage}
-                  alt="Joseph B. Sulabo and John Reymel Paguia"
-                  className="rp-office-img"
-                  onLoad={(e) => {
-                    const { naturalWidth, naturalHeight } = e.currentTarget;
-                    setCombinedRatio(`${naturalWidth} / ${naturalHeight}`);
-                  }}
-                />
-              </div>
-              <div className="rp-person-info rp-combined-info">
-                <div className="rp-staff-member">
-                  <h4 className="rp-person-name">Joseph B. Sulabo</h4>
-                  <span className="rp-person-title">SPERDO Technical Staff</span>
-                </div>
-
-                <div className="rp-staff-divider"></div>
-
-                <div className="rp-staff-member">
-                  <h4 className="rp-person-name">John Reymel Paguia</h4>
-                  <span className="rp-person-title">SPERDO Senior Staff</span>
-                </div>
-              </div>
+            <div className="rp-office-img-wrapper rp-group-img-wrapper">
+              <img src={groupImage} alt="DWSSII School Publication and School Radio team" className="rp-office-img" />
             </div>
           </motion.div>
 
@@ -219,7 +181,7 @@ export default function RadioPublication() {
               <strong>DWSSII School Publication and School Radio: Communicating the Divinian Mission</strong>
             </p>
             <p className="rp-office-text">
-              The <strong>DWSSII School Publication and School Radio</strong> serve as meaningful platforms for student expression, responsible journalism, and community engagement. Through the written word and broadcast communication, they amplify voices, share stories, promote learning, and strengthen the bond within the Divinian community.
+              The <strong>DWSSII School Publication and School Radio</strong> exist to give the school community a voice. The School Publication shares news, features, and student stories in print, while the School Radio carries announcements, programs, and conversations to listeners across the school and the island. Together they keep students, parents, and partners informed, and they train learners in responsible journalism and broadcasting.
             </p>
             <p className="rp-office-text">
               Anchored in the <strong>four SVD characteristic dimensions</strong>, these initiatives promote Biblical values through truthful and meaningful storytelling, advance the missionary spirit by bringing the Divinian identity to the wider community, uphold Justice, Peace, and Integrity of Creation (JPIC) by raising awareness of social and environmental concerns, and strengthen communication through dialogue, collaboration, and the responsible exchange of information.

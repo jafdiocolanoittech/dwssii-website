@@ -1,16 +1,31 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+
+// Personnel Images
 import reg1Image from '../../assets/images/reg1.jpg';
 import reg2Image from '../../assets/images/reg2.png';
+
+// Registrar Service Images
+import regService1 from '../../assets/registrar/1.png';
+import regService2 from '../../assets/registrar/2.png';
+import regService3 from '../../assets/registrar/3.png';
+
+// Registrar Gallery Images
+import regGallery1 from '../../assets/registrar/941248982_2656390054799261_982016042897054164_n.jpg';
+import regGallery2 from '../../assets/registrar/936500456_978606915060993_323219615426005653_n.jpg';
+import regGallery3 from '../../assets/registrar/936696981_29759446747007239_2539602292135262626_n.jpg';
+import regGallery4 from '../../assets/registrar/937834338_1151472101139171_2449378260785129151_n.jpg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
 };
 
-const fadeInRight = {
-  hidden: { opacity: 0, x: 40 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+const reveal = {
+  initial: 'hidden',
+  whileInView: 'visible',
+  viewport: { once: true },
+  variants: fadeInUp
 };
 
 export default function Registrar() {
@@ -54,7 +69,7 @@ export default function Registrar() {
         </div>
       </section>
 
-      {/* ===== REGISTRAR PERSONNEL (ZIGZAG - 2 Personnel) ===== */}
+      {/* ===== REGISTRAR PERSONNEL (ZIGZAG - EXACT ORIGINAL 250x320px) ===== */}
       <section className="registrar-office-section">
         <div className="registrar-office-grid">
           <motion.div
@@ -110,48 +125,77 @@ export default function Registrar() {
         </div>
       </section>
 
-      {/* ===== REGISTRAR SERVICES SECTION ===== */}
-      <section className="registrar-activities-section">
-        <div className="container">
-          <motion.article
-            className="news-item lit-article reverse"
+      {/* ===== REGISTRAR SERVICES SECTION (Content Left, 3 Pics Right) ===== */}
+      <section className="registrar-services-section">
+        <div className="registrar-services-grid">
+          {/* LEFT SIDE: Content */}
+          <motion.div
+            className="registrar-services-content"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-            variants={fadeInRight}
+            viewport={{ once: true }}
+            variants={fadeInUp}
           >
-            {/* CONTENT SIDE (Left because of .reverse) */}
-            <div className="news-content">
-              <div className="lit-meta">
-                <span className="lit-category">Student Services</span>
-                <span className="lit-dot" aria-hidden="true">•</span>
-                <span className="lit-date">School Year 2026-2027</span>
-              </div>
-
-              <h3 className="news-title lit-title">Efficient and Reliable Academic Record Management</h3>
-              
-              <p className="news-description lit-paragraph">
-                The Registrar's Office at Divine Word School of Semirara Island, Inc. (DWSSII) continues to uphold excellence in managing student records, enrollment processes, and academic documentation. Our team ensures that every transaction is handled with accuracy, confidentiality, and timely service.
-              </p>
-              <p className="news-description lit-paragraph">
-                From enrollment to the issuance of transcripts, certifications, and other academic credentials, we remain dedicated to supporting the academic success of every Wordian. Through organized systems and a student-centered approach, we make every process smooth, transparent, and dependable.
-              </p>
-
-              <span className="lit-hashtag">#VivereVerbumIntegritate #ServiceWithIntegrity</span>
-            </div>
-
-            {/* PHOTO SIDE (Right because of .reverse) */}
-            <div className="lit-gallery-col">
-              <img 
-                src={reg1Image} 
-                alt="DWSSII Registrar's Office" 
-                className="registrar-activity-img-plain" 
-              />
-              <p className="lit-gallery-note" style={{ marginTop: '16px', textAlign: 'center' }}>
-                "Serving with integrity, preserving every record with care."
+            <span className="registrar-label">Our Services</span>
+            <h2 className="registrar-section-title">Academic Record Management</h2>
+            <p className="registrar-services-text">
+              The Registrar's Office at Divine Word School of Semirara Island, Inc. (DWSSII) continues to uphold excellence in managing student records, enrollment processes, and academic documentation. Our team ensures that every transaction is handled with accuracy, confidentiality, and timely service.
+            </p>
+            <ul className="registrar-services-list">
+              <li><strong>Enrollment Processing:</strong> Smooth and organized enrollment for every student, from basic education to senior high school.</li>
+              <li><strong>Transcript of Records:</strong> Official copies of academic records prepared with care and released on time.</li>
+              <li><strong>Certifications and Clearances:</strong> Good moral certificates, enrollment certificates, and other school documents.</li>
+              <li><strong>Records Management:</strong> Secure storage and organized filing of student academic records.</li>
+              <li><strong>Student Data Support:</strong> Assistance to students, parents, and faculty on academic record concerns.</li>
+            </ul>
+            <div className="registrar-services-highlight">
+              <p className="registrar-services-highlight-text">
+                From enrollment to the issuance of transcripts, certifications, and other academic credentials, we remain dedicated to supporting the academic success of every Wordian.
               </p>
             </div>
-          </motion.article>
+          </motion.div>
+
+          {/* RIGHT SIDE: 3 Pics Stacked */}
+          <motion.div
+            className="registrar-services-images"
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            {[regService1, regService2, regService3].map((img, index) => (
+              <motion.div
+                key={index}
+                className="registrar-service-img-wrapper"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <img src={img} alt={`Registrar Service ${index + 1}`} className="registrar-service-img" />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ===== REGISTRAR GALLERY SECTION (2 Pics, Side by Side) ===== */}
+      <section className="registrar-gallery-section">
+        <div className="container">
+          <div className="registrar-gallery-grid">
+            {[regGallery1, regGallery2, regGallery3, regGallery4].map((img, index) => (
+              <motion.div
+                key={index}
+                className="registrar-gallery-img-wrapper"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+              >
+                <img src={img} alt={`Registrar Activity ${index + 1}`} className="registrar-gallery-img" />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </main>

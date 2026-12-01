@@ -91,9 +91,6 @@ export default function SchoolDirector() {
                   <li>
                     <strong>Divine Word Seminary Tagaytay (DWST)</strong> (2008)
                     <br />Master of Arts in Theology, Major in Pastoral Ministry — Summa Cum Laude
-                  </li>
-                  <li>
-                    <strong>Divine Word Seminary Tagaytay (DWST)</strong>
                     <br />Ecclesiastical Course — Magna Cum Laude
                   </li>
                 </ul>
@@ -102,7 +99,7 @@ export default function SchoolDirector() {
               <div className="profile-section" style={{ marginBottom: '1.25rem' }}>
                 <h3 className="profile-title" style={{ marginBottom: '0.5rem' }}>Years of Service at DWSSII</h3>
                 <p className="profile-text">
-                  4 months (July 1, 2026 – Present)
+                    July 1, 2026 – Present
                 </p>
               </div>
 

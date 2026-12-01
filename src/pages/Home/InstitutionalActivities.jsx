@@ -76,6 +76,13 @@ import kapehan4 from '../../assets/INSTITUTIONAL/kapehan/756814531_1522243219121
 import kapehan5 from '../../assets/INSTITUTIONAL/kapehan/756975331_1686597695969425_3215536891003111355_n.jfif';
 import kapehan6 from '../../assets/INSTITUTIONAL/kapehan/757399048_4578600579129666_7167566022699201467_n.jfif';
 import kapehan7 from '../../assets/INSTITUTIONAL/kapehan/758730996_3407259802804940_623361069869895659_n.jfif';
+import kapehan8 from '../../assets/INSTITUTIONAL/kapehan/758854611_3252087504975489_3881655309585016778_n.jpg';
+import kapehan9 from '../../assets/INSTITUTIONAL/kapehan/761615282_3252091811641725_8884956747382496961_n.jpg';
+import kapehan10 from '../../assets/INSTITUTIONAL/kapehan/762466126_3252109418306631_6191878410441840038_n.jpg';
+import kapehan11 from '../../assets/INSTITUTIONAL/kapehan/762903758_3252087588308814_494066757229158628_n.jpg';
+import kapehan12 from '../../assets/INSTITUTIONAL/kapehan/762998282_3252109618306611_5600428989571660427_n.jpg';
+
+
 
 // 7. Pre-Advent Recollection Images (Folder: recollection)
 import recollection1 from '../../assets/INSTITUTIONAL/recollection/913239956_1166567682391416_1596644045693781506_n.jfif';
@@ -286,7 +293,7 @@ const activities = [
     category: 'Personnel Development',
     title: 'DWSSII Kumustahan at Kapehan 2026',
     paragraphs: [
-      'A meaningful morning of conversations, connection, and camaraderie as our Non Teaching Personnel gathered for this month\'s Kamustahan at Kapehan.',
+      'A meaningful moment of conversations, connection, and camaraderie as our Non Teaching and Teaching personnel gathered for this month\'s Kamustahan at Kapehan.',
       'The activity provided an opportunity to pause from our daily routines, strengthen relationships, share experiences, and reaffirm our shared commitment to serving the Divine Word School of Semirara Island, Inc. community with dedication and integrity.',
       'Thank you to everyone who participated and contributed to making the gathering warm, engaging, and memorable. Together, we continue to build a stronger workplace founded on teamwork, mutual respect, and our shared mission.',
       'Vivere Verbum Integritate!'
@@ -294,13 +301,23 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1A68E3v',
     photos: [
+      { src: kapehan11, caption: 'Activities' },
+      
+      { src: kapehan10, caption: 'Sharing experiences' },
       { src: kapehan1, caption: 'Kumustahan at Kapehan gathering' },
+      
       { src: kapehan2, caption: 'Non-Teaching Personnel bonding' },
       { src: kapehan3, caption: 'Meaningful conversations' },
       { src: kapehan4, caption: 'Strengthening relationships' },
       { src: kapehan5, caption: 'Sharing experiences' },
       { src: kapehan6, caption: 'Dedication and integrity' },
-      { src: kapehan7, caption: 'Building a stronger workplace' }
+      { src: kapehan7, caption: 'Building a stronger workplace' },
+      { src: kapehan8, caption: 'Prayer' },
+      { src: kapehan9, caption: 'Teaching Personnel' },
+      
+      
+      { src: kapehan12, caption: 'Building a stronger workplace' }
+
     ]
   }
 ];

@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-// Personnel Images
-import agtcHeadImage from "../../assets/director's council/profile/agtc2.png";
-import agtcCombinedImage from '../../assets/images/tc.png'; // Combined photo for both in-charges
+// Group photo
+import agtcGroupImage from '../../assets/images/agtc-group.png';
 
 // All 13 AGTC Activity/Service Images (100.png shows first)
 import agtcPic1 from '../../assets/agtc/100.png';
@@ -70,7 +69,7 @@ export default function AGTC() {
         </div>
       </section>
 
-      {/* ===== AGTC PERSONNEL (Head Stacked, Combined Staff Photo Below) ===== */}
+      {/* ===== AGTC OFFICE (Group Photo Left, Description Right) ===== */}
       <section className="agtc-office-section">
         <div className="agtc-office-grid">
           <motion.div
@@ -80,35 +79,8 @@ export default function AGTC() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {/* HEAD: AGTC & TEP Coordinator (Stacked - Bigger Photo) */}
-            <div className="agtc-person-row agtc-pic-stacked">
-              <div className="agtc-office-img-wrapper agtc-head-img-wrapper">
-                <img src={agtcHeadImage} alt="AGTC & TEP Coordinator" className="agtc-office-img" />
-              </div>
-              <div className="agtc-person-info">
-                <h4 className="agtc-person-name">Marilyn A. Lim, MAEd</h4>
-                <span className="agtc-person-title">AGTC & TEP Coordinator</span>
-              </div>
-            </div>
-
-            {/* COMBINED STAFF PHOTO (Single Frame, Names Side-by-Side Below) */}
-            <div className="agtc-person-row agtc-pic-stacked">
-              <div className="agtc-office-img-wrapper agtc-combined-img-wrapper">
-                <img src={agtcCombinedImage} alt="AGTC In-Charges" className="agtc-office-img" />
-              </div>
-              <div className="agtc-person-info agtc-combined-info">
-                <div className="agtc-staff-member">
-                  <h4 className="agtc-person-name">Frederick E. Orca</h4>
-                  <span className="agtc-person-title">Admissions In-Charge</span>
-                </div>
-                
-                <div className="agtc-staff-divider"></div>
-                
-                <div className="agtc-staff-member">
-                  <h4 className="agtc-person-name">James M. Benegildo, RPm</h4>
-                  <span className="agtc-person-title">Testing In-Charge</span>
-                </div>
-              </div>
+            <div className="agtc-office-img-wrapper agtc-group-img-wrapper">
+              <img src={agtcGroupImage} alt="Admissions, Guidance, and Testing Center team" className="agtc-office-img" />
             </div>
           </motion.div>
 
@@ -121,16 +93,10 @@ export default function AGTC() {
             variants={fadeInUp}
           >
             <p className="agtc-office-text">
-              The <strong>Admissions, Guidance, and Testing Center (AGTC) of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> serves as the hub for academic excellence, skills development, and comprehensive assessment services. We are committed to providing quality training programs, standardized testing, and efficient admissions processes that support the educational journey of every learner.
+              The <strong>Admissions, Guidance, and Testing Center (AGTC) of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> serves as the central hub for admissions, guidance, testing, and training. It brings these services together in one place so that learners and their families have a clear and welcoming starting point for their educational journey.
             </p>
             <p className="agtc-office-text">
-              Under the leadership of our <strong>AGTC & TEP Coordinator</strong>, the center oversees a wide range of academic services including entrance examinations, placement tests, skills assessments, and specialized training programs. We work closely with students, parents, and faculty to ensure that every assessment is fair, accurate, and aligned with the school's academic standards.
-            </p>
-            <p className="agtc-office-text">
-              <strong>Mr. Frederick E. Orca</strong>, our Admissions In-Charge, handles the enrollment and admissions process with care and efficiency. He assists prospective students and parents in navigating the application requirements, ensuring a smooth and welcoming experience from inquiry to enrollment.
-            </p>
-            <p className="agtc-office-text">
-              <strong>Mr. James M. Benegildo, RPm</strong>, our Testing In-Charge, manages all examination processes, from test preparation and administration to results analysis and reporting. He ensures that every testing activity is conducted with integrity, confidentiality, and professionalism.
+              The center works by guiding learners through each step: from admissions inquiry and enrollment, to entrance and placement testing, to guidance and skills development programs. Results and records are carefully handled so that every assessment is fair, accurate, and aligned with the school's academic standards.
             </p>
             <div className="agtc-office-highlight">
               <p className="agtc-office-highlight-text">

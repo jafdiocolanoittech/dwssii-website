@@ -49,9 +49,9 @@ export default function Navbar() {
         { label: 'Research', path: '/administration/research' },
         { label: 'Finance', path: '/administration/finance' },
         { label: 'Human Resource', path: '/administration/hr' },
-        { label: 'Physical Plant / Facilities', path: '/administration/physical-plant' },
+        { label: 'Facilities / Physical Plant', path: '/administration/physical-plant' },
         { label: 'Information Technology', path: '/administration/it' },
-        { label: 'Security & General Services', path: '/administration/security' }
+        { label: 'Security & Safety', path: '/administration/security' }
       ],
       multiColumn: true
     },
