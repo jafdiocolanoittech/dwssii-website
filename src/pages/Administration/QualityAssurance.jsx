@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom'; // <-- ADDED LINK IMPORT
 
 /* ---------- OFFICER PHOTO ----------
    When the photo is ready, uncomment the import (use your real filename)
    and delete the "const officerPhoto = null;" line.
 */
 import officerPhoto from '../../assets/director\'s council/profile/jo.jpg';
-
 
 /* ---------- EDIT YOUR QA CONTENT HERE ---------- */
 
@@ -97,22 +97,27 @@ export default function QualityAssurance() {
         </div>
       </section>
 
-   {/* ===== QA OFFICER ===== */}
-<section className="hr-office-section">
-  <div className="hr-office-grid">
-    <motion.div className="hr-office-images-col" {...reveal}>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-        <div className="hr-office-img-wrapper" style={{ background: 'var(--bg-neutral)' }}>
-          {officerPhoto && (
-            <img src={officerPhoto} alt="Josephine P. Romero, Quality Assurance Officer" className="hr-office-img" />
-          )}
-        </div>
-        <div className="hr-person-info" style={{ marginTop: '16px', alignItems: 'center' }}>
-          <h4 className="hr-person-name">Josephine P. Romero</h4>
-          <span className="hr-person-title">Quality Assurance Officer</span>
-        </div>
-      </div>
-    </motion.div>
+      {/* ===== QA OFFICER ===== */}
+      <section className="hr-office-section">
+        <div className="hr-office-grid">
+          <motion.div className="hr-office-images-col" {...reveal}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              
+              {/* WRAPPED IN LINK TO QA PROFILE PAGE */}
+              <Link to="/administration/qa" className="hr-office-img-link">
+                <div className="hr-office-img-wrapper" style={{ background: 'var(--bg-neutral)' }}>
+                  {officerPhoto && (
+                    <img src={officerPhoto} alt="Josephine P. Romero, Quality Assurance Officer" className="hr-office-img" />
+                  )}
+                </div>
+              </Link>
+              
+              <div className="hr-person-info" style={{ marginTop: '16px', alignItems: 'center' }}>
+                <h4 className="hr-person-name">Josephine P. Romero</h4>
+                <span className="hr-person-title">Quality Assurance Officer</span>
+              </div>
+            </div>
+          </motion.div>
 
           <motion.div className="hr-office-content-col" {...reveal}>
             <p className="hr-office-text">

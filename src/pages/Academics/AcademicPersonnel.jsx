@@ -2,28 +2,21 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-// Existing individual photographs of Ma'am Grace and Ma'am Joy (unchanged imports)
+// Existing individual photographs of Ma'am Grace and Ma'am Joy
 import principalImg from '../../assets/director\'s council/profile/principal2.png';
 import asstPrincipalImg from '../../assets/director\'s council/profile/asst2.png';
 
-// Group photographs (Academic Personnel section only)
-import graceGroupPhoto from '../../assets/images/jhs-group.png';
-import joyGroupPhoto from '../../assets/images/shs-group.png';
+// NEW Group photographs for Academic Personnel section
+import acads1Img from '../../assets/images/acads1.png';
+import acads2Img from '../../assets/images/acads2.png';
+import acads3Img from '../../assets/images/acads3.jpg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
 };
 
-/* =====================================================
-   GROUP PHOTOGRAPHS (Academic Personnel section only)
-   JHS group photo -> Ma'am Grace, SHS group photo -> Ma'am Joy
-===================================================== */
-const GRACE_GROUP_PHOTO = graceGroupPhoto;
-const JOY_GROUP_PHOTO = joyGroupPhoto;
-
 /* ================= LEADERS (individual photographs) ================= */
-
 const leaders = [
   {
     img: principalImg,
@@ -40,14 +33,13 @@ const leaders = [
 ];
 
 /* ================= PERSONNEL LISTING ================= */
-
 const graceGroups = [
   {
     title: '',
     rows: [
-      { position: "P-CDC Coordinator", name: "ADLAWON, SHAELAMIE L., MAED-SPED" },
+      { position: "PCDC Coordinator", name: "ADLAWON, SHAELAMIE L., MAED-SPED" },
       { position: "SAC - MAPEH", name: "BALLEZA, LORABEL B., LPT" },
-      { position: "SAC - Computer Education & Robotics", name: "BARONGAN, KAREN S., LPT" },
+      { position: "SAC - Computer Education & Robotics", name: "CAÑA, KAREN B., LPT" },
       { position: "SAC - English / FSA - TP Representative", name: "CREDO, ENOCH RIAN A., LPT" },
       { position: "SAC - C.L.V.E", name: "DIAGBEL, EDCYNTH ROSE R., LPT" },
       { position: "SAC - Filipino", name: "FERNANDEZ, RODESTO E., MAED-FIL" },
@@ -71,14 +63,13 @@ const joyGroups = [
     title: null,
     rows: [
       { position: "SHS Head Class Formator", name: "BALAO, JOHN ALEXANDER N., LPT" },
-      { position: "Tech Prof Program Coordinator", name: "DIONELA, MELANIE A., LPT" },
+      { position: "Tech-Pro Program Coordinator", name: "DIONELA, MELANIE A., LPT" },
       { position: "Academic Program Coordinator", name: "PASCUAL, JOYCE Y., LPT" },
     ],
   },
 ];
 
 /* ================= SUB-COMPONENTS ================= */
-
 function Leader({ img, name, role, to, index }) {
   return (
     <motion.figure
@@ -97,20 +88,6 @@ function Leader({ img, name, role, to, index }) {
         <Link to={to} className="pdir-leader-link">View Credentials →</Link>
       </figcaption>
     </motion.figure>
-  );
-}
-
-function GroupPhoto({ src, label }) {
-  return (
-    <figure className="pdir-photo">
-      {src ? (
-        <img src={src} alt={label} decoding="async" />
-      ) : (
-        <div className="pdir-photo-placeholder">
-          <span>{label}</span>
-        </div>
-      )}
-    </figure>
   );
 }
 
@@ -143,12 +120,9 @@ function Listing({ heading, groups }) {
 }
 
 /* ================= MAIN PAGE ================= */
-
 export default function AcademicPersonnel() {
   const heroRef = useRef(null);
 
-  // Scroll-linked shrink: writes a 0 -> 1 progress value (--p) straight to the
-  // hero's CSS. No React state, no re-renders, no class toggling, so no flicker.
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
@@ -228,33 +202,30 @@ export default function AcademicPersonnel() {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            Subject Area Coordinators and Class Formators
+            Subject Area Coordinators and Head Class Formators
           </motion.h2>
         </div>
       </section>
 
-      {/* ===== 5. UNDER MA'AM GRACE: group photo LEFT, list RIGHT ===== */}
+      {/* ===== 5. UNDER MA'AM GRACE: 2 stacked photos LEFT, list RIGHT ===== */}
       <section className="pdir-section pdir-tinted pdir-flush-top">
         <div className="pdir-wrap">
           <div className="pdir-grid">
-            <GroupPhoto
-              src={GRACE_GROUP_PHOTO}
-              label="Group photograph of the personnel under Ma'am Grace"
-            />
-            <Listing heading="Under Ma'am Grace" groups={graceGroups} />
+            <div className="pdir-photos-stacked">
+              <img src={acads1Img} alt="Academic Personnel under Ma'am Grace - Photo 1" className="pdir-group-img" />
+              <img src={acads2Img} alt="Academic Personnel under Ma'am Grace - Photo 2" className="pdir-group-img" />
+            </div>
+            <Listing heading="PCDC - Junior High School" groups={graceGroups} />
           </div>
         </div>
       </section>
 
-      {/* ===== 6. UNDER MA'AM JOY: group photo LEFT, list RIGHT ===== */}
+      {/* ===== 6. UNDER MA'AM JOY: 1 photo LEFT, list RIGHT ===== */}
       <section className="pdir-section">
         <div className="pdir-wrap">
           <div className="pdir-grid">
-            <GroupPhoto
-              src={JOY_GROUP_PHOTO}
-              label="Group photograph of the personnel under Ma'am Joy"
-            />
-            <Listing heading="Under Ma'am Joy" groups={joyGroups} />
+            <img src={acads3Img} alt="Senior High School" className="pdir-group-img" />
+            <Listing heading="Senior High School" groups={joyGroups} />
           </div>
         </div>
       </section>

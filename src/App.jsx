@@ -6,8 +6,6 @@ import Home from './pages/Home/Home';
 
 import SeminarsConventions from './pages/Home/SeminarsConventions';
 import AwardsAccreditations from './pages/Home/AwardsAccreditations';
-
-// ADDED: New Home sub-pages
 import DMessage from './pages/Home/DMessage';   
 import InstitutionalActivities from './pages/Home/InstitutionalActivities';
 import LiturgicalActivities from './pages/Home/LiturgicalActivities';
@@ -29,13 +27,13 @@ import SchoolDirector from './pages/Administration/SchoolDirector';
 import DirectorsCouncil from './pages/Administration/DirectorsCouncil';
 import QualityAssurance from './pages/Administration/QualityAssurance';
 import QA from './pages/Administration/QA';
-import RPDO from './pages/Administration/RPDO';                 // NEW: Director's Council
-import Minister from './pages/Administration/Minister';         // NEW: Director's Council
-import Principal from './pages/Administration/Principal';       // NEW: Director's Council
-import AsstPrincipal from './pages/Administration/AsstPrincipal'; // NEW: Director's Council
-import John from './pages/Administration/External';                 // NEW: Director's Council
-import SSSO from './pages/Administration/SSSO';                 // NEW: Director's Council
-import AGTC_Admin from './pages/Administration/AGTC';           // NEW: Director's Council (Renamed to avoid conflict with Student Services)
+import RPDO from './pages/Administration/RPDO';                 
+import Minister from './pages/Administration/Minister';         
+import Principal from './pages/Administration/Principal';       
+import AsstPrincipal from './pages/Administration/AsstPrincipal'; 
+import John from './pages/Administration/External';                 
+import SSSO from './pages/Administration/SSSO';                 
+import AGTC_Admin from './pages/Administration/AGTC';           
 import Research from './pages/Administration/Research';
 import Finance from './pages/Administration/Finance';
 import HR from './pages/Administration/HR';
@@ -50,22 +48,24 @@ import GradeSchool from './pages/Academics/GradeSchool';
 import JuniorHighSchool from './pages/Academics/JuniorHighSchool';
 import SeniorHighSchool from './pages/Academics/SeniorHighSchool';
 
-// FORMATION (Only 3 items as specified)
+// FORMATION
 import CMO from './pages/Formation/CMO';
 import PrefectOfDiscipline from './pages/Formation/PrefectOfDiscipline';
 import CES_SC from './pages/Formation/CES_SC';
 
 // STUDENT SERVICES
+import StudentServicesOffice from './pages/StudentServices/StudentServicesOffice'; // NEW
 import Registrar from './pages/StudentServices/Registrar';
 import Library from './pages/StudentServices/Library';
 import HWO from './pages/StudentServices/HWO';
 import SAO from './pages/StudentServices/SAO';
 import SBQRT from './pages/StudentServices/SBQRT';
 import Sports from './pages/StudentServices/Sports';
-import AGTC from './pages/StudentServices/AGTC'; // Kept for Student Services route
+import AGTC from './pages/StudentServices/AGTC'; 
 import Transportation from './pages/StudentServices/Transportation';
 
 // EXTERNAL AFFAIRS
+import ExternalAffairsOffice from './pages/ExternalAffairs/ExternalAffairsOffice'; // NEW
 import RadioPublication from './pages/ExternalAffairs/RadioPublication';
 import PTA from './pages/ExternalAffairs/PTA';
 import AA from './pages/ExternalAffairs/AA';
@@ -90,7 +90,6 @@ function ScrollToTop() {
 function App() {
   return (
     <Router>
-      {/* This forces the window to scroll to the top on every route change */}
       <ScrollToTop />
       
       <Navbar />
@@ -121,8 +120,6 @@ function App() {
         <Route path="/administration" element={<Navigate to="/administration/school-director" replace />} />
         <Route path="/administration/school-director" element={<SchoolDirector />} />
         <Route path="/administration/directors-council" element={<DirectorsCouncil />} />
-        
-        {/* Director's Council Member Profiles (Not in main navbar, accessed via chart) */}
         <Route path="/administration/quality-assurance" element={<QualityAssurance />} />
         <Route path="/administration/qa" element={<QA />} />
         <Route path="/administration/rpdo" element={<RPDO />} />
@@ -132,8 +129,6 @@ function App() {
         <Route path="/administration/john" element={<John />} />
         <Route path="/administration/agtc" element={<AGTC_Admin />} />
         <Route path="/administration/ssso" element={<SSSO />} />
-        
-        {/* Other Administration */}
         <Route path="/administration/research" element={<Research />} />
         <Route path="/administration/finance" element={<Finance />} />
         <Route path="/administration/hr" element={<HR />} />
@@ -156,7 +151,8 @@ function App() {
         <Route path="/formation/ces-sc" element={<CES_SC />} />
 
         {/* STUDENT SERVICES */}
-        <Route path="/student-services" element={<Navigate to="/student-services/registrar" replace />} />
+        <Route path="/student-services" element={<Navigate to="/student-services/office" replace />} /> {/* UPDATED DEFAULT */}
+        <Route path="/student-services/office" element={<StudentServicesOffice />} /> {/* NEW */}
         <Route path="/student-services/registrar" element={<Registrar />} />
         <Route path="/student-services/library" element={<Library />} />
         <Route path="/student-services/hwo" element={<HWO />} />
@@ -167,7 +163,8 @@ function App() {
         <Route path="/student-services/transportation" element={<Transportation />} />
 
         {/* EXTERNAL AFFAIRS */}
-        <Route path="/external-affairs" element={<Navigate to="/external-affairs/radio-publication" replace />} />
+        <Route path="/external-affairs" element={<Navigate to="/external-affairs/office" replace />} /> {/* UPDATED DEFAULT */}
+        <Route path="/external-affairs/office" element={<ExternalAffairsOffice />} /> {/* NEW */}
         <Route path="/external-affairs/radio-publication" element={<RadioPublication />} />
         <Route path="/external-affairs/pta" element={<PTA />} />
         <Route path="/external-affairs/alumni-association" element={<AA />} />

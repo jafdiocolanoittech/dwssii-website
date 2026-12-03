@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom'; // <-- ADDED LINK IMPORT
 
 // Personnel Images
 import cmoHeadImage from "../../assets/director's council/profile/minister2.png";
@@ -94,9 +95,14 @@ export default function CMO() {
           >
             {/* HEAD: Fr. Jerome A. Ormita, SVD, LPT (Stacked - Bigger Photo) */}
             <div className="cmo-person-row cmo-pic-stacked">
-              <div className="cmo-office-img-wrapper cmo-head-img-wrapper">
-                <img src={cmoHeadImage} alt="Fr. Jerome A. Ormita, SVD, LPT" className="cmo-office-img" />
-              </div>
+              
+              {/* WRAPPED IN LINK TO MINISTER PROFILE PAGE */}
+              <Link to="/administration/minister" className="cmo-office-img-link">
+                <div className="cmo-office-img-wrapper cmo-head-img-wrapper">
+                  <img src={cmoHeadImage} alt="Fr. Jerome A. Ormita, SVD, LPT" className="cmo-office-img" />
+                </div>
+              </Link>
+              
               <div className="cmo-person-info">
                 <h4 className="cmo-person-name">Fr. Jerome A. Ormita, SVD, LPT</h4>
                 <span className="cmo-person-title">Spiritual Enrichment and Development Officer</span>
@@ -225,4 +231,4 @@ export default function CMO() {
       </section>
     </main>
   );
-} 
+}

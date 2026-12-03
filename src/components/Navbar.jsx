@@ -19,8 +19,8 @@ export default function Navbar() {
         { label: "Director's Message", path: '/directors-message' },
         { label: 'Institutional Activities', path: '/institutional-activities' },
         { label: 'Liturgical Activities', path: '/liturgical-activities' },
-        { label: 'Seminars & Conventions', path: '/seminars-conventions' }, // NEW
-        { label: 'Awards & Accreditations', path: '/awards-accreditations' } // NEW
+        { label: 'Seminars & Conventions', path: '/seminars-conventions' },
+        { label: 'Awards & Accreditations', path: '/awards-accreditations' }
       ]
     },
     { 
@@ -79,6 +79,7 @@ export default function Navbar() {
       path: '/student-services', 
       label: 'STUDENT SERVICES',
       items: [
+        { label: 'Student Services Office', path: '/student-services/office' }, // NEW: First item
         { label: 'AGTC', path: '/student-services/agtc' },
         { label: 'Registrar', path: '/student-services/registrar' },
         { label: 'Library', path: '/student-services/library' },
@@ -94,6 +95,7 @@ export default function Navbar() {
       path: '/external-affairs', 
       label: 'EXTERNAL AFFAIRS',
       items: [
+        { label: 'External Affairs Office', path: '/external-affairs/office' }, // NEW: First item
         { label: 'Radio & Publication', path: '/external-affairs/radio-publication' },
         { label: 'Alternative Learning System (ALS)', path: '/external-affairs/als' },
         { label: 'Parent Teacher Association (PTA)', path: '/external-affairs/pta' },
@@ -142,7 +144,7 @@ export default function Navbar() {
           <Link to="/" className="brand-link" onClick={closeMenu}>
             <img src={dwssiiLogo} alt="DWSSII Official Logo" className="brand-logo" />
             <div className="brand-text-wrapper">
-              <span className="brand-text">DIVINE WORD SCHOOL OF SEMIRARA ISLAND INC.</span>
+              <span className="brand-text">DIVINE WORD SCHOOL OF SEMIRARA ISLAND, INC.</span>
               <span className="brand-text-mobile">DWSSII</span>
             </div>
           </Link>
@@ -202,7 +204,6 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* ===== FACEBOOK ICON LINK ===== */}
         <a 
           href="https://www.facebook.com/profile.php?id=100063836508700" 
           target="_blank" 

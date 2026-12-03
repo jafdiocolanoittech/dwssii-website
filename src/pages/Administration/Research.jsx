@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom'; // <-- ADDED LINK IMPORT
 
 // Personnel Images
 import officerImage from "../../assets/director's council/profile/rpdo2.png";
@@ -23,9 +24,19 @@ import rs14 from '../../assets/rpdo/4c582059-22ce-48d5-9a24-cc1e8dae2e20.jpg';
 
 /* ---------- EDIT YOUR CONTENT AND PHOTO ORDER HERE ---------- */
 
+// Added profileLink to the officer so we know to wrap it in a <Link>
 const PEOPLE = [
-  { name: 'Doreen P. Morgado', role: 'RPDO Officer', photo: officerImage },
-  { name: 'Jayoan H. Ysug', role: 'Research Assistant | FSA - Secretary', photo: assistantImage }
+  { 
+    name: 'Doreen P. Morgado', 
+    role: 'RPDO Officer', 
+    photo: officerImage,
+    profileLink: '/administration/rpdo' 
+  },
+  { 
+    name: 'Jayoan H. Ysug', 
+    role: 'Research Assistant | FSA - Secretary', 
+    photo: assistantImage 
+  }
 ];
 
 const FUNCTIONS = [
@@ -140,7 +151,7 @@ export default function Research() {
         </div>
       </section>
 
-      {/* ===== ABOUT + PERSONNEL (uses the same hr-office-* classes as the HR page) ===== */}
+      {/* ===== ABOUT + PERSONNEL ===== */}
       <section className="hr-office-section">
         <div className="hr-office-grid rs-flip">
           {/* LEFT SIDE: content */}
@@ -169,9 +180,20 @@ export default function Research() {
           >
             {PEOPLE.map((person, i) => (
               <div key={person.name} className={`hr-person-row ${i % 2 === 1 ? 'hr-pic-right' : 'hr-pic-left'}`}>
-                <div className="hr-office-img-wrapper">
-                  <img src={person.photo} alt={`${person.name} - ${person.role}`} className="hr-office-img" />
-                </div>
+                
+                {/* CONDITIONALLY WRAP IN LINK IF profileLink EXISTS */}
+                {person.profileLink ? (
+                  <Link to={person.profileLink} className="hr-office-img-link">
+                    <div className="hr-office-img-wrapper">
+                      <img src={person.photo} alt={`${person.name} - ${person.role}`} className="hr-office-img" />
+                    </div>
+                  </Link>
+                ) : (
+                  <div className="hr-office-img-wrapper">
+                    <img src={person.photo} alt={`${person.name} - ${person.role}`} className="hr-office-img" />
+                  </div>
+                )}
+                
                 <div className="hr-person-info">
                   <h4 className="hr-person-name">{person.name}</h4>
                   <span className="hr-person-title">{person.role}</span>

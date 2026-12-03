@@ -2554,6 +2554,776 @@ body { overflow-anchor: none; }
 }
 
 /* =====================================================
+PCDC PAGE CUSTOM STYLES (DEDICATED PREFIX: pcdc-)
+===================================================== */
+.pcdc-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.pcdc-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ===== LEFT COLUMN: Picture + Teachers side-by-side ===== */
+.pcdc-image-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Picture and teachers list sit side-by-side, aligned in height */
+.pcdc-visual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch; /* Makes teachers list match picture height */
+}
+
+.pcdc-image-frame {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.pcdc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pcdc-image-caption {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* ===== TEACHERS LIST (under the photo, same width, no borders) ===== */
+.pcdc-teachers-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Each row: position on the LEFT, name on the RIGHT */
+.pcdc-teacher-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding: 0;
+}
+
+.pcdc-teacher-pos {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.pcdc-teacher-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* Mobile: stack position above name */
+@media (max-width: 600px) {
+  .pcdc-teacher-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .pcdc-teacher-name {
+    font-size: 0.85rem;
+  }
+  .pcdc-teacher-pos {
+    font-size: 0.65rem;
+  }
+}
+
+/* ===== CONTENT COLUMN ===== */
+.pcdc-content-col {
+  padding-top: 8px;
+}
+
+.pcdc-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-weight: 400;
+}
+
+.pcdc-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0;
+}
+
+.pcdc-text strong {
+  color: #0f172a;
+}
+
+.pcdc-highlight {
+  background: #f8fafc;
+  border-left: 3px solid #166534;
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.pcdc-highlight-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.pcdc-highlight-bold {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #000000;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pcdc-objectives {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.pcdc-objectives-title {
+  font-size: 1.15rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.pcdc-objectives-list {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #000000;
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pcdc-objectives-list li::marker {
+  color: #166534;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .pcdc-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Stack picture above teachers list on mobile */
+  .pcdc-visual-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .pcdc-teachers-list {
+    padding: 16px 18px;
+  }
+  
+  .pcdc-teacher-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  
+  .pcdc-teacher-name {
+    font-size: 0.8rem;
+  }
+  
+  .pcdc-teacher-pos {
+    font-size: 0.6rem;
+  }
+}
+
+
+/* =====================================================
+GRADE SCHOOL PAGE CUSTOM STYLES (DEDICATED PREFIX: gs-)
+Mirrors the ALS/PCDC layout but uses its own classes.
+===================================================== */
+.gs-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.gs-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.gs-image-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.gs-image-frame {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.gs-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gs-image-caption {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* ===== TEACHERS LIST (under the photo, same width, no borders) ===== */
+.gs-teachers-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Each row: position on the LEFT, name on the RIGHT */
+.gs-teacher-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding: 0;
+}
+
+.gs-teacher-pos {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.gs-teacher-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* ===== CONTENT COLUMN ===== */
+.gs-content-col {
+  padding-top: 8px;
+}
+
+.gs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-weight: 400;
+}
+
+.gs-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0;
+}
+
+.gs-text strong {
+  color: #0f172a;
+}
+
+.gs-highlight {
+  background: #f8fafc;
+  border-left: 3px solid #166534;
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.gs-highlight-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.gs-highlight-bold {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #000000;
+  font-weight: 600;
+  margin: 0;
+}
+
+.gs-objectives {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.gs-objectives-title {
+  font-size: 1.15rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.gs-objectives-list {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #000000;
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gs-objectives-list li::marker {
+  color: #166534;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .gs-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gs-section {
+    padding: 40px 0;
+  }
+  .gs-container {
+    padding: 0 24px;
+  }
+  .gs-teacher-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .gs-teacher-name {
+    font-size: 0.85rem;
+  }
+  .gs-teacher-pos {
+    font-size: 0.65rem;
+  }
+}
+
+/* =====================================================
+JUNIOR HIGH SCHOOL PAGE CUSTOM STYLES (DEDICATED PREFIX: jhs-)
+Mirrors the ALS/PCDC/GS layout but uses its own classes.
+===================================================== */
+.jhs-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.jhs-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.jhs-image-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.jhs-image-frame {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.jhs-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.jhs-image-caption {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* ===== TEACHERS LIST (under the photo, same width, no borders) ===== */
+.jhs-teachers-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Each row: position on the LEFT, name on the RIGHT */
+.jhs-teacher-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding: 0;
+}
+
+.jhs-teacher-pos {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.jhs-teacher-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* ===== CONTENT COLUMN ===== */
+.jhs-content-col {
+  padding-top: 8px;
+}
+
+.jhs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-weight: 400;
+}
+
+.jhs-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0;
+}
+
+.jhs-text strong {
+  color: #0f172a;
+}
+
+.jhs-highlight {
+  background: #f8fafc;
+  border-left: 3px solid #166534;
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.jhs-highlight-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.jhs-highlight-bold {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #000000;
+  font-weight: 600;
+  margin: 0;
+}
+
+.jhs-objectives {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.jhs-objectives-title {
+  font-size: 1.15rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.jhs-objectives-list {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #000000;
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jhs-objectives-list li::marker {
+  color: #166534;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .jhs-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .jhs-section {
+    padding: 40px 0;
+  }
+  .jhs-container {
+    padding: 0 24px;
+  }
+  .jhs-teacher-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .jhs-teacher-name {
+    font-size: 0.85rem;
+  }
+  .jhs-teacher-pos {
+    font-size: 0.65rem;
+  }
+}
+
+/* =====================================================
+SENIOR HIGH SCHOOL PAGE CUSTOM STYLES (DEDICATED PREFIX: shs-)
+Mirrors the ALS/PCDC/GS/JHS layout but uses its own classes.
+===================================================== */
+.shs-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.shs-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.shs-image-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.shs-image-frame {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.shs-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.shs-image-caption {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* ===== TEACHERS LIST (under the photo, same width, no borders) ===== */
+.shs-teachers-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Each row: position on the LEFT, name on the RIGHT */
+.shs-teacher-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding: 0;
+}
+
+.shs-teacher-pos {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.shs-teacher-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* ===== CONTENT COLUMN ===== */
+.shs-content-col {
+  padding-top: 8px;
+}
+
+.shs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-weight: 400;
+}
+
+.shs-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0;
+}
+
+.shs-text strong {
+  color: #0f172a;
+}
+
+.shs-highlight {
+  background: #f8fafc;
+  border-left: 3px solid #166534;
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.shs-highlight-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.shs-highlight-bold {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #000000;
+  font-weight: 600;
+  margin: 0;
+}
+
+.shs-objectives {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.shs-objectives-title {
+  font-size: 1.15rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.shs-objectives-list {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #000000;
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shs-objectives-list li::marker {
+  color: #166534;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .shs-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shs-section {
+    padding: 40px 0;
+  }
+  .shs-container {
+    padding: 0 24px;
+  }
+  .shs-teacher-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .shs-teacher-name {
+    font-size: 0.85rem;
+  }
+  .shs-teacher-pos {
+    font-size: 0.65rem;
+  }
+}
+
+/* =====================================================
    ALS-ONLY STYLES
    Layout, spacing, headings, personnel and text use the
    HR classes (hr-*), so they follow the HR stylesheet.
@@ -2710,6 +3480,146 @@ body { overflow-anchor: none; }
   .lit-gallery-col {
     width: 100%;
     margin-bottom: 24px;
+  }
+}
+
+/* =====================================================
+FSA PAGE CUSTOM STYLES (DEDICATED PREFIX: fsa-)
+Mirrors the ALS layout but uses its own classes.
+===================================================== */
+.fsa-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.fsa-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.fsa-image-frame {
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.fsa-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fsa-image-caption {
+  margin-top: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.fsa-content-col {
+  padding-top: 8px;
+}
+
+.fsa-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #166534;
+  margin-bottom: 12px;
+}
+
+.fsa-title {
+  font-size: 1.75rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.fsa-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-weight: 400;
+}
+
+.fsa-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0;
+}
+
+.fsa-text strong {
+  color: #0f172a;
+}
+
+.fsa-highlight {
+  background: #f8fafc;
+  border-left: 3px solid #166534;
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.fsa-highlight-text {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.fsa-highlight-bold {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #000000;
+  font-weight: 600;
+  margin: 0;
+}
+
+.fsa-objectives {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.fsa-objectives-title {
+  font-size: 1.15rem;
+  font-family: 'Playfair Display', serif;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.fsa-objectives-list {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #000000;
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fsa-objectives-list li::marker {
+  color: #166534;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .fsa-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 }
 
@@ -5424,52 +6334,101 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 }
 
 /* =====================================================
-   SAO OFFICE & PERSONNEL (ZIGZAG)
+   SAO OFFICE - DIAGONAL LAYOUT
 ===================================================== */
 .sao-office-section {
-  padding: 80px 0;
+  padding: 100px 0;
   background: #fff;
 }
 
-.sao-office-grid {
-  display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 60px;
-  align-items: start;
+.sao-diagonal-grid {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-}
-
-.sao-office-images-col {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 60px;
 }
 
-.sao-person-row {
-  display: flex;
+.sao-diagonal-row {
+  display: grid;
+  grid-template-columns: 1fr 300px; /* Reduced from 380px */
+  gap: 48px;
   align-items: center;
-  gap: 20px;
 }
 
-.sao-pic-left { align-self: flex-start; }
+/* Row 2: swap columns so Person 2 is on the left */
+.sao-row-bottom {
+  grid-template-columns: 300px 1fr; /* Reduced from 380px */
+}
 
-.sao-pic-right {
-  align-self: flex-end;
-  flex-direction: row-reverse;
-  text-align: right;
+/* Content Block */
+.sao-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sao-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  padding: 6px 14px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
+  align-self: flex-start;
+}
+
+.sao-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sao-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.sao-office-highlight {
+  background: var(--bg-neutral, #f8f9fa);
+  border-left: 3px solid var(--primary-green, #2e6b34);
+  padding: 20px 24px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.sao-office-highlight-text {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Person Card */
+.sao-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
 
 .sao-office-img-wrapper {
-  width: 250px;
-  height: 320px;
-  border-radius: 4px;
+  width: 260px;  /* Reduced from 320px */
+  height: 320px; /* Reduced from 400px */
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  flex-shrink: 0;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
 }
 
 .sao-office-img {
@@ -5481,8 +6440,8 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 }
 
 .sao-office-img-wrapper:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
 }
 
 .sao-office-img-wrapper:hover .sao-office-img {
@@ -5492,7 +6451,7 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 .sao-person-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .sao-person-name {
@@ -5502,107 +6461,412 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
   color: var(--text-dark);
   margin: 0;
   line-height: 1.3;
-  letter-spacing: -0.01em;
 }
 
 .sao-person-title {
-  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--primary-green);
-}
-
-.sao-office-content-col { padding-top: 10px; }
-
-.sao-office-text {
-  font-size: 0.9rem;
-  line-height: 1.75;
-  color: var(--text-body);
-  margin-bottom: 18px;
-}
-
-.sao-office-highlight {
-  background: var(--bg-neutral);
-  border-left: 3px solid var(--primary-green);
-  padding: 20px 24px;
-  border-radius: 0 8px 8px 0;
-  margin-top: 24px;
-}
-
-.sao-office-highlight-text {
-  font-size: 0.9rem;
-  line-height: 1.75;
-  color: #475569;
-  margin: 0;
+  color: var(--primary-green, #2e6b34);
 }
 
 /* =====================================================
-   SAO ACTIVITIES SECTION (ZIGZAG: Content Left, Image Right)
+   SAO ACTIVITIES (WIDER PHOTOS)
 ===================================================== */
-.sao-activities-section {
-  padding: 80px 0;
-  background: var(--bg-neutral);
+.sao-gallery-section {
+  padding: 100px 0;
+  background: var(--bg-neutral, #f8f9fa);
 }
 
-.sao-activity-frame {
+.sao-gallery-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.sao-gallery-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
+}
+
+.sao-gallery-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--text-dark);
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.sao-gallery-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0 0 16px;
+}
+
+/* Helper Hint Text */
+.sao-gallery-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary-green, #2e6b34);
+  padding: 8px 16px;
+  background: rgba(46, 107, 52, 0.06);
+  border: 1px dashed rgba(46, 107, 52, 0.3);
+  border-radius: 100px;
+  margin: 0;
+}
+
+/* Gallery Grid */
+.sao-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Gallery Card */
+.sao-gallery-card {
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.sao-gallery-frame {
   position: relative;
-  border-radius: 2px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  aspect-ratio: 16 / 10; /* WIDER - was 3/4 before */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
 }
 
-.sao-activity-img {
+.sao-gallery-img {
   width: 100%;
-  height: 350px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sao-activity-frame:hover .sao-activity-img {
-  transform: scale(1.03);
+/* Hover Overlay */
+.sao-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-/* Mobile Responsiveness for SAO */
-@media (max-width: 900px) {
-  .sao-office-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+.sao-gallery-category {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--primary-green, #2e6b34);
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  align-self: flex-start;
+  transform: translateY(10px);
+  transition: transform 0.4s ease;
+}
+
+.sao-gallery-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.3;
+  transform: translateY(15px);
+  transition: transform 0.4s ease 0.05s;
+}
+
+.sao-gallery-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #f4d03f;
+  transform: translateY(15px);
+  transition: transform 0.4s ease 0.1s;
+}
+
+/* Hover Effects */
+.sao-gallery-card:hover .sao-gallery-frame {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  transform: translateY(-6px);
+}
+
+.sao-gallery-card:hover .sao-gallery-img {
+  transform: scale(1.08);
+}
+
+.sao-gallery-card:hover .sao-gallery-overlay {
+  opacity: 1;
+}
+
+.sao-gallery-card:hover .sao-gallery-category,
+.sao-gallery-card:hover .sao-gallery-card-title,
+.sao-gallery-card:hover .sao-gallery-view {
+  transform: translateY(0);
+}
+
+/* Photo Count Badge */
+.sao-gallery-count {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+/* =====================================================
+   SAO LIGHTBOX MODAL
+===================================================== */
+.sao-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 20, 0.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.sao-lb-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.sao-lb-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.sao-lb-header {
+  text-align: center;
+  margin-bottom: 20px;
+  max-width: 800px;
+}
+
+.sao-lb-category {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f4d03f;
+  margin-bottom: 8px;
+}
+
+.sao-lb-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  color: #fff;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.sao-lb-counter {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.sao-lb-image {
+  max-width: 90vw;
+  max-height: 60vh;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+}
+
+.sao-lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.sao-lb-nav:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.sao-lb-prev { left: 24px; }
+.sao-lb-next { right: 24px; }
+
+.sao-lb-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  max-width: 90vw;
+  overflow-x: auto;
+  padding: 8px;
+  scrollbar-width: thin;
+}
+
+.sao-lb-thumbs::-webkit-scrollbar {
+  height: 6px;
+}
+.sao-lb-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.sao-lb-thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.sao-lb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sao-lb-thumb:hover {
+  opacity: 0.9;
+}
+
+.sao-lb-thumb.active {
+  border-color: #f4d03f;
+  opacity: 1;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 1024px) {
+  .sao-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   
-  .sao-office-images-col {
-    flex-direction: column;
-    align-items: center;
+  .sao-diagonal-row,
+  .sao-row-bottom {
+    grid-template-columns: 1fr;
     gap: 32px;
   }
+  
+  .sao-row-bottom {
+    grid-template-columns: 1fr;
+  }
+  
+  .sao-person-card {
+    order: -1; /* Put photo on top on mobile */
+  }
+}
 
-  .sao-pic-left, .sao-pic-right {
-    align-self: center;
-    flex-direction: row;
-    text-align: left;
-    width: 100%;
-    max-width: 340px;
+@media (max-width: 640px) {
+  .sao-office-section {
+    padding: 60px 0;
+  }
+  
+  .sao-gallery-section {
+    padding: 60px 0;
+  }
+  
+  .sao-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
   
   .sao-office-img-wrapper {
-    width: 160px;
-    height: 200px;
-  }
-
-  .news-item.reverse {
-    flex-direction: column;
+    width: 260px;
+    height: 320px;
   }
   
-  .lit-gallery-col {
-    width: 100%;
-    margin-bottom: 24px;
+  .sao-gallery-card-title {
+    font-size: 1.1rem;
   }
   
-  .sao-activity-img {
-    height: 280px;
+  .sao-lb-nav {
+    width: 42px;
+    height: 42px;
+  }
+  .sao-lb-prev { left: 12px; }
+  .sao-lb-next { right: 12px; }
+  
+  .sao-lb-thumb {
+    width: 56px;
+    height: 42px;
+  }
+  
+  .sao-lb-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -6681,125 +7945,79 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 }
 
 /* =====================================================
-   AGTC OFFICE & PERSONNEL (HEAD STACKED, STAFF SIDE-BY-SIDE)
+   AGTC OFFICE - DIAGONAL LAYOUT (Matches SAO Structure)
 ===================================================== */
 .agtc-office-section {
-  padding: 80px 0;
+  padding: 100px 0;
   background: #fff;
 }
 
-.agtc-office-grid {
-  display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 60px;
-  align-items: start;
+.agtc-diagonal-grid {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-}
-
-.agtc-office-images-col {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-}
-
-.agtc-person-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.agtc-pic-stacked {
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.agtc-pic-stacked .agtc-person-info {
-  align-items: center;
-  margin-top: 16px;
-}
-
-/* Head Image Size (Coordinator - Bigger) */
-.agtc-head-img-wrapper {
-  width: 240px !important;
-  height: 330px !important;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  flex-shrink: 0;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
-  background-color: #f1f5f9;
-}
-
-/* =====================================================
-   AGTC OFFICE (GROUP PHOTO + DESCRIPTION)
-===================================================== */
-.agtc-office-section {
-  padding: 80px 0;
-  background: #fff;
-}
-
-.agtc-office-grid {
-  display: grid;
-  grid-template-columns: 520px 1fr;
   gap: 60px;
-  align-items: start;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
-.agtc-office-images-col {
-  display: flex;
-  flex-direction: column;
+.agtc-diagonal-row {
+  display: grid;
+  gap: 48px;
   align-items: center;
 }
 
-/* Group photo: natural ratio, no cropping */
-.agtc-group-img-wrapper {
-  width: 100%;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  cursor: pointer;
-  background-color: #f1f5f9;
+/* Row 1: Person Left (300px), Content Right (1fr) */
+.agtc-row-top {
+  grid-template-columns: 300px 1fr;
 }
 
-.agtc-office-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 0.5s ease;
+/* Row 2: Content Left (1fr), Person Right (400px - wider for combined photo) */
+.agtc-row-bottom {
+  grid-template-columns: 1fr 400px;
 }
 
-.agtc-office-img-wrapper:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+/* Content Block */
+.agtc-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.agtc-office-img-wrapper:hover .agtc-office-img {
-  transform: scale(1.03);
+.agtc-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  padding: 6px 14px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
+  align-self: flex-start;
 }
 
-.agtc-office-content-col { padding-top: 10px; }
+.agtc-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.2;
+}
 
-.agtc-office-text {
-  font-size: 0.9rem;
+.agtc-text {
+  font-size: 0.95rem;
   line-height: 1.75;
   color: var(--text-body);
-  margin-bottom: 18px;
+  margin: 0;
 }
 
 .agtc-office-highlight {
-  background: var(--bg-neutral);
-  border-left: 3px solid var(--primary-green);
+  background: var(--bg-neutral, #f8f9fa);
+  border-left: 3px solid var(--primary-green, #2e6b34);
   padding: 20px 24px;
   border-radius: 0 8px 8px 0;
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .agtc-office-highlight-text {
@@ -6807,14 +8025,104 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
   line-height: 1.75;
   color: #475569;
   margin: 0;
+  font-style: italic;
+}
+
+/* Person Card */
+.agtc-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.agtc-office-img-wrapper {
+  width: 260px;
+  height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background-color: #f1f5f9;
+}
+
+.agtc-office-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.agtc-office-img-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.agtc-office-img-wrapper:hover .agtc-office-img {
+  transform: scale(1.03);
+}
+
+.agtc-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agtc-person-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.agtc-person-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+}
+
+/* Combined Photo Wrapper (Frederick & James) */
+.agtc-combined-photo-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background-color: #f1f5f9;
+}
+
+.agtc-combined-photo-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+/* Dual Info Block below combined photo */
+.agtc-dual-info {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  width: 100%;
+}
+
+.agtc-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
 }
 
 /* =====================================================
-   AGTC SERVICES SECTION (Content Left, 3 Pics Right - Aligned)
+   AGTC SERVICES SECTION
 ===================================================== */
 .agtc-services-section {
   padding: 80px 0;
-  background: var(--bg-neutral);
+  background: var(--bg-neutral, #f8f9fa);
 }
 
 .agtc-services-grid {
@@ -6831,13 +8139,17 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
   align-self: start;
 }
 
-.agtc-section-title {
-  font-family: var(--font-display);
-  font-size: 2rem;
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--text-dark);
-  margin: 12px 0 24px;
-  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
 }
 
 .agtc-services-text {
@@ -6864,28 +8176,12 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 
 .agtc-services-list li::before {
   content: "•";
-  color: var(--primary-green);
+  color: var(--primary-green, #2e6b34);
   font-weight: bold;
   font-size: 1.2rem;
   position: absolute;
   left: 0;
   top: -2px;
-}
-
-.agtc-services-highlight {
-  background: #fff;
-  border-left: 3px solid var(--primary-green);
-  padding: 20px 24px;
-  border-radius: 0 8px 8px 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.agtc-services-highlight-text {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--text-body);
-  margin: 0;
-  font-style: italic;
 }
 
 .agtc-services-images {
@@ -6897,7 +8193,7 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 .agtc-service-img-wrapper {
   width: 100%;
   height: 320px;
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -6917,35 +8213,42 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 }
 
 .agtc-service-img-wrapper:hover .agtc-service-img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 /* =====================================================
-   AGTC GALLERY SECTION (10 Pics, 2 per row)
+   AGTC GALLERY SECTION
 ===================================================== */
 .agtc-gallery-section {
   padding: 80px 0;
   background: #fff;
 }
 
+.agtc-gallery-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
 .agtc-gallery-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 32px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-  justify-content: center;
   justify-items: center;
 }
 
 .agtc-gallery-img-wrapper {
+  width: 100%;
+  max-width: 650px;
   height: 400px;
-  width: 650px;
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
 }
 
 .agtc-gallery-img-wrapper:hover {
@@ -6962,34 +8265,36 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
 }
 
 .agtc-gallery-img-wrapper:hover .agtc-gallery-img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 /* =====================================================
-   MOBILE RESPONSIVENESS FOR AGTC
+   MOBILE RESPONSIVENESS
 ===================================================== */
 @media (max-width: 900px) {
-  .agtc-office-grid {
+  .agtc-diagonal-row,
+  .agtc-row-top,
+  .agtc-row-bottom {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
-  .agtc-office-images-col {
-    align-items: center;
+  .agtc-person-card {
+    order: -1; /* Puts photo on top on mobile */
   }
 
-  .agtc-group-img-wrapper {
-    max-width: 520px;
+  .agtc-dual-info {
+    flex-direction: column;
+    gap: 16px;
   }
 
-  /* Services Section Mobile */
+  .agtc-combined-photo-wrapper {
+    max-width: 100%;
+  }
+
   .agtc-services-grid {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-
-  .agtc-services-content {
-    position: static;
   }
 
   .agtc-services-images {
@@ -7000,19 +8305,15 @@ MOBILE RESPONSIVENESS FOR REGISTRAR SERVICES & GALLERY
     height: 260px;
   }
 
-  /* Gallery Section Mobile - 1 column */
   .agtc-gallery-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
   .agtc-gallery-img-wrapper {
-    width: 100%;
-    max-width: 650px;
     height: 300px;
   }
 }
-
 /* =====================================================
 LIBRARY OFFICE (COVER PHOTO + DESCRIPTION)
 ===================================================== */
@@ -8111,28 +9412,555 @@ MOBILE RESPONSIVENESS FOR LIBRARY
   }
 }
 
+/* =====================================================
+   STUDENT SERVICES OFFICE - STYLING
+===================================================== */
+.ss-office-section {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.ss-diagonal-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.ss-diagonal-row {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.ss-row-top {
+  grid-template-columns: 260px 1fr;
+}
+
+.ss-row-bottom {
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: stretch;
+}
+
+.ss-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.ss-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  padding: 6px 14px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
+  align-self: flex-start;
+}
+
+.ss-section-title {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark, #1e293b);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ss-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-body, #475569);
+  margin: 0;
+}
+
+.ss-office-highlight {
+  background: var(--bg-neutral, #f8f9fa);
+  border-left: 3px solid var(--primary-green, #2e6b34);
+  padding: 32px 28px;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.ss-office-highlight-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.ss-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* LINK WRAPPER FOR CLICKABLE PHOTO */
+.ss-office-img-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  width: 260px;
+  margin: 0 auto;
+}
+
+.ss-office-img-wrapper {
+  width: 260px;
+  height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background-color: #f1f5f9;
+}
+
+.ss-office-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Hover effect triggers on the link wrapper */
+.ss-office-img-link:hover .ss-office-img-wrapper {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.ss-office-img-link:hover .ss-office-img {
+  transform: scale(1.03);
+}
+
+.ss-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss-person-name {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark, #1e293b);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ss-person-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+}
+
+.ss-services-section {
+  padding: 80px 0;
+  background: var(--bg-neutral, #f8f9fa);
+}
+
+.ss-services-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+
+.ss-services-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-body, #475569);
+  margin-top: 16px;
+}
+
+.ss-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .ss-services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ss-service-card {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  height: 100%;
+}
+
+.ss-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(46, 107, 52, 0.15);
+}
+
+.ss-service-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.ss-service-name {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark, #1e293b);
+  margin: 0 0 12px 0;
+  transition: color 0.3s ease;
+}
+
+.ss-service-card:hover .ss-service-name {
+  color: var(--primary-green, #2e6b34);
+}
+
+.ss-service-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body, #475569);
+  margin: 0 0 16px 0;
+  flex-grow: 1;
+}
+
+.ss-service-arrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-green, #2e6b34);
+  transition: transform 0.3s ease;
+}
+
+.ss-service-card:hover .ss-service-arrow {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   EXTERNAL AFFAIRS OFFICE - STYLING
+===================================================== */
+.ea-office-section {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.ea-diagonal-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.ea-diagonal-row {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.ea-row-top {
+  grid-template-columns: 260px 1fr;
+}
+
+.ea-row-bottom {
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: stretch;
+}
+
+.ea-content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.ea-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+  padding: 6px 14px;
+  background: rgba(46, 107, 52, 0.08);
+  border-radius: 100px;
+  align-self: flex-start;
+}
+
+.ea-section-title {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-dark, #1e293b);
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap; /* FORCES TITLE TO STAY ON ONE LINE */
+}
+
+.ea-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-body, #475569);
+  margin: 0;
+}
+
+.ea-office-highlight {
+  background: var(--bg-neutral, #f8f9fa);
+  border-left: 3px solid var(--primary-green, #2e6b34);
+  padding: 32px 28px;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.ea-office-highlight-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.ea-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* LINK WRAPPER FOR CLICKABLE PHOTO */
+.ea-office-img-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  width: 260px;
+  margin: 0 auto;
+}
+
+.ea-office-img-wrapper {
+  width: 260px;
+  height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background-color: #f1f5f9;
+}
+
+.ea-office-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Hover effect triggers on the link wrapper */
+.ea-office-img-link:hover .ea-office-img-wrapper {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.ea-office-img-link:hover .ea-office-img {
+  transform: scale(1.03);
+}
+
+.ea-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ea-person-name {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark, #1e293b);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ea-person-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2e6b34);
+}
+
+.ea-departments-section {
+  padding: 80px 0;
+  background: var(--bg-neutral, #f8f9fa);
+}
+
+.ea-departments-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+
+.ea-departments-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-body, #475569);
+  margin-top: 16px;
+}
+
+.ea-departments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .ea-departments-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ea-departments-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.ea-department-card {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  height: 100%;
+}
+
+.ea-department-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(46, 107, 52, 0.15);
+}
+
+.ea-department-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.ea-department-name {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark, #1e293b);
+  margin: 0 0 12px 0;
+  transition: color 0.3s ease;
+}
+
+.ea-department-card:hover .ea-department-name {
+  color: var(--primary-green, #2e6b34);
+}
+
+.ea-department-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body, #475569);
+  margin: 0 0 16px 0;
+  flex-grow: 1;
+}
+
+.ea-department-arrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-green, #2e6b34);
+  transition: transform 0.3s ease;
+}
+
+.ea-department-card:hover .ea-department-arrow {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   MOBILE RESPONSIVENESS (Both Offices)
+===================================================== */
+@media (max-width: 900px) {
+  .ss-row-top,
+  .ss-row-bottom,
+  .ea-row-top,
+  .ea-row-bottom {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ss-person-card,
+  .ea-person-card {
+    order: -1;
+  }
+
+  .ss-office-highlight,
+  .ea-office-highlight {
+    border-left: none;
+    border-top: 3px solid var(--primary-green, #2e6b34);
+    border-radius: 0 0 8px 8px;
+    padding: 24px;
+  }
+
+  .ss-services-grid,
+  .ea-departments-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  /* Allow title to wrap on very small mobile screens to prevent overflow */
+  .ea-section-title {
+    white-space: normal;
+    font-size: 1.4rem;
+  }
+}
+
 /* ==========================================
-   SCHOOL DIRECTOR PAGE — Fixed Hero (No Shrink Effect)
-   Adapted exactly from History Hero styling
+   SCHOOL DIRECTOR PAGE — Full Uncropped Hero
    ========================================== */
 .sd-hero {
   position: relative;
   width: 100%;
   overflow: hidden;
-  /* Fixed height: 41.80% of viewport width, capped at 600px */
-  height: min(41.80vw, 600px); 
   background: #14532d; /* Fallback green while image loads */
+  /* No fixed height needed! The image will dictate the height naturally. */
 }
 
 .sd-hero__img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%; /* Keeps the image shifted down */
+  height: auto; /* This is the magic property: it scales the height proportionally to the width */
   display: block;
-  z-index: 0;
+  /* Removed object-fit: cover and object-position to prevent ANY cutting */
 }
 
 .sd-hero__overlay {
@@ -8149,33 +9977,38 @@ MOBILE RESPONSIVENESS FOR LIBRARY
 
 /* Mobile adjustment */
 @media (max-width: 767px) {
-  .sd-hero {
-    height: min(41.67vw, 250px);
-  }
+  /* 
+    On mobile, a 2:1 image might feel a bit small vertically. 
+    If you ever feel it's TOO small on phones and want to crop it slightly on mobile only, 
+    you can uncomment the lines below. For now, it stays 100% uncropped!
+  */
+  
+  /* 
+  .sd-hero__img {
+    max-height: 250px;
+    object-fit: cover;
+    object-position: center 60%;
+  } 
+  */
 }
 
 /* ==========================================
-   HISTORY PAGE — Fixed Hero (No Shrink Effect)
+   HISTORY PAGE — Full Uncropped Hero
    Image: 1200x500 (2.4:1 aspect ratio)
    ========================================== */
 .history-hero {
   position: relative;
   width: 100%;
   overflow: hidden;
-  /* Fixed height: 41.67% of viewport width, capped at 500px */
-  height: min(41.80vw, 600px); 
   background: #14532d; /* Fallback green while image loads */
+  /* No fixed height needed! The image will dictate the height naturally. */
 }
 
 .history-hero__img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%; /* Keeps the image shifted down */
+  height: auto; /* This is the magic property: it scales the height proportionally to the width */
   display: block;
-  z-index: 0;
+  /* Removed position: absolute, object-fit: cover, and object-position to prevent ANY cutting */
 }
 
 .history-hero__overlay {
@@ -8192,9 +10025,19 @@ MOBILE RESPONSIVENESS FOR LIBRARY
 
 /* Mobile adjustment */
 @media (max-width: 767px) {
-  .history-hero {
-    height: min(41.67vw, 250px);
-  }
+  /* 
+    On mobile, a 2.4:1 image might feel a bit small vertically. 
+    If you ever feel it's TOO small on phones and want to crop it slightly on mobile only, 
+    you can uncomment the lines below. For now, it stays 100% uncropped!
+  */
+  
+  /* 
+  .history-hero__img {
+    max-height: 250px;
+    object-fit: cover;
+    object-position: center 60%;
+  } 
+  */
 }
 
 /* =====================================================
@@ -8438,6 +10281,30 @@ MOBILE RESPONSIVENESS FOR LIBRARY
   color: var(--text-dark);
 }
 
+/* =====================================================
+   ACADEMIC PERSONNEL STACKED PHOTOS UPDATE
+===================================================== */
+.pdir-photos-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.pdir-group-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pdir-group-img:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .pdir-leaders { gap: 56px; }
@@ -8668,29 +10535,103 @@ MOBILE RESPONSIVENESS FOR LIBRARY
 }
 
 /* =========================================
-   DIRECTOR'S ADDITIONAL MESSAGES
+   DIRECTOR'S ADDITIONAL MESSAGES (REVISED)
    ========================================= */
-.dm-section { padding: 80px 0; background: #fff; }
+.dm-section { 
+  padding: 80px 0 120px 0; /* Added extra padding-bottom (120px) for breathing room under each message */
+  background: #fff; 
+}
 .dm-tinted { background: var(--bg-neutral); }
 
 .dm-message {
   display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 60px;
+  grid-template-columns: minmax(350px, 1.1fr) 1fr; 
+  gap: 48px;
   align-items: start;
 }
 
-/* Every second message: photo on the right */
-.dm-reverse .dm-message { grid-template-columns: 1fr 400px; }
-.dm-reverse .dm-photo-col { order: 2; }
+.dm-reverse .dm-message { 
+  grid-template-columns: 1fr minmax(350px, 1.1fr); 
+}
+.dm-reverse .dm-photo-col { 
+  order: 2; 
+}
 
-/* Shows the whole photo without cropping */
-.dm-photo {
-  display: block;
+.dm-photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Make images look clickable */
+.clickable-image {
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.clickable-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+  filter: brightness(1.05);
+}
+
+.dm-photo-main {
   width: 100%;
   height: auto;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+  border: 4px solid #fff;
+}
+
+.dm-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dm-photo-sub {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border: 3px solid #fff;
+}
+
+/* News-Style Highlight Box */
+.dm-highlight-box {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-left: 4px solid var(--primary-green, #2e6b34);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+}
+
+.dm-highlight-badge {
+  display: inline-block;
+  background: var(--primary-green, #2e6b34);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
   border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 8px;
+}
+
+.dm-highlight-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Compressed Text Column */
+.dm-text-col {
+  max-width: 620px; /* Slightly narrower for better readability and compression */
 }
 
 .dm-title {
@@ -8698,19 +10639,20 @@ MOBILE RESPONSIVENESS FOR LIBRARY
   font-size: clamp(1.35rem, 2.8vw, 1.7rem);
   line-height: 1.3;
   color: var(--text-dark);
-  margin: 0 0 20px;
+  margin: 0 0 16px;
 }
 
 .dm-greeting {
   font-weight: 700;
   color: var(--text-dark);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .dm-text {
-  line-height: 1.75;
+  line-height: 1.6; /* Compressed line height */
   color: var(--text-body);
-  margin: 0 0 16px;
+  margin: 0 0 12px; /* Compressed margin between paragraphs */
+  font-size: 0.95rem;
 }
 
 .dm-signature {
@@ -8734,16 +10676,130 @@ MOBILE RESPONSIVENESS FOR LIBRARY
   color: var(--primary-green);
 }
 
+/* =========================================
+   LIGHTBOX MODAL STYLES
+   ========================================= */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================= */
 @media (max-width: 900px) {
-  .dm-section { padding: 60px 0; }
+  .dm-section { padding: 60px 0 80px 0; }
 
   .dm-message,
-  .dm-reverse .dm-message { grid-template-columns: 1fr; gap: 32px; }
+  .dm-reverse .dm-message { 
+    grid-template-columns: 1fr; 
+    gap: 32px; 
+  }
 
   .dm-reverse .dm-photo-col { order: 0; }
-
   .dm-photo-col { width: 100%; max-width: 480px; margin: 0 auto; }
+  .dm-text-col { max-width: 100%; }
+  
+  .lightbox-close {
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
 }
+/* =========================================
+   CHRISTMAS MESSAGE: READ MORE
+   ========================================= */
+.dm-collapse {
+  overflow: hidden;
+}
+
+.dm-collapse:not(.is-open) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent);
+}
+
+.dm-readmore {
+  margin-top: 12px;
+  padding: 10px 24px;
+  background: transparent;
+  color: green;
+  border: 2px solid orange;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dm-readmore:hover {
+  background: green;
+  color: white;
+}
+
+/* Keeps the top of the section clear of the navbar after "Show Less" */
+.dm-xmas { scroll-margin-top: 80px; }
+
+/* Smaller greeting to fit under the photo */
+.dm-xmas .festive-wrapper { margin-top: 24px; padding: 0; }
+.dm-xmas .greeting-text-container { padding: 10px; }
+.dm-xmas .greet-christmas { font-size: clamp(2.8rem, 5vw, 4rem); }
+.dm-xmas .greet-newyear { font-size: 1.1rem; letter-spacing: 3px; }
+.dm-xmas .deco-pine-l,
+.dm-xmas .deco-pine-r { width: 80px; }
+
+/* Photo and greeting follow the reader on tall desktop screens */
+@media (min-width: 901px) and (min-height: 850px) {
+  .dm-xmas .dm-photo-col {
+    position: sticky;
+    top: 90px; /* adjust to your navbar height */
+    align-self: start;
+  }
+}
+
+.dm-xmas-footer { display: flow-root; }
 
   /* ===== SCHOOL DIRECTOR MOBILE FIX ===== */
   .director-layout {
