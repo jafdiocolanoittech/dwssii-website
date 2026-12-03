@@ -139,10 +139,10 @@ export default function VMVCV() {
                 color: 'var(--white)' 
               }}>
                 <p style={{ fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', margin: 0, opacity: 0.9 }}>
-                  Established 2003
+                  
                 </p>
                 <p style={{ fontSize: '1.5rem', fontFamily: 'Playfair Display, serif', margin: '8px 0 0', fontWeight: 600, lineHeight: 1.2 }}>
-                  Divine Word School of Semirara Island, Inc.
+                  
                 </p>
               </div>
             </div>

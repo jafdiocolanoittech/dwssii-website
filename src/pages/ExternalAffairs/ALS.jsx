@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import als1Image from '../../assets/images/als1.jpg';
-import als2Image from '../../assets/images/als2.jpg';
+import als2Image from '../../assets/images/als2.png';
 
 // ALS Activity Photos (one per activity; add or remove as needed)
 import a1 from '../../assets/als/2d15db83-b799-4fe4-8a60-fc2718c25baf.jpeg';

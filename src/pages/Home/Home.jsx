@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import schoolFront from "../../assets/images/FLAGPOLE.jpg";
+import schoolFront from "../../assets/images/FLAGPOLE.png";
 import EnrollmentStats from "../../components/EnrollmentStats";
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
       <section 
         className="hero"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0, 101, 42, 0.45), rgba(0, 54, 24, 0.35)), url(${schoolFront})`,
+          backgroundImage: `url(${schoolFront})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -22,7 +22,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1>Divine Word School of Semirara Island Inc.</h1>
+          <h1>Divine Word School of Semirara Island, Inc.</h1>
           <p className="tagline">Vivere Verbum Integritate</p>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Link to="/news" className="btn">Updates</Link>
@@ -50,7 +50,6 @@ export default function Home() {
 
       {/* Enrollment Stats Section */}
       <EnrollmentStats />
-      
     </>
   );
 }

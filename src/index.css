@@ -452,10 +452,11 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(100deg, rgba(0, 85, 45, 0.93) 0%, rgba(0, 117, 63, 0.8) 52%, rgba(0, 255, 136, 0.5) 100%),
+  background: linear-gradient(100deg, rgba(0, 93, 42, 0.93) 0%, rgba(0, 130, 59, 0.8) 52%, rgba(0, 150, 32, 0.938) 100%),
               url('/images/school-front.jpg') center/cover no-repeat;
   text-align: left;
   color: var(--white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 4px 18px rgba(0, 0, 0, 0.6);
   padding-top: var(--navbar-height);
   position: relative;
 }

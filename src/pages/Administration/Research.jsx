@@ -43,7 +43,7 @@ const FUNCTIONS = [
   { title: 'Research Coordination', desc: 'Guides and monitors research activities of teachers, personnel, and learners across the school.' },
   { title: 'Grants and Funding', desc: 'Looks for grant opportunities and supports the preparation and submission of proposals.' },
   { title: 'Capacity Building', desc: 'Organizes trainings, seminars, and mentoring to strengthen research skills.' },
-  { title: 'Documentation', desc: 'Keeps organized records of proposals, ongoing studies, and completed research outputs.' },
+  { title: 'Documentation', desc: 'Keeps organized records of proposals, ongoing studies, research manuscripts, journals, and documents for certification and accreditation.' },
   { title: 'Dissemination', desc: 'Promotes the sharing and presentation of research findings within and beyond the school.' },
   { title: 'Research for Improvement', desc: 'Encourages the use of research results to improve instruction, programs, and school services.' }
 ];
@@ -157,16 +157,16 @@ export default function Research() {
           {/* LEFT SIDE: content */}
           <motion.div className="hr-office-content-col" {...reveal}>
             <p className="hr-office-text">
-              The <strong>Research Planning and Development Office (RPDO)</strong> of Divine Word School of Semirara Island, Inc. (DWSSII) supports and promotes a culture of inquiry among its teachers, personnel, and learners.
+              The <strong>Research Planning and Development Office (RPDO)</strong> of Divine Word School of Semirara Island, Inc. (DWSSII) supports and promotes a culture of inquiry among its teachers, personnel, and learners. The office serves as the depository for research manuscripts, journals, and pertinent documents for certification and accreditation.
             </p>
             <p className="hr-office-text">
-              The office helps plan, monitor, and document research activities, and encourages the use of findings to improve teaching, learning, and school programs. It serves as a guide for those who wish to begin a study, from shaping a research question to preparing a proposal and seeing the work through to completion.
+              It helps plan, monitor, and document research activities, and encourages the use of findings to improve teaching, learning, and school programs. It also guides those who wish to conduct a study, from shaping a research question and preparing a proposal to completing the work.
             </p>
             <p className="hr-office-text">
-              Beyond research, the office takes part in the school's planning and development efforts. It helps gather and organize information that supports sound decisions, and it looks for opportunities such as grants, trainings, and partnerships that can strengthen the school's programs and services.
+              Beyond research, the office takes part in the school’s planning and development efforts. It gathers and organizes information that supports sound decision-making and seeks grants, trainings, and partnerships that can strengthen the school’s programs and services.
             </p>
             <p className="hr-office-text">
-              In keeping with the Divine Word mission, the RPDO encourages research that is honest, responsible, and of real use to the Divinian community, so that what the school learns is shared and put to work for the good of its learners.
+              In keeping with the Divine Word mission, the RPDO encourages research that is honest, responsible, and relevant to the Divinian community, so that new knowledge is shared and applied for the good of its learners.
             </p>
           </motion.div>
 
