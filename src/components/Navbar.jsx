@@ -35,7 +35,8 @@ export default function Navbar() {
         { label: 'Organizational Chart', path: '/about/org-chart' },
         { label: 'Hymn', path: '/about/hymn' },
         { label: 'Divinian Pledge', path: '/about/div-pledge' },
-        { label: 'SVD Saints', path: '/about/svd-saints' }
+        { label: 'SVD Saints', path: '/about/svd-saints' },
+        { label: 'Facilities', path: '/about/facilities' }
       ],
       multiColumn: true
     },
@@ -49,7 +50,7 @@ export default function Navbar() {
         { label: 'Research', path: '/administration/research' },
         { label: 'Finance', path: '/administration/finance' },
         { label: 'Human Resource', path: '/administration/hr' },
-        { label: 'Facilities / Physical Plant', path: '/administration/physical-plant' },
+        { label: 'Physical Plant & General Services', path: '/administration/physical-plant' },
         { label: 'Information Technology', path: '/administration/it' },
         { label: 'Security & Safety', path: '/administration/security' }
       ],

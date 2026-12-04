@@ -155,7 +155,7 @@ export default function RadioPublication() {
       <section ref={heroRef} className="hero-subpage">
         <div className="container">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
-            <h1>School Publication and School Radio</h1>
+            <h1>Office of School Publication and Social Media Communication</h1>
             <p className="tagline">Amplifying Wordian Voices Through Radio and Print</p>
           </motion.div>
         </div>

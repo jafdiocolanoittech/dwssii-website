@@ -3,6 +3,18 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import fsaImage from '../../assets/images/fsa-group.png';
 
+const CURRENT_YEAR = '2026–2027';
+
+const OFFICERS = [
+  { position: 'President', name: 'Joy S. Allen' },
+  { position: 'Vice-President', name: 'Lelet J. Barrientos' },
+  { position: 'Secretary', name: 'Jayoan H. Ysug' },
+  { position: 'Treasurer', name: 'Jonafel Gatdula' },
+  { position: 'Auditor', name: 'Jonalisa Guaro' },
+  { position: 'NTP Coordinator', name: 'John Reymel P. Parocha' },
+  { position: 'Faculty Coordinator', name: 'Enoch Rian Credo' }
+];
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
@@ -11,6 +23,7 @@ const fadeInUp = {
 export default function FSA() {
   const heroRef = useRef(null);
 
+  // Scroll-linked hero shrink effect
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
@@ -43,6 +56,7 @@ export default function FSA() {
 
   return (
     <main className="subpage">
+      {/* Hero Subpage (No breadcrumbs, with scroll-linked shrink) */}
       <section ref={heroRef} className="hero-subpage">
         <div className="container">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
@@ -52,8 +66,10 @@ export default function FSA() {
         </div>
       </section>
 
+      {/* ===== OFFICERS + CONTENT ===== */}
       <section className="fsa-section">
         <div className="fsa-container">
+          {/* LEFT: officers photo with names underneath */}
           <motion.div
             className="fsa-image-col"
             initial={{ opacity: 0, x: -24 }}
@@ -62,11 +78,26 @@ export default function FSA() {
             transition={{ duration: 0.6 }}
           >
             <div className="fsa-image-frame">
-              <img src={fsaImage} alt="DWSSII Food Service Administration" className="fsa-image" />
+              <img 
+                src={fsaImage} 
+                alt="DWSSII Faculty and Staff Association" 
+                className="fsa-image" 
+                decoding="async"
+              />
             </div>
-            <p className="fsa-image-caption">"Good food fuels good learning — every meal matters."</p>
+            
+            <h3 className="fsa-year">Officers {CURRENT_YEAR}</h3>
+            <ul className="fsa-officers-list">
+              {OFFICERS.map((officer) => (
+                <li key={officer.position} className="fsa-officer-row">
+                  <span className="fsa-officer-pos">{officer.position}</span>
+                  <span className="fsa-officer-name">{officer.name}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
+          {/* RIGHT: content */}
           <motion.div
             className="fsa-content-col"
             initial="hidden"
@@ -76,23 +107,23 @@ export default function FSA() {
           >
             <div className="fsa-content">
               <p className="fsa-text">
-                The <strong>Food Service Administration (FSA)</strong> of Divine Word School of Semirara Island, Inc. (DWSSII) is responsible for managing the school's canteen and food services. Its main goal is to make sure that every student, teacher, and staff member has access to safe, nutritious, and affordable meals during their time on campus.
+                The <strong>Faculty and Staff Association (FSA)</strong> of Divine Word School of Semirara Island, Inc. (DWSSII) serves as the unified voice and support system for the school's educators and non-teaching personnel. It is dedicated to fostering a collaborative, respectful, and empowering work environment that upholds the welfare and professional growth of every member.
               </p>
 
               <p className="fsa-text">
-                The office handles the day-to-day operations of the canteen, from meal planning and food preparation to inventory and vendor coordination. It also makes sure that all food served follows proper hygiene and safety standards, in line with the guidelines set by the Department of Health and the Food and Drug Administration.
+                Guided by the Divinian values of faith, service, and excellence, the FSA actively promotes solidarity among faculty and staff. By organizing welfare programs, professional development activities, and community-building events, the association ensures that those who dedicate their lives to shaping learners are also cared for, valued, and heard.
               </p>
 
               <p className="fsa-text">
-                Beyond serving meals, the FSA also promotes healthy eating habits among students. Through information campaigns, menu planning, and coordination with the Health and Wellness Office, it encourages the school community to make better food choices that support their growth, focus, and overall well-being.
+                Beyond internal support, the FSA partners with the school administration to align personnel welfare with the institution's mission. Through open dialogue and coordinated efforts, the association helps build a harmonious campus where every teacher and staff member is motivated to deliver quality education and service.
               </p>
 
               <div className="fsa-highlight">
                 <p className="fsa-highlight-text">
-                  To our students: the canteen is here to serve you. If you have concerns about food quality, meal options, or anything related to the canteen, our doors are always open. To our parents: thank you for trusting us to take care of your children's meals while they are in school.
+                  To our faculty and staff: your dedication is the heartbeat of this institution. We are here to ensure your voices are heard, your well-being is prioritized, and your contributions are deeply appreciated. Together, we build a workplace where everyone thrives.
                 </p>
                 <p className="fsa-highlight-bold">
-                  Safe food, fair prices, and good service — that is the standard we aim for every day.
+                  Stronger together, we serve with purpose, lead with compassion, and uphold the Divinian spirit in all that we do.
                 </p>
               </div>
             </div>
@@ -100,11 +131,11 @@ export default function FSA() {
             <div className="fsa-objectives">
               <h3 className="fsa-objectives-title">Key Objectives of the FSA</h3>
               <ul className="fsa-objectives-list">
-                <li>Provide safe, clean, and nutritious meals to the entire school community.</li>
-                <li>Maintain high standards of food hygiene and safety in all canteen operations.</li>
-                <li>Offer affordable meal options that fit the needs of students and staff.</li>
-                <li>Promote healthy eating habits through proper menu planning and information campaigns.</li>
-                <li>Coordinate with the Health and Wellness Office on nutrition-related concerns.</li>
+                <li>Foster a strong sense of community, solidarity, and mutual support among faculty and staff.</li>
+                <li>Advocate for the welfare, rights, and professional development of all teaching and non-teaching personnel.</li>
+                <li>Organize programs and activities that promote work-life balance, health, and team building.</li>
+                <li>Serve as a constructive bridge of communication between the personnel and the school administration.</li>
+                <li>Uphold the Divinian values of faith, service, and excellence in the workplace.</li>
               </ul>
             </div>
           </motion.div>

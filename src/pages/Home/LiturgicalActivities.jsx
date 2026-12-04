@@ -7,6 +7,20 @@ import foundation3 from '../../assets/LITURGICAL/foundationday/833242918_1221212
 import foundation4 from '../../assets/LITURGICAL/foundationday/834320693_122121221235436524_8568809140289128060_n.jpg';
 import foundation5 from '../../assets/LITURGICAL/foundationday/836200102_122121221259436524_1922724003902616594_n.jpg';
 import foundation6 from '../../assets/LITURGICAL/foundationday/836960163_122121221289436524_2379223801769633001_n.jpg';
+import foundation7 from '../../assets/LITURGICAL/foundationday/84f37b9a-c979-47e8-a9f3-1cfb853289fd.jpeg';
+import foundation8 from '../../assets/LITURGICAL/foundationday/377e9762-aa37-4c60-bcca-d0c4ef6c485f.jpeg';
+import foundation9 from '../../assets/LITURGICAL/foundationday/2194c2a4-72c4-4a12-8daa-144f07a1fc09 (1).jpeg';
+import foundation10 from '../../assets/LITURGICAL/foundationday/2194c2a4-72c4-4a12-8daa-144f07a1fc09.jpeg';
+import foundation11 from '../../assets/LITURGICAL/foundationday/2312fa12-238d-4ebc-add2-d501f1e4d646.jpeg';
+import foundation12 from '../../assets/LITURGICAL/foundationday/4659c790-e123-48fe-b8af-1102d7c12248.jpeg';
+import foundation13 from '../../assets/LITURGICAL/foundationday/7951e7c7-d945-4979-97f5-fc41e6fe2c44.jpeg';
+import foundation14 from '../../assets/LITURGICAL/foundationday/dcc2f085-2389-44db-9e71-09af845f4662.jpeg';
+import foundation15 from '../../assets/LITURGICAL/foundationday/f3375953-a10f-4e38-8c9c-d45793b2afba.jpeg';
+import foundation16 from '../../assets/LITURGICAL/foundationday/fe46f4c6-8956-43bd-a679-b5bdf8665346.jpeg';
+import foundation17 from '../../assets/LITURGICAL/foundationday/0fb798d3-2ea6-484f-bda2-54be9924c2ea.jpeg';
+import foundation18 from '../../assets/LITURGICAL/foundationday/1b41fdf4-df4a-43fa-8b0e-f81e3d181720.jpeg';
+import foundation19 from '../../assets/LITURGICAL/foundationday/3ce8a397-4bd4-4348-a4cc-aa68ae2c0c1b.jpeg';
+import foundation20 from '../../assets/LITURGICAL/foundationday/63a7bd0c-1380-4c6f-b19e-e8d72e9bde01.jpeg';
 import guadalupe1 from '../../assets/LITURGICAL/guadalueparishchurch/863383706_122125338237436524_435593420283835.jpg';
 import guadalupe2 from '../../assets/LITURGICAL/guadalueparishchurch/825268450_122119223079436524_8880072301950679896_n.jpg';
 import guadalupe3 from '../../assets/LITURGICAL/guadalueparishchurch/825336389_122119223031436524_6768304099511734958_n.jpg';
@@ -14,6 +28,16 @@ import guadalupe4 from '../../assets/LITURGICAL/guadalueparishchurch/859676493_1
 import guadalupe5 from '../../assets/LITURGICAL/guadalueparishchurch/860072330_122125337751436524_1670473076151308058_n.jpg';
 import guadalupe6 from '../../assets/LITURGICAL/guadalueparishchurch/860150570_122125338135436524_924135919322507719_n.jpg';
 import guadalupe7 from '../../assets/LITURGICAL/guadalueparishchurch/861861983_122125337793436524_3916422267724814155_n.jpg';
+import guadalupe8 from '../../assets/LITURGICAL/guadalueparishchurch/1a794ed3-5140-4c39-9640-e08004d4a009.jpeg';
+import guadalupe9 from '../../assets/LITURGICAL/guadalueparishchurch/1ad46bdc-0f48-4ae0-ad73-c0f5363571ea.jpeg';
+import guadalupe10 from '../../assets/LITURGICAL/guadalueparishchurch/2c44feae-ed94-47b4-b229-c9f857da654b.jpeg';
+import guadalupe11 from '../../assets/LITURGICAL/guadalueparishchurch/3bc1c648-b720-42a3-a264-0fba11569c17.jpeg';
+import guadalupe12 from '../../assets/LITURGICAL/guadalueparishchurch/9c5e4a9c-84df-4bc5-b1e0-88f440455434.jpeg';
+import guadalupe13 from '../../assets/LITURGICAL/guadalueparishchurch/74e5e53b-c0e3-4f1b-a215-8b84311df2ba.jpeg';
+import guadalupe14 from '../../assets/LITURGICAL/guadalueparishchurch/a8c6d2c2-0283-46b1-bb83-d3a1ed3de164.jpeg';
+import guadalupe15 from '../../assets/LITURGICAL/guadalueparishchurch/7486ebef-079f-4d7d-95e2-e78c1c7be905.jpeg';
+import guadalupe16 from '../../assets/LITURGICAL/guadalueparishchurch/f120ab8d-8700-4108-95a8-a31a6f160d7a.jpeg';
+import guadalupe17 from '../../assets/LITURGICAL/guadalueparishchurch/585e431e-0d13-44a5-9677-682de9c7d6d0.jpeg';
 import rosary1 from '../../assets/LITURGICAL/livingrosary/871558545_2073300963318723_8146062495797813638_n.jfif';
 import rosary2 from '../../assets/LITURGICAL/livingrosary/873396373_1599305071445731_37264.jfif';
 import rosary3 from '../../assets/LITURGICAL/livingrosary/875308528_1549593740258727_15250.jfif';
@@ -37,6 +61,24 @@ import svd7 from '../../assets/LITURGICAL/151yearsofsvd/800965818_14261269527704
 import svd8 from '../../assets/LITURGICAL/151yearsofsvd/801056426_4674982519401487_2762077121327435171_n.jfif';
 import svd9 from '../../assets/LITURGICAL/151yearsofsvd/801396616_1953264288643202_1515521581558223859_n.jfif';
 import svd10 from '../../assets/LITURGICAL/151yearsofsvd/801429621_925852836786913_4874145582023740318_n.jfif';
+import svd11 from '../../assets/LITURGICAL/151yearsofsvd/b37e6c6c-895a-49ca-b07f-b40895e5f9d3.jpeg';
+import svd12 from '../../assets/LITURGICAL/151yearsofsvd/b3408ddb-b6b7-4043-bdd2-f604ad5ec7c5.jpeg';
+import svd13 from '../../assets/LITURGICAL/151yearsofsvd/f7a7d8db-b4d1-40a8-80a5-47baf07cd98e.jpeg';
+import svd14 from '../../assets/LITURGICAL/151yearsofsvd/fe1cfcc8-1059-4f15-bf21-ef7fa6ac055a.jpeg';
+import svd15 from '../../assets/LITURGICAL/151yearsofsvd/04cecfc4-32f8-4476-9a52-44928b897db6.jpeg';
+import svd16 from '../../assets/LITURGICAL/151yearsofsvd/4a80f638-cd06-4224-9094-c8835d59f5c0.jpeg';
+import svd17 from '../../assets/LITURGICAL/151yearsofsvd/08b5de4c-c2c3-4a07-adb1-c67243bdbfde.jpeg';
+import svd18 from '../../assets/LITURGICAL/151yearsofsvd/107c7710-d0f0-415e-9bed-d2c42aed2aa4.jpeg';
+import svd19 from '../../assets/LITURGICAL/151yearsofsvd/224c29d7-ba89-4a36-a695-9b11b875e6b3.jpeg';
+import svd20 from '../../assets/LITURGICAL/151yearsofsvd/980b26a6-ebb8-49a6-b32c-e3caf3072405.jpeg';
+import svd21 from '../../assets/LITURGICAL/151yearsofsvd/8557dbc8-70d9-462a-b275-703688b9e0c3.jpeg';
+import svd22 from '../../assets/LITURGICAL/151yearsofsvd/1265156d-3cf3-42c4-8e74-abd95d989c60.jpeg';
+import svd23 from '../../assets/LITURGICAL/151yearsofsvd/b4e1b426-f316-4358-bcac-80efdbd46265.jpeg';
+import svd24 from '../../assets/LITURGICAL/151yearsofsvd/b724d490-ccfc-4d43-b514-e108dd43e695.jpeg';
+import svd25 from '../../assets/LITURGICAL/151yearsofsvd/bcc6792f-b995-4327-ab73-12b58cbd54a5.jpeg';
+import svd26 from '../../assets/LITURGICAL/151yearsofsvd/f7182066-857b-4e88-96ee-409c850171f3.jpeg';
+import svd27 from '../../assets/LITURGICAL/151yearsofsvd/497ef860-fd3d-4942-986d-e89106761253.jpeg';
+import svd28 from '../../assets/LITURGICAL/151yearsofsvd/1dda9e82-d278-482d-9954-b2952c21443b.jpeg';
 import confirmation1 from '../../assets/LITURGICAL/cofirmation/844544971_29247982984806514_4961188634780860471_n.jfif';
 import confirmation2 from '../../assets/LITURGICAL/cofirmation/833274419_1602664978004858_7624568849628485460_n.jfif';
 import confirmation3 from '../../assets/LITURGICAL/cofirmation/839806906_1682166297027309_7721682552912519144_.jfif';
@@ -47,10 +89,25 @@ import confirmation7 from '../../assets/LITURGICAL/cofirmation/843029394_1113494
 import confirmation8 from '../../assets/LITURGICAL/cofirmation/843042211_1762917084818375_7246808504443023566_n.jfif';
 import confirmation9 from '../../assets/LITURGICAL/cofirmation/843976380_1160321392987390_6359544444754818220_n.jfif';
 import confirmation10 from '../../assets/LITURGICAL/cofirmation/844296191_2282963935825993_7508006862514871450_n.jfif';
+import confirmation11 from '../../assets/LITURGICAL/cofirmation/2d648d23-078b-4ed4-9ad9-be9fabd99756.jpeg';
+import confirmation12 from '../../assets/LITURGICAL/cofirmation/07f28a28-5220-4de0-9f0c-bc96a6835f93.jpeg';
+import confirmation13 from '../../assets/LITURGICAL/cofirmation/7aa9f2be-9d64-4617-8f26-da5c28ecbdae.jpeg';
+import confirmation14 from '../../assets/LITURGICAL/cofirmation/60b1ee78-1ebc-4a3a-8853-110081a8c721.jpeg';
+import confirmation15 from '../../assets/LITURGICAL/cofirmation/893e8ebb-1f50-4a27-89a5-7c7b788111b5.jpeg';
+import confirmation16 from '../../assets/LITURGICAL/cofirmation/d1e8b30e-5792-4c69-8b27-c998b85aae59.jpeg';
+import confirmation17 from '../../assets/LITURGICAL/cofirmation/ef73f934-6622-4b91-b1c0-6d0bd566d13d.jpeg';
 import faith1 from '../../assets/LITURGICAL/faithculture/763805977_1588516149606351_2233434970450411101_n.jfif';
 import faith2 from '../../assets/LITURGICAL/faithculture/760671583_3123718724685979_4659434254935339244_n.jfif';
 import faith3 from '../../assets/LITURGICAL/faithculture/762606361_4055460748092103_4504874532582410842_n.jfif';
 import faith4 from '../../assets/LITURGICAL/faithculture/763129216_1022040087277567_8776496807728323091_n.jfif';
+import faith5 from '../../assets/LITURGICAL/faithculture/194ed184-6ea5-4823-babf-048c2c954427.jpeg';
+import faith6 from '../../assets/LITURGICAL/faithculture/682af43b-1f90-4911-b678-dd8fc2a8570e.jpeg';
+import faith7 from '../../assets/LITURGICAL/faithculture/a0e434ae-36fc-425d-b25e-20431d8ed372.jpeg';
+import faith8 from '../../assets/LITURGICAL/faithculture/ce3a5691-3d51-4550-9efb-c4cb5b53a2fa.jpeg';
+import faith9 from '../../assets/LITURGICAL/faithculture/06ebedaa-8e79-46b1-a088-cfa8d3f017ac.jpeg';
+import faith10 from '../../assets/LITURGICAL/faithculture/08b55748-1c33-497a-9e1f-f216d1ca794b.jpeg';
+import faith11 from '../../assets/LITURGICAL/faithculture/9f22bb9f-b6bc-435d-973f-fe8fa79ab1dd.jpeg';
+import faith12 from '../../assets/LITURGICAL/faithculture/31b32fc4-ddc6-443c-9692-480ffbe757b3.jpeg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -85,7 +142,7 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1EchnbfSz3/',
     photos: toPhotos('DWSSII Living Rosary 2026: A Community of Faith and Hope Amid Uncertainties', [
-      rosary1, rosary2, rosary3, rosary4, rosary5, rosary6, rosary7, rosary8, rosary9, rosary10, rosary11, rosary12, rosary13
+      rosary2, rosary3, rosary4, rosary5, rosary6, rosary7, rosary8, rosary9, rosary10, rosary11, rosary12, rosary13
     ])
   },
   {
@@ -103,6 +160,9 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/19yvKGpWpi/',
     photos: toPhotos('Mass Sponsorship | Our Lady of Guadalupe Parish Church', [
+      // New photos first
+      guadalupe15, guadalupe16, guadalupe17,
+      guadalupe8, guadalupe9, guadalupe10, guadalupe11, guadalupe12, guadalupe13, guadalupe14,
       guadalupe1, guadalupe2, guadalupe3, guadalupe4, guadalupe5, guadalupe6, guadalupe7
     ])
   },
@@ -122,6 +182,8 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/19z9TSnF2s/',
     photos: toPhotos('DWSSII Confirmation Rites 2026 | A Moment of Faith and Grace', [
+      // New photos first
+      confirmation11, confirmation12, confirmation13, confirmation14, confirmation15, confirmation16, confirmation17,
       confirmation1, confirmation2, confirmation3, confirmation4, confirmation5, confirmation6, confirmation7, confirmation8, confirmation9, confirmation10
     ])
   },
@@ -140,6 +202,9 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1d7F6dJcry/',
     photos: toPhotos('Foundation Day | Eucharistic Celebration 🙏🏻✨', [
+      // New photos first
+      foundation7, foundation8, foundation9, foundation10, foundation11, foundation12, foundation13,
+      foundation14, foundation15, foundation16, foundation17, foundation18, foundation19, foundation20,
       foundation1, foundation2, foundation3, foundation4, foundation5, foundation6
     ])
   },
@@ -157,6 +222,9 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1EF1BG7X8m/',
     photos: toPhotos('United in Faith: Celebrating Mary’s Nativity and 151 Years of SVD', [
+      // Newest photos first
+      svd28, svd21, svd22, svd23, svd24, svd25, svd26, svd27,
+      svd11, svd12, svd13, svd14, svd15, svd16, svd17, svd18, svd19, svd20,
       svd1, svd2, svd3, svd4, svd5, svd6, svd7, svd8, svd9, svd10
     ])
   },
@@ -175,6 +243,8 @@ const activities = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/19TChVEo71/',
     photos: toPhotos('DWSSII Celebrates Faith, Culture, and Service', [
+      // New photos first
+      faith5, faith6, faith7, faith8, faith9, faith10, faith11, faith12,
       faith1, faith2, faith3, faith4
     ])
   }

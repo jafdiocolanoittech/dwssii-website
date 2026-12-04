@@ -21,6 +21,7 @@ import OrganizationalChart from './pages/About/OrganizationalChart';
 import Hymn from './pages/About/Hymn';
 import DivisionPledge from './pages/About/DivisionPledge';
 import SVDsaints from './pages/About/SVDsaints';
+import Facilities from './pages/About/Facilities';
 
 // ADMINISTRATION
 import SchoolDirector from './pages/Administration/SchoolDirector';
@@ -115,6 +116,7 @@ function App() {
         <Route path="/about/hymn" element={<Hymn />} />
         <Route path="/about/div-pledge" element={<DivisionPledge />} />
         <Route path="/about/svd-saints" element={<SVDsaints />} />
+        <Route path="/about/facilities" element={<Facilities />} />
 
         {/* ADMINISTRATION */}
         <Route path="/administration" element={<Navigate to="/administration/school-director" replace />} />

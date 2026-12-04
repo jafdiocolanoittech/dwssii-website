@@ -9,6 +9,7 @@ import champ3 from '../../assets/championing/champ3.jpeg';
 import champ4 from '../../assets/championing/champ4.jpeg';
 import champ5 from '../../assets/championing/champ5.jpeg';
 import champ6 from '../../assets/championing/champ6.jpeg';
+import champ7 from '../../assets/championing/1a91ef4c-7760-4baa-b406-3ac0fbae2c6c.jpeg';
 
 // Strategic Planning 2026 Images
 import strategic1 from '../../assets/UPDATES/strategic/922192117_1176525105329703_835978522534242313_n.jfif';
@@ -20,6 +21,12 @@ import strategic6 from '../../assets/UPDATES/strategic/915591929_210238197707635
 import strategic7 from '../../assets/UPDATES/strategic/916080028_989985687037778_5605783246621112534_n.jfif';
 import strategic8 from '../../assets/UPDATES/strategic/916897328_1456259143147290_6643291917485609960_n.jfif';
 import strategic9 from '../../assets/UPDATES/strategic/916944057_1147696184322481_7283033096335450333_n.jfif';
+import strategic10 from '../../assets/UPDATES/strategic/7c8ab16b-cd36-40f7-970d-d82b427de06b.jpeg';
+import strategic11 from '../../assets/UPDATES/strategic/8ae239a9-9f9a-4387-8955-16802382ffd5.jpeg';
+import strategic12 from '../../assets/UPDATES/strategic/9cb14736-7eea-4e3d-be5a-c13962f80f14.jpeg';
+import strategic13 from '../../assets/UPDATES/strategic/250b07e5-6a1a-41dd-8474-e1916c07792e.jpeg';
+import strategic14 from '../../assets/UPDATES/strategic/685967ae-d21d-4f04-a6d7-077ed2694f94.jpeg';
+import strategic15 from '../../assets/UPDATES/strategic/aae30bc0-cb7e-4422-b8f3-edfca751d145.jpeg';
 
 // SMPC Environmental Research Images
 import smpc1 from '../../assets/UPDATES/envi/9.jfif';
@@ -31,6 +38,15 @@ import smpc4 from '../../assets/UPDATES/envi/12.jfif';
 import safety1 from '../../assets/UPDATES/safety/13.jfif';
 import safety2 from '../../assets/UPDATES/safety/14.jfif';
 import safety3 from '../../assets/UPDATES/safety/15.jfif';
+import safety4 from '../../assets/UPDATES/safety/e7a5c180-4f56-43d7-a1ee-acb5b2313b37.jpeg';
+import safety5 from '../../assets/UPDATES/safety/2b62343e-7cff-4ce9-a9ca-5e2365a86aba.jpeg';
+import safety6 from '../../assets/UPDATES/safety/40e97cee-5c8c-4f2f-b395-9f450a343b34.jpeg';
+import safety7 from '../../assets/UPDATES/safety/56f148ac-8e89-4838-9ed9-3ede8465aeb0.jpeg';
+import safety8 from '../../assets/UPDATES/safety/a73b5ee7-fea5-4a03-b66d-2ca6ca810486.jpeg';
+import safety9 from '../../assets/UPDATES/safety/be847467-d4c2-4acb-99db-3f85b33a4b32.jpeg';
+import safety10 from '../../assets/UPDATES/safety/c77ae4b8-47a0-481b-a63d-97ea82ecf998.jpeg';
+import safety11 from '../../assets/UPDATES/safety/cf9f75c1-8542-49ec-8d72-185e7c107328.jpeg';
+import safety12 from '../../assets/UPDATES/safety/daab5ac2-dd11-4b7e-aac6-802e15927751.jpeg';
 
 // Pillars of the Game Images
 import pillars1 from '../../assets/UPDATES/pillars/891882129_1471624105071445_5099204305690715607_n.jfif';
@@ -144,6 +160,9 @@ import kinder8 from '../../assets/UPDATES/kindergarten/913052739_175326382910006
 import kinder9 from '../../assets/UPDATES/kindergarten/914250734_29330658983235089_379729661710936880_n.jfif';
 import kinder10 from '../../assets/UPDATES/kindergarten/915140646_1942575763387879_8697095281585059434_n.jfif';
 import kinder11 from '../../assets/UPDATES/kindergarten/915350720_2140997360123966_8911790125513193710_n.jfif'; 
+import kinder12 from '../../assets/UPDATES/kindergarten/4eaa9993-0de2-4cf3-846d-738d2d4174f6.jpeg';
+import kinder13 from '../../assets/UPDATES/kindergarten/7d1c0e3c-20fa-44e6-a467-9cb576ae45b4.jpeg';
+import kinder14 from '../../assets/UPDATES/kindergarten/3714243c-66c6-4a69-b5dd-3f492a5cdba8.jpeg';
 
 // CEAP Convention Images
 import ceap1 from '../../assets/UPDATES/delegation/796788093_1085323567476341_59128.jfif';
@@ -167,6 +186,9 @@ import g10_5 from '../../assets/UPDATES/g10/5.jpg';
 import g10_6 from '../../assets/UPDATES/g10/6.jpg';
 import g10_7 from '../../assets/UPDATES/g10/7.jpg';
 import g10_8 from '../../assets/UPDATES/g10/8.jpg';
+import g10_9 from '../../assets/UPDATES/g10/1ce73dda-d425-49b2-81e4-66604a135001.jpeg';
+import g10_10 from '../../assets/UPDATES/g10/9c8cdbfe-834d-4456-891f-a850b4b08d72.jpeg';
+import g10_11 from '../../assets/UPDATES/g10/d581755c-55e2-47a4-9def-a4f1a89e400d.jpeg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -202,14 +224,26 @@ const newsUpdates = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1KuNrHCcf4/',
     photos: [
+      // New photos first
+
+      { src: strategic14, caption: 'Strategic Planning 2026' },
+      { src: strategic12, caption: 'Strategic Planning 2026' },
+
+
+
+      { src: strategic13, caption: 'Strategic Planning 2026' },
+
+      { src: strategic15, caption: 'Strategic Planning 2026' },
       { src: strategic1, caption: 'Strategic Planning Session' },
       { src: strategic2, caption: 'Administrators during planning activity' },
       { src: strategic3, caption: 'Review of institutional initiatives' },
       { src: strategic4, caption: 'Discussion of strategic directions' },
       { src: strategic5, caption: 'Partnership appreciation ceremony' },
+      { src: strategic10, caption: 'Strategic Planning 2026' },
       { src: strategic6, caption: 'Recognition of seasoned administrators' },
       { src: strategic7, caption: 'Group photo with REX Education Team' },
       { src: strategic8, caption: 'Group photo with ByteLift Team' },
+      { src: strategic11, caption: 'Strategic Planning 2026' },
       { src: strategic9, caption: 'Closing remarks and commitments' }
     ]
   },
@@ -231,6 +265,12 @@ const newsUpdates = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1AAgL',
     photos: [
+      // New photos first
+      { src: kinder12, caption: 'DWSSII Kindergarten Day 2026' },
+      { src: kinder14, caption: 'DWSSII Kindergarten Day 2026' },
+      { src: kinder13, caption: 'DWSSII Kindergarten Day 2026' },
+      
+      
       { src: kinder1, caption: 'Costume parade highlight' },
       { src: kinder2, caption: 'Storytelling performance' },
       { src: kinder3, caption: 'Poetry recitation' },
@@ -261,6 +301,8 @@ const newsUpdates = [
     fbLink: 'https://www.facebook.com/share/p/1FirqDPuHw/',
     photos: [
       { src: champ1, caption: 'Courtesy visit to Hon. Catherine Lim, RN' },
+      { src: champ7, caption: 'Championing Education Through Leadership and Generosity' },
+   
       { src: champ2, caption: 'Presentation of the Certificate of Appreciation' },
       { src: champ3, caption: 'DWSSII administrators with Kap Kikai' },
       { src: champ4, caption: 'Introducing the student achievers' },
@@ -306,6 +348,16 @@ const newsUpdates = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1DDHsKNp',
     photos: [
+      // New photos first
+      { src: safety4, caption: 'School Safety and Security' },
+      { src: safety5, caption: 'School Safety and Security' },
+      { src: safety6, caption: 'School Safety and Security' },
+      { src: safety7, caption: 'School Safety and Security' },
+      { src: safety8, caption: 'School Safety and Security' },
+      { src: safety9, caption: 'School Safety and Security' },
+      { src: safety10, caption: 'School Safety and Security' },
+      { src: safety11, caption: 'School Safety and Security' },
+      { src: safety12, caption: 'School Safety and Security' },
       { src: safety1, caption: 'PNP Semirara COMPAC visit' },
       { src: safety2, caption: 'SMPC SCAA security personnel' },
       { src: safety3, caption: 'Blue Guards on duty' }
@@ -636,6 +688,10 @@ const newsUpdates = [
     hashtag: '#VivereVerbumIntegritate',
     fbLink: 'https://www.facebook.com/share/p/1CcV4j5DZS/',
     photos: [
+      // New photos first
+      { src: g10_9, caption: 'Grade 10 Career Exploration Day 2026' },
+      { src: g10_10, caption: 'Grade 10 Career Exploration Day 2026' },
+      { src: g10_11, caption: 'Grade 10 Career Exploration Day 2026' },
       { src: g10_1, caption: 'Career fair booths' },
       { src: g10_2, caption: 'Student engagement' },
       { src: g10_3, caption: 'Career counselor interaction' },
