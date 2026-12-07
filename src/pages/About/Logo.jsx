@@ -8,8 +8,7 @@ const fadeInUp = {
 };
 
 const historyParagraphs = [
-  'The Divine Word School of Semirara Island, Inc. (DWSSII) was established in 2003. The school seal that it had been using was the adapted seal of the Divine Word College of San Jose, Occidental Mindoro, since it started as an annex of the said college.',
-  'For 23 years now, DWSSII has been an autonomous institution. Thus, it was deemed necessary that the school have its own logo which would represent DWSSII’s philosophy, vision, and mission.'
+  'The Divine Word School of Semirara Island, Inc. (DWSSII) was established in 2003. In 2015, coinciding with the implementation of the Senior High School program, DWSSII officially launched its own school seal. This marked an important milestone in the school\'s development as an autonomous institution, establishing a distinct visual identity that represents its own philosophy, vision, and mission.'
 ];
 
 // Swatch colors are approximations. Adjust to match the exact seal colors.
