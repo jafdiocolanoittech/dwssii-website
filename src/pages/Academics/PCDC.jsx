@@ -25,13 +25,36 @@ import xmas4 from '../../assets/PCDC/xmasparty/941217347_1887284145778711_340195
 // PCDC Activities: Kindergarten Day
 import kday1 from '../../assets/PCDC/kindergartenday/943533523_1448458246948119_4616952753085109642_n.jpg';
 import kday2 from '../../assets/PCDC/kindergartenday/934556194_4127284024244266_1820508684324465328_n.jpg';
-import kday3 from '../../assets/PCDC/kindergartenday/938052164_1720300726330344_5384609352858168066_n.jpg';
-import kday4 from '../../assets/PCDC/kindergartenday/939898658_1222642240467739_8490671355649659888_n.jpg';
+
+
+import kday5 from '../../assets/PCDC/kindergartenday/74924550-4963-4310-989e-019f199212ae.jpeg';
+import kday6 from '../../assets/PCDC/kindergartenday/e73a745d-e4b7-4b50-9054-8dd89173d4ff.jpeg';
+import kday7 from '../../assets/PCDC/kindergartenday/32e25e81-dbbc-4170-b970-d549ace35f87.jpeg';
+import kday8 from '../../assets/PCDC/kindergartenday/660edc33-0b23-4a41-8cad-e7818ee3dd01.jpeg';
+import kday9 from '../../assets/PCDC/kindergartenday/8eed69ed-e171-41ce-bc82-9b438e36088a.jpeg';
+import kday10 from '../../assets/PCDC/kindergartenday/9fd3ac9f-d9cc-4d21-9d28-6db6d3b92c05.jpeg';
+import kday11 from '../../assets/PCDC/kindergartenday/6518fe36-7a69-42eb-b1a4-0626bc5dc7e3.jpeg';
+import kday12 from '../../assets/PCDC/kindergartenday/8009cdaf-dea7-4b22-8c7e-769c1ae313e6.jpeg';
+import kday13 from '../../assets/PCDC/kindergartenday/97773c6e-56fa-417e-97d5-ee2f70ab877e.jpeg';
+import kday14 from '../../assets/PCDC/kindergartenday/460115c5-c231-4105-8916-926cca21b933.jpeg';
+import kday15 from '../../assets/PCDC/kindergartenday/9265344d-f6c2-49b9-a186-162aeb1a5af8.jpeg';
+import kday16 from '../../assets/PCDC/kindergartenday/c201491c-687d-4bd2-8fbf-1d822c153ba9.jpeg';
+import kday17 from '../../assets/PCDC/kindergartenday/d0826361-7db2-4af3-9492-e30c1576d5c7.jpeg';
+import kday18 from '../../assets/PCDC/kindergartenday/fb689227-3738-451c-bdf7-e114a04eb188.jpeg';
+import kday19 from '../../assets/PCDC/kindergartenday/1a9e9fd4-2153-4b9b-8d4d-1dede3218d7c.jpeg';
+import kday20 from '../../assets/PCDC/kindergartenday/5b2689d7-f675-4d1d-a140-e33137447d5f.jpeg';
+import kday21 from '../../assets/PCDC/kindergartenday/7e95e777-5fd1-4c0f-949e-b75efda45804.jpeg';
 
 // PCDC Activities: Buwan ng Wika
-import bnw1 from '../../assets/PCDC/bnw/943390984_2066391530669690_7039955075311598843_n.jpg';
 import bnw2 from '../../assets/PCDC/bnw/939898658_1222642240467739_8490671355649659888_n.jpg';
 import bnw3 from '../../assets/PCDC/bnw/942587665_2260811098204158_2933846992370580418_n.jpg';
+import bnw4 from '../../assets/PCDC/bnw/d0890e95-c3ef-4d6b-b9f3-39fcdb4ec557.jpeg';
+import bnw5 from '../../assets/PCDC/bnw/f5b7ecb3-c992-4163-acc9-40cedb05db82.jpeg';
+import bnw6 from '../../assets/PCDC/bnw/5edddf7d-6f88-4dac-9bce-098de9f277bf.jpeg';
+import bnw7 from '../../assets/PCDC/bnw/840494a4-7414-423b-aac9-f122fcdf890f (1).jpeg';
+import bnw8 from '../../assets/PCDC/bnw/d0b9be81-58bb-474c-ab5e-4e92536dda78.jpeg';
+import bnw9 from '../../assets/PCDC/bnw/e0095e25-1993-48a7-aa82-205da95eefba.jpeg';
+import bnw10 from '../../assets/PCDC/bnw/50c7230a-4221-4c41-ae36-e1c5f7338f23.jpeg';
 
 // PCDC Activities: Little Mr. & Ms. Intramurals
 import mrms1 from '../../assets/PCDC/littlemr&ms/940665238_1145806948318044_535925407226575432_n.jpg';
@@ -44,16 +67,31 @@ import feast1 from '../../assets/PCDC/kinderfeastday/941006848_1902364014229513_
 import feast2 from '../../assets/PCDC/kinderfeastday/942358554_1734403174959194_1908917358923896305_n.jpg';
 import feast3 from '../../assets/PCDC/kinderfeastday/937441413_1699020945141978_3248346387837517974_n.jpg';
 
+// PCDC Activities: Math & Science Culminations
+import ms1 from '../../assets/PCDC/math&science/1ed8aaac-7a53-41ee-8095-69fc3d1bf9b6.jpeg';
+import ms2 from '../../assets/PCDC/math&science/02ae7555-ca78-443e-8b16-def0ab949e6e.jpeg';
+import ms3 from '../../assets/PCDC/math&science/941266900_1835373511047073_7441905830493582012_n.jpg';
+import ms4 from '../../assets/PCDC/math&science/942269353_1219700323987194_5054606398930016743_n.jpg';
+import ms5 from '../../assets/PCDC/math&science/942638128_1392992812745737_2244996616422604134_n.jpg';
+import ms6 from '../../assets/PCDC/math&science/943390984_1183245271322942_4792464164001912399_n.jpg';
+import ms7 from '../../assets/PCDC/math&science/944103350_2387716885326341_836870042161998611_n.jpg';
+import ms8 from '../../assets/PCDC/math&science/91b189bc-bd9a-4a48-aa83-4a243c03521b.jpeg';
+import ms9 from '../../assets/PCDC/math&science/042ba1e1-5d9d-4b4c-9bc5-1438df199cf1.jpeg';
+import ms10 from '../../assets/PCDC/math&science/70dabd0d-842b-4628-9683-c6382f8821d8.jpeg';
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
 };
 
 const TEACHERS = [
-  { position: 'P-CDC Teacher / Class Formator', name: 'CORDERO, LIZ ANN A., LPT' },
-  { position: 'P-CDC Teacher / Class Formator', name: 'ILUSTRE, DYNAWIL B., LPT' },
-  { position: 'P-CDC Teacher', name: 'MIGUEL, LOSIE G., LPT' },
-  { position: 'P-CDC Teacher / Class Formator', name: 'SALGAN, ARCHIE MAY S., LPT' },
+  { position: 'PCDC Officer', name: 'ADLAWON,  SHAELAMIE L., LPT, MAED-SPED' },
+
+  { position: 'PCDC Teacher / Class Formator', name: 'CORDERO, LIZ ANN A., LPT' },
+  { position: 'PCDC Teacher / Class Formator', name: 'ILUSTRE, DYNAWIL B., LPT' },
+  { position: 'PCDC Teacher', name: 'MIGUEL, LOSIE G., LPT' },
+  { position: 'PCDC Teacher', name: 'JAYLEEN, SANTOS B., LPT' },
+  { position: 'PCDC Teacher / Class Formator', name: 'SALGAN, ARCHIE MAY S., LPT' },
 ];
 
 /* ---------- PCDC ACTIVITIES DATA (Grouped by Activity) ---------- */
@@ -69,22 +107,26 @@ const PCDC_ACTIVITIES = [
     id: 'xmas',
     title: 'Kid\'s Christmas Party',
     category: 'Celebration',
-    cover: xmas1,
+    cover: xmas2,
     photos: [xmas1, xmas2, xmas3, xmas4]
   },
   {
     id: 'kday',
     title: 'Kindergarten Day',
     category: 'Milestone',
-    cover: kday1,
-    photos: [kday1, kday2, kday3, kday4]
+    cover: kday16,
+    photos: [
+      kday16, kday1, kday2, kday6, kday7,
+      kday8, kday9, kday11, kday12, kday13, kday14,
+      kday15, kday5, kday17, kday18, kday19, kday20, kday21, kday10
+    ]
   },
   {
     id: 'bnw',
     title: 'Buwan ng Wika',
     category: 'Cultural',
-    cover: bnw1,
-    photos: [bnw1, bnw2, bnw3]
+    cover: bnw6,
+    photos: [bnw2, bnw3, bnw4, bnw5, bnw6, bnw7, bnw8, bnw9, bnw10]
   },
   {
     id: 'mrms',
@@ -94,10 +136,17 @@ const PCDC_ACTIVITIES = [
     photos: [mrms1, mrms2, mrms3, mrms4]
   },
   {
+    id: 'mathscience',
+    title: 'Math & Science Culmination',
+    category: 'Academic',
+    cover: ms1,
+    photos: [ms1, ms2, ms3, ms4, ms5, ms6, ms7, ms8, ms9, ms10]
+  },
+  {
     id: 'feast',
     title: 'Kindergarten Feast Day',
     category: 'Celebration',
-    cover: feast1,
+    cover: feast3,
     photos: [feast1, feast2, feast3]
   }
 ];
@@ -244,7 +293,7 @@ export default function PCDC() {
       {/* ===== PCDC ACTIVITIES GALLERY (Single Grid, Grouped by Activity) ===== */}
       <section className="pcdc-gallery-section">
         <div className="pcdc-activities-container">
-          <motion.div 
+          <motion.div
             className="pcdc-gallery-header"
             initial="hidden"
             whileInView="visible"
@@ -277,9 +326,9 @@ export default function PCDC() {
                 onClick={() => openLightbox(activity)}
               >
                 <div className="pcdc-gallery-frame">
-                  <img 
-                    src={activity.cover} 
-                    alt={activity.title} 
+                  <img
+                    src={activity.cover}
+                    alt={activity.title}
                     className="pcdc-gallery-img"
                     loading="lazy"
                   />
@@ -312,14 +361,14 @@ export default function PCDC() {
       {/* ===== LIGHTBOX MODAL ===== */}
       <AnimatePresence>
         {lightboxActivity && (
-          <motion.div 
+          <motion.div
             className="pcdc-lightbox-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
           >
-            <button 
+            <button
               className="pcdc-lb-close"
               onClick={(e) => { e.stopPropagation(); closeLightbox(); }}
               aria-label="Close"
@@ -335,9 +384,9 @@ export default function PCDC() {
               </span>
             </div>
 
-            <motion.img 
+            <motion.img
               key={photoIndex}
-              src={lightboxActivity.photos[photoIndex]} 
+              src={lightboxActivity.photos[photoIndex]}
               alt={`${lightboxActivity.title} - photo ${photoIndex + 1}`}
               className="pcdc-lb-image"
               initial={{ opacity: 0, scale: 0.95 }}
@@ -347,7 +396,7 @@ export default function PCDC() {
               onClick={(e) => e.stopPropagation()}
             />
 
-            <button 
+            <button
               className="pcdc-lb-nav pcdc-lb-prev"
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
               aria-label="Previous photo"
@@ -356,7 +405,7 @@ export default function PCDC() {
                 <polyline points="15 18 9 12 15 6"/>
               </svg>
             </button>
-            <button 
+            <button
               className="pcdc-lb-nav pcdc-lb-next"
               onClick={(e) => { e.stopPropagation(); goNext(); }}
               aria-label="Next photo"

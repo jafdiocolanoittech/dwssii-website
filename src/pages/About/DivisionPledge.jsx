@@ -45,7 +45,7 @@ export default function DivinianPledge() {
   return (
     <main className="subpage">
       {/* Hero: shrinks as you scroll; the title stays pinned under the navbar */}
-      <section ref={heroRef} className="hero hero-subpage">
+      <section ref={heroRef} className="hero-subpage">
         <div className="container">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
             <h1>Divinian Pledge</h1>
@@ -120,6 +120,12 @@ export default function DivinianPledge() {
               {/* Divinian Pledge */}
               <div className="pledge-block">
                 <h3 className="block-title">Divinian Pledge</h3>
+                <p
+                  className="pledge-author"
+                  style={{ margin: '0 0 16px', textAlign: 'left', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600, color: 'var(--divinian-orange)' }}
+                >
+                  Fr. Lawrence G. Llona, SVD
+                </p>
                 <blockquote className="pledge-quote">
                   "I am a Divinian, I am God-fearing and God-loving. 
                   I am disciplined, I aim high, I aim for excellence. 
@@ -134,4 +140,4 @@ export default function DivinianPledge() {
       </section>
     </main>
   );
-}   
+}

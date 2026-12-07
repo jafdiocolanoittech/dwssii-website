@@ -44,13 +44,13 @@ export default function Navbar() {
       path: '/administration', 
       label: 'ADMINISTRATION',
       items: [
-        { label: 'School Director', path: '/administration/school-director' },
+        { label: "Director's Office", path: '/administration/school-director' }, // RENAMED from "School Director"
         { label: "Director's Council", path: '/administration/directors-council' },
         { label: 'Quality Assurance', path: '/administration/quality-assurance' },
         { label: 'Research', path: '/administration/research' },
         { label: 'Finance', path: '/administration/finance' },
         { label: 'Human Resource', path: '/administration/hr' },
-        { label: 'Physical Plant & General Services', path: '/administration/physical-plant' },
+        { label: 'Physical Plant & Maintenance Office', path: '/administration/physical-plant' },
         { label: 'Information Technology', path: '/administration/it' },
         { label: 'Security & Safety', path: '/administration/security' }
       ],
@@ -80,7 +80,7 @@ export default function Navbar() {
       path: '/student-services', 
       label: 'STUDENT SERVICES',
       items: [
-        { label: 'Student Services Office', path: '/student-services/office' }, // NEW: First item
+        { label: 'Student Services Office', path: '/student-services/office' },
         { label: 'AGTC', path: '/student-services/agtc' },
         { label: 'Registrar', path: '/student-services/registrar' },
         { label: 'Library', path: '/student-services/library' },
@@ -96,7 +96,7 @@ export default function Navbar() {
       path: '/external-affairs', 
       label: 'EXTERNAL AFFAIRS',
       items: [
-        { label: 'External Affairs Office', path: '/external-affairs/office' }, // NEW: First item
+        { label: 'External Affairs Office', path: '/external-affairs/office' },
         { label: 'Radio & Publication', path: '/external-affairs/radio-publication' },
         { label: 'Alternative Learning System (ALS)', path: '/external-affairs/als' },
         { label: 'Parent Teacher Association (PTA)', path: '/external-affairs/pta' },

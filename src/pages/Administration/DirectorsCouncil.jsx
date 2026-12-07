@@ -105,14 +105,14 @@ export default function DirectorsCouncil() {
 
           <div className="council-tree">
             {/* Row 1: School Director */}
-            <div className="council-row">
-              <CouncilMember 
-                name="Fr. Rico Glenn C. Deuna, SVD, DMD, MAPM, MHA" 
-                title="School Director" 
-                photo={schoolDirectorImg} 
-                link="/administration/school-director" 
-              />
-            </div>
+          <div className="council-row">
+            <CouncilMember 
+              name="Fr. Rico Glenn C. Deuna, SVD, DMD, MAPM, MHA" 
+              title="School Director" 
+              photo={schoolDirectorImg} 
+              link="/administration/school-director/credentials" 
+            />
+          </div>
 
             {/* Row 2: QA and RPDO */}
             <div className="council-row">

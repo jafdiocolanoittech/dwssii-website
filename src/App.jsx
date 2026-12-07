@@ -24,7 +24,8 @@ import SVDsaints from './pages/About/SVDsaints';
 import Facilities from './pages/About/Facilities';
 
 // ADMINISTRATION
-import SchoolDirector from './pages/Administration/SchoolDirector';
+import SchoolDirector from './pages/Administration/SchoolDirector';           // Director's Office (landing page)
+import DirectorCredentials from './pages/Administration/DirectorCredentials'; // Director's credentials (moved from SchoolDirector)
 import DirectorsCouncil from './pages/Administration/DirectorsCouncil';
 import QualityAssurance from './pages/Administration/QualityAssurance';
 import QA from './pages/Administration/QA';
@@ -55,7 +56,7 @@ import PrefectOfDiscipline from './pages/Formation/PrefectOfDiscipline';
 import CES_SC from './pages/Formation/CES_SC';
 
 // STUDENT SERVICES
-import StudentServicesOffice from './pages/StudentServices/StudentServicesOffice'; // NEW
+import StudentServicesOffice from './pages/StudentServices/StudentServicesOffice';
 import Registrar from './pages/StudentServices/Registrar';
 import Library from './pages/StudentServices/Library';
 import HWO from './pages/StudentServices/HWO';
@@ -66,7 +67,7 @@ import AGTC from './pages/StudentServices/AGTC';
 import Transportation from './pages/StudentServices/Transportation';
 
 // EXTERNAL AFFAIRS
-import ExternalAffairsOffice from './pages/ExternalAffairs/ExternalAffairsOffice'; // NEW
+import ExternalAffairsOffice from './pages/ExternalAffairs/ExternalAffairsOffice';
 import RadioPublication from './pages/ExternalAffairs/RadioPublication';
 import PTA from './pages/ExternalAffairs/PTA';
 import AA from './pages/ExternalAffairs/AA';
@@ -120,7 +121,10 @@ function App() {
 
         {/* ADMINISTRATION */}
         <Route path="/administration" element={<Navigate to="/administration/school-director" replace />} />
+        {/* Director's Office landing page */}
         <Route path="/administration/school-director" element={<SchoolDirector />} />
+        {/* Director's credentials (opened by clicking the Director's portrait) */}
+        <Route path="/administration/school-director/credentials" element={<DirectorCredentials />} />
         <Route path="/administration/directors-council" element={<DirectorsCouncil />} />
         <Route path="/administration/quality-assurance" element={<QualityAssurance />} />
         <Route path="/administration/qa" element={<QA />} />
@@ -153,8 +157,8 @@ function App() {
         <Route path="/formation/ces-sc" element={<CES_SC />} />
 
         {/* STUDENT SERVICES */}
-        <Route path="/student-services" element={<Navigate to="/student-services/office" replace />} /> {/* UPDATED DEFAULT */}
-        <Route path="/student-services/office" element={<StudentServicesOffice />} /> {/* NEW */}
+        <Route path="/student-services" element={<Navigate to="/student-services/office" replace />} />
+        <Route path="/student-services/office" element={<StudentServicesOffice />} />
         <Route path="/student-services/registrar" element={<Registrar />} />
         <Route path="/student-services/library" element={<Library />} />
         <Route path="/student-services/hwo" element={<HWO />} />
@@ -165,8 +169,8 @@ function App() {
         <Route path="/student-services/transportation" element={<Transportation />} />
 
         {/* EXTERNAL AFFAIRS */}
-        <Route path="/external-affairs" element={<Navigate to="/external-affairs/office" replace />} /> {/* UPDATED DEFAULT */}
-        <Route path="/external-affairs/office" element={<ExternalAffairsOffice />} /> {/* NEW */}
+        <Route path="/external-affairs" element={<Navigate to="/external-affairs/office" replace />} />
+        <Route path="/external-affairs/office" element={<ExternalAffairsOffice />} />
         <Route path="/external-affairs/radio-publication" element={<RadioPublication />} />
         <Route path="/external-affairs/pta" element={<PTA />} />
         <Route path="/external-affairs/alumni-association" element={<AA />} />

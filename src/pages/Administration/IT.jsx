@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 // Personnel Images
 import it1Image from '../../assets/images/it1.jpg';
-import it2Image from '../../assets/images/it2.png';
+import it2Image from '../../assets/images/it2.jpg';
 
 // IT Infrastructure & Activities Images
 import itActivity1 from '../../assets/it/1.jpg';

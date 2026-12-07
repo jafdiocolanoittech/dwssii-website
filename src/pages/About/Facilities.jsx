@@ -1,143 +1,276 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
 
 // Import facility images
+import entranceSign from '../../assets/facilities/Screenshot 2026-12-07 122808.png';
 import lawntennis from '../../assets/facilities/lawntennis.png';
 import oval from '../../assets/facilities/oval.png';
 import principalsoffice from '../../assets/facilities/principalsoffice.png';
-
 import sciencelab from '../../assets/facilities/sciencelab.png';
-
 import swimmingpool from '../../assets/facilities/swimmingpool.png';
 import admin from '../../assets/facilities/admin.png';
 import bbcourt from '../../assets/facilities/bbcourt.png';
-import chappel from '../../assets/facilities/chappel.png';
 import comlab from '../../assets/facilities/comlab.png';
 import fitnessgym from '../../assets/facilities/fitnessgym.png';
 import gs from '../../assets/facilities/gs.png';
-import hallway from '../../assets/facilities/hallway.png';
 import jhs1 from '../../assets/facilities/jhs1.png';
 
-const facilities = [
-  { img: admin, label: "Admin Building" },
-  { img: principalsoffice, label: "Principal's Office" },
+// Chapel photos
+import chapel1 from '../../assets/facilities/chapel/chappel.png';
+import chapel2 from '../../assets/facilities/chapel/Symmetrical School Entrance in Sunlight.png';
 
-  { img: gs, label: "Grade School Department" },
-  { img: jhs1, label: "Junior High School" },
+// Covered Hallway & Common Areas photos
+import covered1 from '../../assets/facilities/coveredhallways/ec2b2459-2e7e-443f-bcfc-c777944161f2.jpeg';
+import covered2 from '../../assets/facilities/coveredhallways/1bf770ae-9e3b-4b43-ac8d-7c792aa58f45.jpeg';
+import covered3 from '../../assets/facilities/coveredhallways/7d584d6a-7830-45d1-bbab-0862d3c65a4f.jpeg';
+import covered4 from '../../assets/facilities/coveredhallways/199f8886-e4ce-49d2-b713-c20a1002229f.jpeg';
+import covered5 from '../../assets/facilities/coveredhallways/646dfa74-ddf4-410d-9d34-f8c49dbc644f.jpeg';
+import covered6 from '../../assets/facilities/coveredhallways/a686dec9-7e2f-4cc9-a8da-f07a92cf4760.jpeg';
 
-  { img: sciencelab, label: "Science Laboratory" },
-  { img: comlab, label: "Computer Laboratory" },
-  { img: chappel, label: "School Chapel" },
-  { img: hallway, label: "School Hallway" },
-  { img: oval, label: "Oval" },
-  { img: bbcourt, label: "Basketball Court" },
-  { img: lawntennis, label: "Lawn Tennis Court" },
-  { img: swimmingpool, label: "Swimming Pool" },
-  { img: fitnessgym, label: "Fitness Gym" },
+// Sports Facilities photos
+import sports1 from '../../assets/facilities/sports/656b88f1-325b-404f-998f-ff06bb64cd79.jpeg';
+import sports2 from '../../assets/facilities/sports/23358371-ce74-43d3-b907-a37bf1abea8a.jpeg';
+import sports3 from '../../assets/facilities/sports/b0b8a7b1-dddc-4730-b08c-0911b1140cbc.jpeg';
+import sports4 from '../../assets/facilities/sports/bfe4fa65-b4cf-475c-9310-06d4e5ef5e40.jpeg';
+import sports5 from '../../assets/facilities/sports/ca197c35-c8bf-4859-98ff-6a3ed527d2bc.jpeg';
+import sports6 from '../../assets/facilities/sports/e48b9c05-6ecc-4d9b-b542-3bedcb51d282.jpeg';
+import sports7 from '../../assets/facilities/sports/e7878d1d-847c-49c5-8029-9a7103cbac9c.jpeg';
+import sports8 from '../../assets/facilities/sports/5c8b4415-fcb1-47b1-9fad-adecc4e78664.jpeg';
+import sports9 from '../../assets/facilities/sports/09e80c5d-8b5e-46b1-ac2c-7c6c3cbf313b.jpeg';
+import sports10 from '../../assets/facilities/sports/61d9fb70-8e58-44c9-b010-e94fd04154c0.jpeg';
+
+/* ---------- EDIT THE GROUPS AND PHOTOS HERE ---------- */
+// Each group shows as one clickable card. The first photo is the cover.
+const GROUPS = [
+  {
+    id: 'administrative',
+    title: 'Administrative Offices',
+    items: [
+      { img: admin, label: 'Admin Building' },
+      { img: principalsoffice, label: "Principal's Office" }
+    ]
+  },
+  {
+    id: 'academic',
+    title: 'Classrooms & Laboratories',
+    items: [
+      { img: gs, label: 'Grade School Department' },
+      { img: jhs1, label: 'Junior High School' },
+      { img: sciencelab, label: 'Science Laboratory' },
+      { img: comlab, label: 'Computer Laboratory' }
+    ]
+  },
+  {
+    id: 'chapel',
+    title: 'Chapel',
+    items: [
+      { img: chapel1, label: 'School Chapel' },
+      { img: chapel2, label: 'School Chapel' }
+    ]
+  },
+
+  {
+    id: 'covered-hallway',
+    title: 'Covered Hallway & Common Areas',
+    items: [
+      { img: covered1, label: 'Covered Hallway' },
+      { img: covered2, label: 'Covered Hallway' },
+      { img: covered3, label: 'Covered Hallway' },
+      { img: covered4, label: 'Covered Hallway' },
+      { img: covered5, label: 'Covered Hallway' },
+      { img: covered6, label: 'Covered Hallway' }
+    ]
+  },
+
+  {
+    id: 'sports',
+    title: 'Sports Facilities',
+    items: [
+      // New photos first
+      { img: sports5, label: 'Sports Facilities' },
+      { img: sports6, label: 'Sports Facilities' },
+      { img: swimmingpool, label: 'Swimming Pool' },
+      { img: sports1, label: 'Sports Facilities' },
+      { img: sports10, label: 'Sports Facilities' },
+      { img: sports3, label: 'Sports Facilities' },
+      { img: oval, label: 'Oval' },
+
+      { img: sports4, label: 'Sports Facilities' },
+      { img: sports9, label: 'Sports Facilities' },
+
+      { img: bbcourt, label: 'Basketball Court' },
+      { img: sports2, label: 'Sports Facilities' },
+
+      { img: sports7, label: 'Sports Facilities' },
+      { img: sports8, label: 'Sports Facilities' },
+
+      { img: lawntennis, label: 'Lawn Tennis Court' },
+
+      { img: fitnessgym, label: 'Fitness Gym' }
+    ]
+  }
 ];
 
 export default function Facilities() {
   const heroRef = useRef(null);
-  const [lightboxIndex, setLightboxIndex] = useState(null); // Tracks which image is open
+  const [activeGroup, setActiveGroup] = useState(null); // index of the opened group
+  const [lightboxIndex, setLightboxIndex] = useState(null); // index of the opened photo
 
-  // Scroll-linked hero shrink effect
+  const group = activeGroup !== null ? GROUPS[activeGroup] : null;
+  const photos = group ? group.items : [];
+
+  // Scroll-linked hero shrink effect (only while the hero is visible on the main page)
   useEffect(() => {
+    if (group) return;
     const handleScroll = () => {
       if (heroRef.current) {
         const scrollY = window.scrollY;
-        const maxScroll = 350; 
+        const maxScroll = 350;
         const progress = Math.min(scrollY / maxScroll, 1);
         heroRef.current.style.setProperty('--p', progress);
       }
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [group]);
+
+  const nextImage = useCallback(() => {
+    setLightboxIndex((prev) => (prev === null ? prev : (prev + 1) % photos.length));
+  }, [photos.length]);
+
+  const prevImage = useCallback(() => {
+    setLightboxIndex((prev) => (prev === null ? prev : (prev - 1 + photos.length) % photos.length));
+  }, [photos.length]);
 
   // Keyboard navigation for lightbox (Arrow keys & Escape)
   useEffect(() => {
+    if (lightboxIndex === null) return;
     const handleKeyDown = (e) => {
-      if (lightboxIndex === null) return;
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') nextImage();
       if (e.key === 'ArrowLeft') prevImage();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex]);
+  }, [lightboxIndex, nextImage, prevImage]);
 
-  const nextImage = () => {
-    setLightboxIndex((prev) => (prev + 1) % facilities.length);
+  const openGroup = (index) => {
+    setActiveGroup(index);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const prevImage = () => {
-    setLightboxIndex((prev) => (prev - 1 + facilities.length) % facilities.length);
+  const closeGroup = () => {
+    setActiveGroup(null);
+    setLightboxIndex(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <main className="facilities-page bg-gray-50 font-sans">
-      {/* Hero Section */}
-      <div ref={heroRef} className="facilities-hero">
-        <img src={admin} alt="DWSSII Campus Banner" />
-        <div className="absolute inset-0 bg-green-900/30"></div>
-      </div>
+      {/* Hero Section: only on the main Facilities page */}
+      {!group && (
+        <div
+          ref={heroRef}
+          className="facilities-hero"
+          style={{ width: '100%', maxWidth: '1917px', aspectRatio: '1917 / 958', height: 'auto', margin: '0 auto' }}
+        >
+          <img
+            src={entranceSign}
+            alt="Divine Word School entrance in sunlight"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+          <div className="absolute inset-0 bg-green-900/30"></div>
+        </div>
+      )}
 
-      {/* Compact Intro Section */}
+      {/* Intro / Group title */}
       <section className="facilities-intro">
         <div className="facilities-intro-card">
-          <span className="inline-block px-3 py-1 mb-2 text-xs font-bold tracking-wider text-green-800 uppercase bg-green-100 rounded-full">
-           
-          </span>
+          {group && (
+            <button type="button" className="facilities-back" onClick={closeGroup}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Back to Facilities
+            </button>
+          )}
           <h2 className="text-xl md:text-2xl font-bold text-green-900 mb-2">
-            Facilities
+            {group ? group.title : ''}
           </h2>
+          {!group && <p>Select a category to view its photos.</p>}
         </div>
       </section>
 
-      {/* Organized, Compact Image Grid */}
-      <section className="facilities-grid">
-        {facilities.map((facility, index) => (
-          <div key={index} className="facility-card">
-            <div 
-              className="facility-img-wrap" 
-              onClick={() => setLightboxIndex(index)}
-              role="button"
-              tabIndex={0}
-              aria-label={`View ${facility.label}`}
-            >
-              <img src={facility.img} alt={facility.label} loading="lazy" />
+      {/* LEVEL 1: Category cards */}
+      {!group && (
+        <section className="facilities-grid">
+          {GROUPS.map((g, index) => (
+            <div key={g.id} className="facility-card facility-group-card">
+              <div
+                className="facility-img-wrap"
+                onClick={() => openGroup(index)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openGroup(index)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${g.title}, ${g.items.length} photos`}
+              >
+                <img src={g.items[0].img} alt={g.title} loading="lazy" />
+              </div>
+              <div className="facility-label">
+                {g.title}
+                <span className="facility-count">{g.items.length} {g.items.length === 1 ? 'photo' : 'photos'}</span>
+              </div>
             </div>
-            <div className="facility-label">
-              {facility.label}
+          ))}
+        </section>
+      )}
+
+      {/* LEVEL 2: Photos of the selected category */}
+      {group && (
+        <section className="facilities-grid">
+          {photos.map((facility, index) => (
+            <div key={index} className="facility-card">
+              <div
+                className="facility-img-wrap"
+                onClick={() => setLightboxIndex(index)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setLightboxIndex(index)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${facility.label}`}
+              >
+                <img src={facility.img} alt={facility.label} loading="lazy" />
+              </div>
+              <div className="facility-label">{facility.label}</div>
             </div>
-          </div>
-        ))}
-      </section>
+          ))}
+        </section>
+      )}
 
       {/* Lightbox / Slideshow Modal */}
-      {lightboxIndex !== null && (
+      {group && lightboxIndex !== null && photos[lightboxIndex] && (
         <div className="lightbox-overlay" onClick={() => setLightboxIndex(null)}>
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
             <button className="lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Close">
               &times;
             </button>
-            
+
             <button className="lightbox-nav lightbox-prev" onClick={prevImage} aria-label="Previous">
               &#10094;
             </button>
-            
-            <img 
-              src={facilities[lightboxIndex].img} 
-              alt={facilities[lightboxIndex].label} 
-              className="lightbox-image" 
+
+            <img
+              src={photos[lightboxIndex].img}
+              alt={photos[lightboxIndex].label}
+              className="lightbox-image"
             />
-            
+
             <button className="lightbox-nav lightbox-next" onClick={nextImage} aria-label="Next">
               &#10095;
             </button>
-            
+
             <div className="lightbox-caption">
-              {facilities[lightboxIndex].label} 
-              <span className="text-gray-400 text-sm ml-2">({lightboxIndex + 1} / {facilities.length})</span>
+              {photos[lightboxIndex].label}
+              <span className="text-gray-400 text-sm ml-2">({lightboxIndex + 1} / {photos.length})</span>
             </div>
           </div>
         </div>

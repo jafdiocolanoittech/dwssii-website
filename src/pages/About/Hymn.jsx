@@ -89,10 +89,16 @@ export default function Hymn() {
             <div style={{ textAlign: 'center', padding: '20px 0' }}>
               
               <div className="hymn-stanza" style={{ marginBottom: '28px' }}>
+                <p className="hymn-text" style={{ fontWeight: 600, color: 'var(--divinian-orange)', textAlign: 'center' }}>
+                  Composer: Rev. Fr. Erasio Flores, SVD
+                </p>
+              </div>
+
+              <div className="hymn-stanza" style={{ marginBottom: '28px' }}>
                 <p className="hymn-text" style={{ fontStyle: 'italic', lineHeight: '1.8' }}>
                   Hail! Divine Word School hail!<br />
                   Semirara's pride and mine,<br />
-                  Molder of young hearts and mind,<br />
+                  Molder of young hearts and minds,<br />
                   Our Alma Mater dear!
                 </p>
               </div>
