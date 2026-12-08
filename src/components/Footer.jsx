@@ -26,7 +26,7 @@ export default function Footer() {
 
           {/* Column 2: Streamlined Quick Links */}
           <div className="footer-links">
-            <h4>Quick Links</h4>
+            <h4>Links</h4>
             <ul>
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About Us</Link></li>
