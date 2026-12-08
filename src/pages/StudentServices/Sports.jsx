@@ -28,12 +28,50 @@ const fadeInUp = {
 };
 
 // Cover photo
-const HERO_IMAGE = s20;
+const HERO_IMAGE = s11;
 
 const GALLERY = [s1, s2, s3, s4, s5, s6, s8, s9, s10, s11, s12, s13, s14, s15,  s17, s18, s19, s20];
 
+// Groups photos into rows. A bigger "target" means more (and smaller) photos per row.
+function buildRows(ratios, target) {
+  const rows = [];
+  let row = [];
+  let sum = 0;
+  ratios.forEach((ratio, i) => {
+    row.push(i);
+    sum += ratio;
+    if (sum >= target) {
+      rows.push(row);
+      row = [];
+      sum = 0;
+    }
+  });
+  // A short last row joins the one above, so no photo gets oversized
+  if (row.length) {
+    if (rows.length && sum < target * 0.6) rows[rows.length - 1].push(...row);
+    else rows.push(row);
+  }
+  return rows;
+}
+
+const getTarget = () => (window.innerWidth <= 768 ? 2 : window.innerWidth <= 1024 ? 3.2 : 4.5);
+
 export default function Sports() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const [ratios, setRatios] = useState(() => GALLERY.map(() => 4 / 3)); // width / height of each photo
+  const [target, setTarget] = useState(getTarget);
+
+  useEffect(() => {
+    const onResize = () => setTarget(getTarget());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const saveRatio = (i, img) => {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    setRatios((prev) => (prev[i] === ratio ? prev : prev.map((r, n) => (n === i ? ratio : r))));
+  };
 
   const isOpen = lightboxIndex !== null;
   const closeLightbox = () => setLightboxIndex(null);
@@ -121,22 +159,27 @@ export default function Sports() {
             </p>
           </div>
 
-          <div className="sp-gallery-grid">
-            {GALLERY.map((src, i) => (
-              <button
-                key={src + i}
-                type="button"
-                className={`sp-gallery-item sp-gallery-item--${i % 10}`}
-                onClick={() => setLightboxIndex(i)}
-                aria-label={`Open sports photograph ${i + 1} of ${GALLERY.length}`}
-              >
-                <img
-                  src={src}
-                  alt={`Sports photograph ${i + 1}`}
-                  loading={i < 6 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              </button>
+          <div className="sp-collage">
+            {buildRows(ratios, target).map((row) => (
+              <div className="sp-collage-row" key={row[0]}>
+                {row.map((i) => (
+                  <button
+                    key={GALLERY[i]}
+                    type="button"
+                    className="sp-gallery-item"
+                    style={{ flex: `${ratios[i]} 1 0`, aspectRatio: ratios[i] }}
+                    onClick={() => setLightboxIndex(i)}
+                    aria-label={`Open sports photograph ${i + 1} of ${GALLERY.length}`}
+                  >
+                    <img
+                      src={GALLERY[i]}
+                      alt={`Sports photograph ${i + 1}`}
+                      onLoad={(e) => saveRatio(i, e.currentTarget)}
+                      decoding="async"
+                    />
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
         </div>

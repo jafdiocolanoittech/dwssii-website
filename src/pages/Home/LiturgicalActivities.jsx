@@ -152,7 +152,7 @@ const activities = [
     category: 'Mass Sponsorship',
     title: 'Mass Sponsorship | Our Lady of Guadalupe Parish Church',
     paragraphs: [
-      'With grateful hearts, our JHS, SHS students, faculty and staff gathered for the Mass Sponsorship at Our Lady of Guadalupe Parish Church on October 25, 2026.',
+      'With grateful hearts, our JHS, SHS students, faculty and staff gathered for the Mass Sponsorship at Our Lady of Guadalupe Parish Church every 4th Sunday of the month (9:00am & 5:30pm Mass).',
       'We sincerely thank everyone who participated and shared their time and service in this meaningful celebration of faith. May this experience strengthen our faith, deepen our devotion to our Blessed Mother Mary, and inspire us to continue serving God and our community with humble hearts.',
       'May Our Lady of Guadalupe continue to guide and bless us all. 💙🤍',
       'To God be the glory! 🙏✨'

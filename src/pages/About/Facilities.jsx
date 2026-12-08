@@ -25,6 +25,12 @@ import covered3 from '../../assets/facilities/coveredhallways/7d584d6a-7830-45d1
 import covered4 from '../../assets/facilities/coveredhallways/199f8886-e4ce-49d2-b713-c20a1002229f.jpeg';
 import covered5 from '../../assets/facilities/coveredhallways/646dfa74-ddf4-410d-9d34-f8c49dbc644f.jpeg';
 import covered6 from '../../assets/facilities/coveredhallways/a686dec9-7e2f-4cc9-a8da-f07a92cf4760.jpeg';
+import covered7 from '../../assets/facilities/coveredhallways/c129f82d-d9d5-4d36-8a81-dd75b79b9653.jpeg';
+import covered8 from '../../assets/facilities/coveredhallways/d6c146c0-c623-49db-9902-14adf4b02fe2.jpeg';
+import covered9 from '../../assets/facilities/coveredhallways/f03cdddf-170b-4dc3-a7fd-f8e5017aa189.jpeg';
+import covered10 from '../../assets/facilities/coveredhallways/f6e5afc8-a730-46bb-a3f4-7e70ec65f790.jpeg';
+import covered11 from '../../assets/facilities/coveredhallways/96238f4f-4c45-45f7-b805-ce29b8631087.jpeg';
+import covered12 from '../../assets/facilities/coveredhallways/a244064e-0ea7-4ca2-b197-7486178ddfe6.jpeg';
 
 // Sports Facilities photos
 import sports1 from '../../assets/facilities/sports/656b88f1-325b-404f-998f-ff06bb64cd79.jpeg';
@@ -38,6 +44,21 @@ import sports8 from '../../assets/facilities/sports/5c8b4415-fcb1-47b1-9fad-adec
 import sports9 from '../../assets/facilities/sports/09e80c5d-8b5e-46b1-ac2c-7c6c3cbf313b.jpeg';
 import sports10 from '../../assets/facilities/sports/61d9fb70-8e58-44c9-b010-e94fd04154c0.jpeg';
 
+// Buildings photos
+import building1 from '../../assets/facilities/buildings/c9550c60-feb9-42e6-af7e-20ac72516c37.jpeg';
+import building2 from '../../assets/facilities/buildings/chappel.png';
+import building3 from '../../assets/facilities/buildings/dc911b68-a7af-4b0b-aed3-39751de9aa7e.jpeg';
+import building4 from '../../assets/facilities/buildings/e56642d3-fe88-43cd-aa32-08a3b114dc2c.jpeg';
+import building5 from '../../assets/facilities/buildings/f3d7ff0d-d730-4a61-bcbf-26667c35ad74.jpeg';
+import building6 from '../../assets/facilities/buildings/Symmetrical School Entrance in Sunlight.png';
+import building7 from '../../assets/facilities/buildings/4b8010fb-ffb9-4cdb-8ab0-45084be27e7f.jpeg';
+import building8 from '../../assets/facilities/buildings/7e8a99eb-19db-4917-9c0c-9152b2de63e1.jpeg';
+import building9 from '../../assets/facilities/buildings/77fb7e9b-c44e-4b1b-a2e8-e1983c98f18c.jpeg';
+
+// Transportation photos
+import transport1 from '../../assets/facilities/transportation/a95c926e-8c39-4df1-9f01-ccc26ed5dacf.jpeg';
+import transport2 from '../../assets/facilities/transportation/415b62a2-62bf-48d5-935e-345e6814e9d5.jpeg';
+
 /* ---------- EDIT THE GROUPS AND PHOTOS HERE ---------- */
 // Each group shows as one clickable card. The first photo is the cover.
 const GROUPS = [
@@ -47,6 +68,21 @@ const GROUPS = [
     items: [
       { img: admin, label: 'Admin Building' },
       { img: principalsoffice, label: "Principal's Office" }
+    ]
+  },
+  {
+    id: 'buildings',
+    title: 'Buildings',
+    items: [
+      { img: building1, label: 'School Building' },
+      { img: building2, label: 'School Chapel' },
+      { img: building3, label: 'School Building' },
+      { img: building4, label: 'School Building' },
+      { img: building5, label: 'School Building' },
+      { img: building6, label: 'School Entrance' },
+      { img: building7, label: 'School Building' },
+      { img: building8, label: 'School Building' },
+      { img: building9, label: 'School Building' }
     ]
   },
   {
@@ -77,7 +113,13 @@ const GROUPS = [
       { img: covered3, label: 'Covered Hallway' },
       { img: covered4, label: 'Covered Hallway' },
       { img: covered5, label: 'Covered Hallway' },
-      { img: covered6, label: 'Covered Hallway' }
+      { img: covered6, label: 'Covered Hallway' },
+      { img: covered7, label: 'Covered Hallway' },
+      { img: covered8, label: 'Covered Hallway' },
+      { img: covered9, label: 'Covered Hallway' },
+      { img: covered10, label: 'Covered Hallway' },
+      { img: covered11, label: 'Covered Hallway' },
+      { img: covered12, label: 'Covered Hallway' }
     ]
   },
 
@@ -106,6 +148,14 @@ const GROUPS = [
       { img: lawntennis, label: 'Lawn Tennis Court' },
 
       { img: fitnessgym, label: 'Fitness Gym' }
+    ]
+  },
+  {
+    id: 'transportation',
+    title: 'Transportation',
+    items: [
+      { img: transport1, label: 'School Transportation' },
+      { img: transport2, label: 'School Transportation' }
     ]
   }
 ];

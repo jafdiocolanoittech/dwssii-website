@@ -4,12 +4,18 @@ import { motion } from 'framer-motion';
 // Officer Image
 import cesImage from '../../assets/images/ces.jpg';
 
-// CES Activity/Service Images (All 5 paths provided)
+// CES Activity/Service Images
 import cesPic1 from '../../assets/ces/81308df6-4f0b-41c1-b573-e9b2a995963c.jpeg';
 import cesPic2 from '../../assets/ces/52e7f18f-4ac6-43c6-a016-42aae1726b39.jpeg';
 import cesPic3 from '../../assets/ces/2731a2ae-c90f-4450-9aa4-23d7f13d26ba.jpeg';
 import cesPic4 from '../../assets/ces/5685ef77-f1d7-41c6-8950-4c19890ec5d7.jpeg';
 import cesPic5 from '../../assets/ces/30605ca4-4ec5-43ed-b051-7f5910281638.jpeg';
+import cesPic6 from '../../assets/ces/935906883_1139770859053242_6968301655347545423_n.jpg';
+import cesPic7 from '../../assets/ces/937182142_1139770962386565_487589565474764415_n.jpg';
+import cesPic8 from '../../assets/ces/938079878_1139771079053220_1803033823849400462_n.jpg';
+import cesPic9 from '../../assets/ces/939742075_1139771159053212_1278684959032376830_n.jpg';
+import cesPic10 from '../../assets/ces/935906524_1139771219053206_954867611361361498_n.jpg';
+import cesPic11 from '../../assets/ces/939673689_1139770925719902_4745859343154120197_n.jpg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -45,9 +51,9 @@ export default function CES_SC() {
     };
   }, []);
 
-  // Split pics: first 3 beside content, remaining 2 in gallery grid
+  // Split pics: first 3 beside content, the rest in gallery grid
   const sidePics = [cesPic1, cesPic2, cesPic3];
-  const galleryPics = [cesPic4, cesPic5];
+  const galleryPics = [cesPic4, cesPic5, cesPic6, cesPic7, cesPic8, cesPic9, cesPic10, cesPic11];
 
   return (
     <main className="subpage">
@@ -174,7 +180,7 @@ export default function CES_SC() {
         </div>
       </section>
 
-      {/* ===== CES-SC GALLERY SECTION (2 Pics Side by Side) ===== */}
+      {/* ===== CES-SC GALLERY SECTION (Photo Grid) ===== */}
       <section className="ces-gallery-section">
         <div className="container">
           <div className="ces-gallery-grid">

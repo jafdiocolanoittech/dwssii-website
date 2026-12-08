@@ -46,7 +46,7 @@ import kday20 from '../../assets/PCDC/kindergartenday/5b2689d7-f675-4d1d-a140-e3
 import kday21 from '../../assets/PCDC/kindergartenday/7e95e777-5fd1-4c0f-949e-b75efda45804.jpeg';
 
 // PCDC Activities: Buwan ng Wika
-import bnw2 from '../../assets/PCDC/bnw/939898658_1222642240467739_8490671355649659888_n.jpg';
+
 import bnw3 from '../../assets/PCDC/bnw/942587665_2260811098204158_2933846992370580418_n.jpg';
 import bnw4 from '../../assets/PCDC/bnw/d0890e95-c3ef-4d6b-b9f3-39fcdb4ec557.jpeg';
 import bnw5 from '../../assets/PCDC/bnw/f5b7ecb3-c992-4163-acc9-40cedb05db82.jpeg';
@@ -61,6 +61,8 @@ import mrms1 from '../../assets/PCDC/littlemr&ms/940665238_1145806948318044_5359
 import mrms2 from '../../assets/PCDC/littlemr&ms/939621754_2122169961761733_4964238348793303163_n.jpg';
 import mrms3 from '../../assets/PCDC/littlemr&ms/939709943_1510429400983506_8466600505434005710_n.jpg';
 import mrms4 from '../../assets/PCDC/littlemr&ms/939752139_1163788119833076_6001871404072404268_n.jpg';
+import mrms5 from '../../assets/PCDC/math&science/941266900_1835373511047073_7441905830493582012_n.jpg';
+import mrms6 from '../../assets/PCDC/math&science/944103350_2387716885326341_836870042161998611_n.jpg';
 
 // PCDC Activities: Kindergarten Feast Day
 import feast1 from '../../assets/PCDC/kinderfeastday/941006848_1902364014229513_7918759970041646408_n.jpg';
@@ -70,11 +72,11 @@ import feast3 from '../../assets/PCDC/kinderfeastday/937441413_1699020945141978_
 // PCDC Activities: Math & Science Culminations
 import ms1 from '../../assets/PCDC/math&science/1ed8aaac-7a53-41ee-8095-69fc3d1bf9b6.jpeg';
 import ms2 from '../../assets/PCDC/math&science/02ae7555-ca78-443e-8b16-def0ab949e6e.jpeg';
-import ms3 from '../../assets/PCDC/math&science/941266900_1835373511047073_7441905830493582012_n.jpg';
+
 import ms4 from '../../assets/PCDC/math&science/942269353_1219700323987194_5054606398930016743_n.jpg';
 import ms5 from '../../assets/PCDC/math&science/942638128_1392992812745737_2244996616422604134_n.jpg';
 import ms6 from '../../assets/PCDC/math&science/943390984_1183245271322942_4792464164001912399_n.jpg';
-import ms7 from '../../assets/PCDC/math&science/944103350_2387716885326341_836870042161998611_n.jpg';
+
 import ms8 from '../../assets/PCDC/math&science/91b189bc-bd9a-4a48-aa83-4a243c03521b.jpeg';
 import ms9 from '../../assets/PCDC/math&science/042ba1e1-5d9d-4b4c-9bc5-1438df199cf1.jpeg';
 import ms10 from '../../assets/PCDC/math&science/70dabd0d-842b-4628-9683-c6382f8821d8.jpeg';
@@ -126,21 +128,21 @@ const PCDC_ACTIVITIES = [
     title: 'Buwan ng Wika',
     category: 'Cultural',
     cover: bnw6,
-    photos: [bnw2, bnw3, bnw4, bnw5, bnw6, bnw7, bnw8, bnw9, bnw10]
+    photos: [bnw3, bnw4, bnw5, bnw6, bnw7, bnw8, bnw9, bnw10]
   },
   {
     id: 'mrms',
     title: 'Little Mr. & Ms. Intramurals',
     category: 'Sports & Arts',
     cover: mrms1,
-    photos: [mrms1, mrms2, mrms3, mrms4]
+    photos: [mrms1, mrms2, mrms3, mrms4, mrms5, mrms6]
   },
   {
     id: 'mathscience',
     title: 'Math & Science Culmination',
     category: 'Academic',
     cover: ms1,
-    photos: [ms1, ms2, ms3, ms4, ms5, ms6, ms7, ms8, ms9, ms10]
+    photos: [ms1, ms2, ms4, ms5, ms6, ms8, ms9, ms10]
   },
   {
     id: 'feast',
