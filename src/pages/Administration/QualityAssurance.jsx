@@ -98,38 +98,37 @@ export default function QualityAssurance() {
       </section>
 
       {/* ===== QA OFFICER ===== */}
-      <section className="hr-office-section">
-        <div className="hr-office-grid">
-          <motion.div className="hr-office-images-col" {...reveal}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-              
-              {/* WRAPPED IN LINK TO QA PROFILE PAGE */}
-              <Link to="/administration/qa" className="hr-office-img-link">
-                <div className="hr-office-img-wrapper" style={{ background: 'var(--bg-neutral)' }}>
-                  {officerPhoto && (
-                    <img src={officerPhoto} alt="Josephine P. Romero, Quality Assurance Officer" className="hr-office-img" />
-                  )}
-                </div>
-              </Link>
-              
-              <div className="hr-person-info" style={{ marginTop: '16px', alignItems: 'center' }}>
-                <h4 className="hr-person-name">Josephine P. Romero</h4>
-                <span className="hr-person-title">Quality Assurance Officer</span>
+      <section className="qa-officer">
+        <div className="qa-officer-grid">
+          <motion.figure className="qa-officer-figure" {...reveal}>
+            {/* Photo opens the QA profile page */}
+            <Link to="/administration/qa" aria-label="View the profile of Josephine P. Romero">
+              <div className="qa-officer-img-wrapper">
+                {officerPhoto && (
+                  <img src={officerPhoto} alt="Josephine P. Romero, Quality Assurance Officer" decoding="async" />
+                )}
               </div>
-            </div>
-          </motion.div>
+            </Link>
+            <figcaption>
+              <strong>Josephine P. Romero</strong>
+              <span>Quality Assurance Officer</span>
+              <Link to="/administration/qa" className="qa-credentials-link">
+                View Credentials
+              </Link>
+            </figcaption>
+          </motion.figure>
 
-          <motion.div className="hr-office-content-col" {...reveal}>
-            <p className="hr-office-text">
+          <motion.div className="qa-officer-content" {...reveal}>
+            <p className="qa-text">
               The <strong>Quality Assurance (QA) Office of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> helps the school keep its promise of quality Divine Word education. Its work looks at how programs and services are planned, carried out, and improved across the institution.
             </p>
-            <p className="hr-office-text">
+            <p className="qa-text">
               Quality assurance is a continuing process. The office coordinates with academic and non-academic units to review practices against school policies and applicable educational standards, using documents, reports, observations, and feedback as evidence.
             </p>
-            <p className="hr-office-text">
+            <p className="qa-text">
               Findings from these reviews show what the school is doing well and where it can do better. They are shared with the offices concerned and used to prepare action plans, which are then monitored so that recommendations lead to real improvement.
             </p>
-            <p className="hr-office-text">
+            <p className="qa-text">
               The office also helps the school prepare for accreditation and other evaluations. Through this work, it encourages a culture of excellence and shared responsibility among everyone in the DWSSII community.
             </p>
           </motion.div>
@@ -137,30 +136,28 @@ export default function QualityAssurance() {
       </section>
 
       {/* ===== QA FUNCTIONS ===== */}
-      <section className="hr-section hr-tinted">
-        <motion.div className="hr-wrap" {...reveal}>
-          <header className="hr-header">
-            <h2 className="hr-title">What the QA Office Does</h2>
-            <p>Core work that supports quality across the school.</p>
-          </header>
-          <dl className="hr-functions">
+      <section className="qa-section qa-tinted">
+        <motion.div className="qa-wrap" {...reveal}>
+          <h2 className="qa-title qa-title-ruled">What the QA Office Does</h2>
+          <p className="qa-text">Core work that supports quality across the school.</p>
+          <div className="qa-duties">
             {FUNCTIONS.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.desc}</dd>
+              <div className="qa-duty" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </motion.div>
       </section>
 
       {/* ===== QA CYCLE AND AREAS ===== */}
-      <section className="hr-section">
-        <motion.div className="hr-wrap hr-careers" {...reveal}>
+      <section className="qa-section">
+        <motion.div className="qa-wrap qa-split" {...reveal}>
           <div>
-            <h2 className="hr-title">The Quality Assurance Cycle</h2>
-            <p className="hr-lead">Improvement follows a repeating process.</p>
-            <ol className="hr-steps">
+            <h2 className="qa-title">The Quality Assurance Cycle</h2>
+            <p className="qa-lead">Improvement follows a repeating process.</p>
+            <ol className="qa-steps">
               {CYCLE.map((step) => (
                 <li key={step.title}>
                   <h3>{step.title}</h3>
@@ -169,9 +166,9 @@ export default function QualityAssurance() {
               ))}
             </ol>
           </div>
-          <aside className="hr-requirements">
-            <h2 className="hr-title">Areas of Review</h2>
-            <p className="hr-lead">Quality reviews commonly look into the following:</p>
+          <aside className="qa-areas">
+            <h2 className="qa-title">Areas of Review</h2>
+            <p className="qa-lead">Quality reviews commonly look into the following:</p>
             <ul>
               {AREAS.map((item) => <li key={item}>{item}</li>)}
             </ul>
@@ -180,15 +177,13 @@ export default function QualityAssurance() {
       </section>
 
       {/* ===== QA ACTIVITIES (text only until photos are available) ===== */}
-      <section className="hr-section hr-tinted">
-        <motion.div className="hr-wrap" {...reveal}>
-          <header className="hr-header">
-            <h2 className="hr-title">Quality Assurance Activities</h2>
-            <p>Working together to review, document, and improve.</p>
-          </header>
-          <div className="hr-commitments">
+      <section className="qa-section qa-tinted">
+        <motion.div className="qa-wrap" {...reveal}>
+          <h2 className="qa-title qa-title-ruled">Quality Assurance Activities</h2>
+          <p className="qa-text">Working together to review, document, and improve.</p>
+          <div className="qa-duties">
             {ACTIVITIES.map((item) => (
-              <div key={item.title}>
+              <div className="qa-duty" key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </div>

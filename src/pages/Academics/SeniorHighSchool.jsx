@@ -1,6 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import shsImage from '../../assets/images/shs-group.png';
+import headPhoto from "../../assets/director's council/profile/asst2.png";
+
+// SHS photos shown under the Head of the Department (left, middle, right)
+import shsPhoto1 from '../../assets/SHS/shsphotos/ec70990d-2c3a-4693-a429-d5d638e07097.jpeg';
+import shsPhoto2 from '../../assets/SHS/shsphotos/acads3.jpg';
+import shsPhoto3 from '../../assets/SHS/shsphotos/00c4a3c1-1836-4757-a32c-e358df4875ea.jpeg';
+
+// Route of the Assistant Principal profile page (AsstPrincipal.jsx): must match your router
+const HEAD_PROFILE_PATH = '/administration/asst-principal';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -21,8 +31,19 @@ const TEACHERS = [
   { position: 'SHS Science Teacher / Class Formator', name: 'YSUG, GAEA ATHENA A., LPT' },
 ];
 
+// Photos under the Head of the Department (edit here to add/remove)
+const HEAD_GALLERY = [
+  { img: shsPhoto1, alt: 'Senior High School students and activities' },
+  { img: shsPhoto2, alt: 'Senior High School academic personnel' },
+  { img: shsPhoto3, alt: 'Senior High School students and activities' },
+];
+
 export default function SeniorHighSchool() {
   const heroRef = useRef(null);
+
+  // Width/height ratio of each gallery photo, read when it loads.
+  // Used so all 3 photos show in full at the same height.
+  const [ratios, setRatios] = useState({});
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -132,6 +153,94 @@ export default function SeniorHighSchool() {
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* ===== HEAD OF THE DEPARTMENT ===== */}
+      <section className="shs-head-section" aria-labelledby="shs-head-heading">
+        <div className="shs-head-container">
+          <motion.div
+            className="shs-head-photo-col"
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            {/* Click the photo to open the Head of the Department's profile */}
+            <Link
+              to={HEAD_PROFILE_PATH}
+              className="shs-head-img-link"
+              aria-label="View the profile of Joy P. Sanico"
+            >
+              <div className="shs-head-img-wrapper">
+                <img
+                  src={headPhoto}
+                  alt="Joy P. Sanico, Assistant Principal for Senior High School"
+                  className="shs-head-img"
+                  decoding="async"
+                />
+              </div>
+            </Link>
+
+            <div className="shs-head-info">
+              <h4 className="shs-head-name">Joy P. Sanico, MAEd</h4>
+              <span className="shs-head-title">Assistant Principal - Senior High School</span>
+            </div>
+
+            <Link to={HEAD_PROFILE_PATH} className="shs-head-btn">
+              View Credentials
+            </Link>
+          </motion.div>
+
+          <motion.div
+            className="shs-head-content-col"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
+            <h2 id="shs-head-heading" className="shs-head-heading">Head of the Department</h2>
+            <p className="shs-head-text">
+              The <strong>Head of the Department of the Senior High School of Divine Word School of Semirara Island, Inc. (DWSSII)</strong> leads the academic life of the Grade 11 and Grade 12 learners, serving as the Assistant Principal for Senior High School.
+            </p>
+            <p className="shs-head-text">
+              The office works with teachers, learners, and parents to provide quality senior high school education rooted in Christian values and guided by the school&rsquo;s vision and mission, helping learners prepare for college, work, or entrepreneurship.
+            </p>
+            <p className="shs-head-text">
+              It sees to it that instruction, assessment, and school programs support the growth of every SHS learner, and that teachers receive the guidance they need to do their work well.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* ===== 3 PHOTOS UNDER THE HEAD OF THE DEPARTMENT ===== */}
+        {/* Each photo shows in full; widths follow each photo's shape so all 3 have the same height */}
+        <motion.div
+          className="shs-gallery"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+        >
+          {HEAD_GALLERY.map((photo, index) => (
+            <div
+              key={index}
+              className="shs-gallery-item"
+              style={{ flexGrow: ratios[index] || 1 }}
+            >
+              <img
+                src={photo.img}
+                alt={photo.alt}
+                className="shs-gallery-img"
+                decoding="async"
+                onLoad={(e) => {
+                  const { naturalWidth, naturalHeight } = e.currentTarget;
+                  if (naturalHeight) {
+                    setRatios((prev) => ({ ...prev, [index]: naturalWidth / naturalHeight }));
+                  }
+                }}
+              />
+            </div>
+          ))}
+        </motion.div>
       </section>
     </main>
   );

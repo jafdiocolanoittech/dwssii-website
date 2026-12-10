@@ -44,13 +44,14 @@ export default function Navbar() {
       path: '/administration', 
       label: 'ADMINISTRATION',
       items: [
-        { label: "Director's Office", path: '/administration/school-director' }, // RENAMED from "School Director"
+        { label: "School Director", path: '/administration/school-director' }, // RENAMED from "School Director"
         { label: "Director's Council", path: '/administration/directors-council' },
         { label: 'Quality Assurance', path: '/administration/quality-assurance' },
-        { label: 'Research', path: '/administration/research' },
+        { label: 'Research Planning and Development', path: '/administration/research' },
+        { label: 'Principal - Basic Education', path: '/administration/bed-principal' },
         { label: 'Finance', path: '/administration/finance' },
         { label: 'Human Resource', path: '/administration/hr' },
-        { label: 'Physical Plant & Maintenance Office', path: '/administration/physical-plant' },
+        { label: 'Physical Plant & Maintenance', path: '/administration/physical-plant' },
         { label: 'Information Technology', path: '/administration/it' },
         { label: 'Security & Safety', path: '/administration/security' }
       ],

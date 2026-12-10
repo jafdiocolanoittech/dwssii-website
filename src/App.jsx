@@ -37,6 +37,7 @@ import John from './pages/Administration/External';
 import SSSO from './pages/Administration/SSSO';                 
 import AGTC_Admin from './pages/Administration/AGTC';           
 import Research from './pages/Administration/Research';
+import BEdPrincipal from './pages/Administration/BEdPrincipal';
 import Finance from './pages/Administration/Finance';
 import HR from './pages/Administration/HR';
 import PhysicalPlant from './pages/Administration/PhysicalPlant';
@@ -136,6 +137,7 @@ function App() {
         <Route path="/administration/agtc" element={<AGTC_Admin />} />
         <Route path="/administration/ssso" element={<SSSO />} />
         <Route path="/administration/research" element={<Research />} />
+        <Route path="/administration/bed-principal" element={<BEdPrincipal />} />
         <Route path="/administration/finance" element={<Finance />} />
         <Route path="/administration/hr" element={<HR />} />
         <Route path="/administration/physical-plant" element={<PhysicalPlant />} />

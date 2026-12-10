@@ -55,10 +55,12 @@ const SECRETARY_FILES = [
 const OFFICE_FILES = [
   '3528978a-633f-45d1-8bc7-5cc8bdb4a4f0.jpeg',
   '0e7b0d67-85a0-40e4-8447-b2bf53d60827.jpeg',
-  'c29740f9-eb05-4d06-b6e6-97ec13cdaf75.jpeg',
-  '2c4ee974-b05f-43b7-b7df-fa6f7ac3417f.jpeg',
+  
+  
   'da64703d-30ed-49e6-b98a-126198f7655f.jpeg',
+  '2c4ee974-b05f-43b7-b7df-fa6f7ac3417f.jpeg',
   '17f323a9-a24e-47cc-80ea-2dbcc6d58450.jpeg',
+  
   '97f5351d-2044-4c64-8f19-666de0f31534.jpeg',
   '77cabb0a-1fd7-4c98-b37d-77711d563a0c.jpeg',
   '22f125bf-814e-484b-a44b-d5c013d89c6f.jpeg',
@@ -86,8 +88,12 @@ const MEETING_FILES = [
 // The gallery photo that must always come first.
 const GALLERY_FIRST = '915b3ef6-01d3-4336-96a7-e809fa5ea19d.jpeg';
 
-const secretaryExtraImages = pickInOrder(secretaryModules, SECRETARY_FILES);
-const secretaryImages = secretaryExtraImages; // added photographs only (used by the secretary lightbox)
+// The secretary photos now live in the Events and Activities gallery.
+const secretaryGalleryImages = pickInOrder(secretaryModules, SECRETARY_FILES);
+
+// The one photo that stays in the secretary section.
+const SECRETARY_KEPT_FILE = 'c29740f9-eb05-4d06-b6e6-97ec13cdaf75.jpeg';
+const secretaryImages = pickInOrder(officeModules, [SECRETARY_KEPT_FILE]);
 const officeImages = pickInOrder(officeModules, OFFICE_FILES);
 const meetingImages = pickInOrder(meetingModules, MEETING_FILES);
 
@@ -109,7 +115,9 @@ const buildGallery = () => {
     .filter((e) => e.name !== GALLERY_FIRST)
     .sort((a, b) => a.name.localeCompare(b.name));
   if (!first && import.meta.env.DEV) console.warn('Missing first gallery image:', GALLERY_FIRST);
-  return first ? [first, ...rest] : rest;
+  // The secretary photos are added at the end of the gallery.
+  const all = [...(first ? [first] : []), ...rest, ...secretaryGalleryImages];
+  return all;
 };
 
 const galleryImages = buildGallery();
@@ -293,7 +301,7 @@ export default function SchoolDirector() {
         </div>
       </section>
 
-      {/* ===== 4. INTRODUCTION: SECRETARY (LEFT) + DESCRIPTION (RIGHT) ===== */}
+      {/* ===== 4. INTRODUCTION: SECRETARY (LEFT) + DESCRIPTION & PHOTO ROW (RIGHT) ===== */}
       <section className="do-intro-section" aria-labelledby="do-intro-heading">
         <div className="do-intro-grid">
           <motion.div
@@ -314,6 +322,22 @@ export default function SchoolDirector() {
             <div className="do-secretary__caption">
               <h3 className="do-secretary__name">Joan Frances M. Anobong</h3>
               <p className="do-secretary__label">Secretary &middot; Office of the School Director</p>
+            </div>
+
+            {/* Short blurb under Joan's name, filling the left column */}
+            <div className="do-secretary__desk">
+              <h3 className="do-secretary__desk-title">The Secretary&rsquo;s Desk</h3>
+              <p className="do-secretary__desk-text">
+                Visitors, letters, and requests for the School Director first pass through
+                this desk. The secretary receives them, keeps his calendar in order, and
+                makes sure each concern reaches the right office, so that meetings start
+                on time and nothing waits unanswered.
+              </p>
+              <ul className="do-secretary__desk-tags">
+                <li>Welcoming visitors</li>
+                <li>Handling letters and requests</li>
+                <li>Keeping the Director&rsquo;s calendar</li>
+              </ul>
             </div>
           </motion.div>
 
@@ -338,29 +362,32 @@ export default function SchoolDirector() {
               school&rsquo;s administration is organized, responsive, and aligned with its
               Catholic, Divine Word mission.
             </p>
-
-            {secretaryImages.length > 0 && (
-              <ul className="do-secretary__grid" aria-label="Photographs of the Director's Office secretary at work">
-                {secretaryImages.map((img, i) => (
-                  <li key={img.name} className={`do-secretary__cell do-secretary__cell--${i}`}>
-                    <button
-                      type="button"
-                      className="do-secretary__thumb"
-                      onClick={() => setSecretaryIndex(i)}
-                      aria-label={`Enlarge secretary photograph ${i + 1} of ${secretaryImages.length}`}
-                    >
-                      <img
-                        src={img.src}
-                        alt={`Director's Office secretary at work, photograph ${i + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
           </motion.div>
+
+          {/* Photo row lives INSIDE the grid, under the description and beside Joan */}
+          {secretaryImages.length > 0 && (
+            <motion.div
+              className="do-intro-row2"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+            >
+              <button
+                type="button"
+                className="do-intro-row2__photo"
+                onClick={() => setSecretaryIndex(0)}
+                aria-label="Enlarge secretary photograph"
+              >
+                <img
+                  src={secretaryImages[0].src}
+                  alt="Director's Office secretary at work"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -452,7 +479,7 @@ export default function SchoolDirector() {
             <div className="do-gallery-grid">
               {galleryImages.map((img, i) => (
                 <button
-                  key={img.name}
+                  key={img.src}
                   type="button"
                   className={`do-gallery-item do-gallery-item--${i % 10}`}
                   onClick={() => setLightboxIndex(i)}

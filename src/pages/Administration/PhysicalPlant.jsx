@@ -26,6 +26,11 @@ import pp20 from '../../assets/facilities/physicalplant/af1d8e55-2b8e-4909-a600-
 import pp21 from '../../assets/facilities/physicalplant/b6709de2-311c-4fd3-8dfa-12f7cf36e683.jpeg';
 import pp22 from '../../assets/facilities/physicalplant/ba939fa8-e872-4635-8695-e7cd6b255194.jpeg';
 import pp23 from '../../assets/facilities/physicalplant/bc2424a1-a2de-4db0-a44f-380c72daa796.jpeg';
+import pp24 from '../../assets/facilities/physicalplant/476643442_586197457743921_72466277423035208_n.jpg';
+import pp25 from '../../assets/facilities/physicalplant/476788732_586197217743945_1177457282314403710_n.jpg';
+import pp26 from '../../assets/facilities/physicalplant/477387406_586197431077257_6135678308580931767_n.jpg';
+import pp27 from '../../assets/facilities/physicalplant/477709110_586197214410612_8345381655557603528_n.jpg';
+import pp28 from '../../assets/facilities/physicalplant/477713554_586197341077266_3645780152711231253_n.jpg';
 
 /* ---------- EDIT YOUR CONTENT AND PHOTO ORDER HERE ---------- */
 
@@ -57,7 +62,7 @@ const AREAS = [
 ];
 
 // Photo gallery (all remaining photos)
-const GALLERY = [pp3, pp10, pp11, pp12, pp13, pp14, pp15, pp16, pp17, pp18, pp19, pp20, pp21, pp22, pp23];
+const GALLERY = [pp28, pp3, pp10, pp11, pp12, pp13, pp14, pp15, pp16, pp17, pp18, pp19, pp20, pp21, pp22, pp23, pp24, pp25, pp26, pp27];
 
 const GUIDELINES = [
   'Report damaged facilities or equipment to the Physical Plant Office as soon as possible.',
@@ -81,11 +86,60 @@ const reveal = {
   variants: fadeInUp
 };
 
+// Groups photos into rows that fill the width. Once every photo's shape is known, the photos after the
+// first one are reshuffled so each row adds up close to the target and the rows come out an even height.
+function buildRows(ratios, target, smart) {
+  const rows = [];
+  const left = ratios.map((_, i) => i);
+  while (left.length) {
+    const row = [left.shift()];
+    let sum = ratios[row[0]];
+    while (left.length && sum < target) {
+      let pick = 0;
+      if (smart) {
+        pick = left.reduce((best, idx, k) => (
+          Math.abs(target - (sum + ratios[idx])) < Math.abs(target - (sum + ratios[left[best]])) ? k : best
+        ), 0);
+        if (Math.abs(target - (sum + ratios[left[pick]])) >= Math.abs(target - sum)) break;
+      }
+      const idx = left.splice(pick, 1)[0];
+      row.push(idx);
+      sum += ratios[idx];
+    }
+    rows.push(row);
+  }
+  // A short last row joins the one above, so no photo gets oversized
+  if (rows.length > 1) {
+    const last = rows[rows.length - 1];
+    if (last.reduce((t, i) => t + ratios[i], 0) < target * 0.6) rows.pop(), rows[rows.length - 1].push(...last);
+  }
+  return rows;
+}
+
+const getTarget = () => (window.innerWidth <= 600 ? 2 : window.innerWidth <= 900 ? 3.2 : 4.5);
+
 export default function PhysicalPlant() {
   const heroRef = useRef(null);
   const closeRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(null);
   const isOpen = activeIndex !== null;
+
+  const [ratios, setRatios] = useState(() => GALLERY.map(() => 4 / 3)); // width / height of each gallery photo
+  const [target, setTarget] = useState(getTarget);
+  const [loadedCount, setLoadedCount] = useState(0);
+  const loaded = useRef(new Set());
+
+  useEffect(() => {
+    const onResize = () => setTarget(getTarget());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const saveRatio = (i, img) => {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (!loaded.current.has(i)) { loaded.current.add(i); setLoadedCount(loaded.current.size); }
+    setRatios((prev) => (prev[i] === ratio ? prev : prev.map((r, n) => (n === i ? ratio : r))));
+  };
 
   const close = useCallback(() => setActiveIndex(null), []);
   const step = useCallback((dir) => {
@@ -213,11 +267,31 @@ export default function PhysicalPlant() {
 
       {/* ===== GALLERY ===== */}
       <section className="pp-section">
-        <div className="pp-wrap">
+        <div className="pp-wrap pp-wrap-wide">
           <motion.h2 className="pp-title pp-center" {...reveal}>Our Work on Campus</motion.h2>
-          <div className="pp-gallery">
-            {GALLERY.map((photo) => (
-              <div key={photo} className="pp-gallery-item">{photoButton(photo, 'pp-gallery-photo')}</div>
+          <div className="pp-collage">
+            {buildRows(ratios, target, loadedCount === GALLERY.length).map((row) => (
+              <div className="pp-collage-row" key={row[0]}>
+                {row.map((i) => {
+                  const n = ALL_PHOTOS.indexOf(GALLERY[i]);
+                  return (
+                    <button
+                      key={GALLERY[i]}
+                      type="button"
+                      className="pp-photo pp-collage-item"
+                      style={{ flex: `${ratios[i]} 1 0`, aspectRatio: ratios[i] }}
+                      onClick={() => setActiveIndex(n)}
+                      aria-label={`View photo ${n + 1}`}
+                    >
+                      <img
+                        src={GALLERY[i]}
+                        alt={`DWSSII Physical Plant ${n + 1}`}
+                        onLoad={(e) => saveRatio(i, e.currentTarget)}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>

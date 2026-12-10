@@ -197,6 +197,11 @@ export default function Research() {
                 <div className="hr-person-info">
                   <h4 className="hr-person-name">{person.name}</h4>
                   <span className="hr-person-title">{person.role}</span>
+                  {person.profileLink && (
+                    <Link to={person.profileLink} className="rs-credentials-link">
+                      View Credentials
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

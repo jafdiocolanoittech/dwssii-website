@@ -83,6 +83,9 @@ export default function ExternalAffairsOffice() {
               <div className="ea-person-info">
                 <h4 className="ea-person-name">Johnie L. Taday, LPT</h4>
                 <span className="ea-person-title">External Relations Officer</span>
+                <Link to="/administration/john" className="ea-credentials-link">
+                  View Credentials
+                </Link>
               </div>
             </motion.div>
 

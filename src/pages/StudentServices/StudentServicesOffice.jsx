@@ -86,6 +86,9 @@ export default function StudentServicesOffice() {
               <div className="ss-person-info">
                 <h4 className="ss-person-name">Sarah Jane R. Canabo, MAEd</h4>
                 <span className="ss-person-title">Student Services Officer</span>
+                <Link to="/administration/ssso" className="ss-credentials-link">
+                  View Credentials
+                </Link>
               </div>
             </motion.div>
 

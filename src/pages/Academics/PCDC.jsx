@@ -80,6 +80,8 @@ import ms6 from '../../assets/PCDC/math&science/943390984_1183245271322942_47924
 import ms8 from '../../assets/PCDC/math&science/91b189bc-bd9a-4a48-aa83-4a243c03521b.jpeg';
 import ms9 from '../../assets/PCDC/math&science/042ba1e1-5d9d-4b4c-9bc5-1438df199cf1.jpeg';
 import ms10 from '../../assets/PCDC/math&science/70dabd0d-842b-4628-9683-c6382f8821d8.jpeg';
+import ms11 from '../../assets/PCDC/math&science/63058eac-47c1-43cf-b25c-984e7c80a958.jpeg';
+import ms12 from '../../assets/PCDC/math&science/cf979dff-b4cb-4260-b25c-c33360c5f87f.jpeg';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -142,7 +144,7 @@ const PCDC_ACTIVITIES = [
     title: 'Math & Science Culmination',
     category: 'Academic',
     cover: ms1,
-    photos: [ms1, ms2, ms4, ms5, ms6, ms8, ms9, ms10]
+    photos: [ms1, ms2, ms4, ms5, ms6, ms8, ms9, ms10, ms11, ms12]
   },
   {
     id: 'feast',

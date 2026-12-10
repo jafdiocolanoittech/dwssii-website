@@ -93,6 +93,9 @@ export default function AGTC() {
               <div className="agtc-person-info">
                 <h4 className="agtc-person-name">Marilyn A. Lim, MAEd</h4>
                 <span className="agtc-person-title">AGTC & TEP Coordinator</span>
+                <Link to="/administration/agtc" className="agtc-credentials-link">
+                  View Credentials
+                </Link>
               </div>
             </motion.div>
 

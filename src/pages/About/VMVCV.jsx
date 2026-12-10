@@ -94,7 +94,7 @@ export default function VMVCV() {
               <span className="section-label" style={{ marginBottom: '16px', display: 'block', color: 'var(--divinian-orange)' }}>Our Purpose</span>
               <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.75rem', marginBottom: '24px', color: 'var(--text-dark)' }}>Mission</h2>
               <p style={{ fontSize: '0.85rem', lineHeight: 1.8, color: 'var(--text-body)', margin: 0 }}>
-                DWSSII commits itself to provide the pupils/students a Christian liberal education with technical and professional competence, development, and enhancement of the spiritual rooted on the gospel values, intellectual, moral, and physical capabilities of its members in the academic community through the generosity and support of Semirara Mining and Power Corporation in promoting quality and relevant education and raising the level of environmental awareness.
+                DWSSII commits itself to provide the pupils/students a Christian liberal education with technical and professional competence, development, and enhancement of the spiritual rooted on the Gospel values, intellectual, moral, and physical capabilities of its members in the academic community through the generosity and support of Semirara Mining and Power Corporation in promoting quality and relevant education and raising the level of environmental awareness.
               </p>
             </motion.div>
           </div>
